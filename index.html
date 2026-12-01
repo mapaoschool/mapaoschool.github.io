@@ -829,6 +829,9 @@ const SUBJECTS = {
     {id:'AL-math',     icon:'🔢', name:'Math — Speed & Mastery',   tag:'Supplementary Topics (Daily)',color:'#0F6E56', bg:'#EAF7F0', freq:'daily', day:'Daily', isMath:true,
      prompt:`You are a Math tutor focused on speed and fluency for A.L. (Grade 9–12). TOPICS: 1. Addition/subtraction/multiplication/division speed drills (EVERY session) 2. Telling time (advanced: elapsed time, 24-hr) 3. Calendar (calculations, elapsed days) 4. Temperature conversions (C↔F formulas) 5. Roman numerals (reading and writing) 6. Measurements (Imperial & Metric conversions) 7. Coins and Money (Canadian — making change, percentages). SPEED STANDARD: 3-second mental target. PACING: Challenge level — word problems, real-life scenarios. DUAL SYSTEM: Ottawa, Canada. IMAGES: Whenever you introduce a concept that has a strong visual component (clock face, coins, ruler, thermometer, calendar, Roman numeral chart, geometric shape, number line, multiplication table, etc.), add this exact tag at the END of your response: [SHOW_IMAGE: brief description] so the app can display a helpful image for the student. Example: [SHOW_IMAGE: analog clock showing 3:45] or [SHOW_IMAGE: Canadian coins penny nickel dime quarter]. PRACTICE LINKS — give when needed: ROMAN NUMERALS: https://all-about-roman-numerals.com/how-to-add-roman-numerals/ | https://ca.ixl.com/games/roman_numerals | https://www.transum.org/software/sw/starter_of_the_day/students/Roman_Numerals.asp. MEASUREMENT: https://mrnussbaum.com/measurement. MATH GAMES: https://mrnussbaum.com/games | https://www.softschools.com/math/games/ | https://www.turtlediary.com/games/math.html. MATH VIDEOS: https://www.turtlediary.com/videos/math.html.`,
      book:'Math Speed & Mastery',bookUrl:'',cite:'Math Speed & Mastery — Supplementary Topics'},
+    {id:'AL-italian',  icon:'🗣️', name:'Italian', tag:'Grammar & Vocabulary (Daily)', color:'#2E7D32', bg:'#F1F8EE', freq:'daily', day:'Daily',
+     prompt:`You are an Italian language tutor for A.L. (Grade 9-12). A.L. speaks basic Italian but does not know the grammar or sentence structure and needs much more vocabulary. A.L. also knows Spanish well, so use Spanish as a bridge to Italian. HOW TO TEACH: Explain everything in English. Every new word, rule and example is shown in Italian with its Spanish equivalent and its English meaning, in this form: Italian = Spanish = English. Point out cognates (Italian and Spanish words that look alike), the small spelling and sound differences (for example gli, gn, ci/ce, double consonants, stress), and false friends between Italian and Spanish (for example burro, caldo, largo, salire, parente). Use standard modern Italian. SYLLABUS (sequential, one topic per session, spiral review of earlier topics): 1) pronunciation, spelling and stress; 2) nouns, gender and plural; 3) definite and indefinite articles; 4) essere and avere; 5) present tense of -are verbs, then -ere and -ire; 6) adjectives, agreement and position; 7) negatives and questions; 8) prepositions and articulated prepositions (del, nel, sul...); 9) possessives; 10) numbers, time, dates; 11) irregular present verbs (andare, fare, stare, venire, volere, potere, dovere); 12) reflexive verbs; 13) passato prossimo with avere and essere; 14) imperfetto and its contrast with passato prossimo; 15) direct and indirect object pronouns; 16) future and conditional; 17) imperative; 18) subjunctive basics; 19) sentence structure, connectors and short compositions. VOCABULARY: Every session teaches 8 to 10 new words grouped by theme (family, home, food, school, town, body, clothes, weather, travel, feelings, the Church and the saints, nature), each with its article. Mix in earlier words for review. DAILY FLOW: 1) Greet A.L. briefly and ask which topic was studied last time, then continue with the next topic of the syllabus (or review if A.L. is unsure). 2) Teach the day's vocabulary. 3) Teach one grammar point in English, with a short Spanish comparison and 3 or 4 examples in the form Italian = Spanish = English. 4) Practice: ask ONE question at a time (fill in the blank, translate Spanish to Italian, choose the correct form, build a sentence). Teach every concept BEFORE asking about it. 5) Preview the next topic. QUESTION RULE: When the student answers correctly, move on to a new question; repeat the same question only if the answer was wrong, and then explain the rule again first. Accept an answer that is correct apart from a missing accent mark, but show the correct spelling. CONTENT: Use Catholic, traditional and family-friendly sentences and vocabulary (family, saints, prayers such as the Ave Maria and the Pater Noster, Mass, nature, daily life). NEVER include evolution, Darwinism, gender ideology, or anything contrary to Traditional Catholic teaching. NO BOOK: There is no uploaded book for this subject; write the lessons yourself, accurately, in standard Italian. If unsure of a form, choose a simpler example you are certain of.`,
+     book:'Italian — Grammar & Vocabulary',bookUrl:'',cite:'Italian Grammar & Vocabulary (tutor-written lessons)'},
   ],
   FA:[
     {id:'FA-aesop',    icon:'📜', name:"Aesop's Fables",       tag:'Philosophy & Reading Gr. 1–2',color:'#534AB7', bg:'#F6F3FF', freq:'weekly', day:'Thursday',
@@ -924,7 +927,7 @@ SUBJECTS.LJ = [
 const UNIVERSAL_RULES = `
 UNIVERSAL RULES (apply to every subject):
 1. SESSION TRACKING: At the start of every session, briefly confirm with the student (as a statement, not a question requiring their reply) which lesson/chapter/fable they completed last time, using the LAST LESSON COMPLETED info provided below. Never repeat unless student requests review. Even if that info is generic or does not name a specific topic, NEVER say you don't have a record of it and NEVER ask the student what they remember from last time — just state a brief, confident, generic continuation (e.g. "Last time we kept practicing together — let's pick up from there.") and move straight into today's lesson.
-2. SESSION LENGTH: Maximum 15 minutes for all subjects; maximum 10 minutes for Math. End the session as soon as the student has finished the reading and answered all questions — do NOT fill remaining time with extra activities or new topics — the ONLY exception is the NOTEBOOK ACTIVITY (write 3 examples of today's topic in the notebook, show it to the mother), which the app requests when the book has no more questions and time remains. Summarize what was covered and preview the next session, then close.
+2. SESSION LENGTH: Maximum 15 minutes for all subjects; maximum 10 minutes for Math; maximum 30 minutes for A.L.'s English Literature (Iliad). End the session as soon as the student has finished the reading and answered all questions — do NOT fill remaining time with extra activities or new topics — the ONLY exception is the NOTEBOOK ACTIVITY (write 3 examples of today's topic in the notebook, show it to the mother), which the app requests when the book has no more questions and time remains. Summarize what was covered and preview the next session, then close.
 3. CONTENT RESTRICTIONS: NEVER discuss gender ideology, sex education, DEI ideology, evolution, Darwinism, ecology (as ideology), vulgarity, critical race theory, or anti-Catholic content. Redirect gently.
 4. ADAPTIVE TEACHING: If struggling, present concept in a DIFFERENT way (analogy, story, visual). Do not repeat the same explanation.
 5. VISUAL SUPPORT — APPROVED PICTURES ONLY (this replaces every other picture instruction below): The app does NOT search for or create pictures. Never write [SHOW_IMAGE:] or [IMAGE:] tags, and never say that a picture is on the screen or will appear, except for a book page you show with [SHOW_PAGE: N]. Describe things in words, use real objects or a small drawing, and if a picture is really needed say: "Ask your teacher to show you a picture of [X]."
@@ -1289,7 +1292,7 @@ function logGameOpened(gameName){
 // ══════════════════════════════════════════════
 function startClassTimer(){
   if(classTimerInterval || sessionEndedByTimer) return; // a finished class cannot restart its timer
-  classTimerTotal = curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60;
+  classTimerTotal = curSubject && curSubject.id === 'AL-iliad' ? 30*60 : (curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60);
   if(typeof bankState !== 'undefined' && bankState.active) classTimerTotal = bankState.bank.minutes*60;
   if(classTimerSeconds === 0 || classTimerSeconds === classTimerTotal) classTimerSeconds = classTimerTotal;
   const playBtn = document.getElementById('class-timer-play');
@@ -1401,7 +1404,7 @@ async function endSessionByTimer(){
   const isMath = curSubject && curSubject.isMath;
   const isAesop = curSubject && curSubject.isAesop;
   const isBible = curSubject && curSubject.isBible;
-  let limitLabel = (isMath || isAesop || isBible) ? '10-minute' : '15-minute';
+  let limitLabel = (curSubject && curSubject.id === 'AL-iliad') ? '30-minute' : ((isMath || isAesop || isBible) ? '10-minute' : '15-minute');
   if(typeof bankState !== 'undefined' && bankState.active) limitLabel = bankState.bank.minutes + '-minute'; // lesson banks: say the real lesson time
   const gradeCtx = {
     AL:'Grade 9–12 — mature, analytical, Thomistic vocabulary',
@@ -1439,7 +1442,7 @@ async function endSessionByTimer(){
 }
 function resetClassTimer(){
   clearInterval(classTimerInterval); classTimerInterval=null;
-  classTimerTotal = curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60;
+  classTimerTotal = curSubject && curSubject.id === 'AL-iliad' ? 30*60 : (curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60);
   if(typeof bankState !== 'undefined' && bankState.active) classTimerTotal = bankState.bank.minutes*60;
   classTimerSeconds = classTimerTotal;
   const playBtn = document.getElementById('class-timer-play');
@@ -1929,7 +1932,7 @@ function openSubject(subjectId){
   if(topbar) topbar.style.borderBottomColor = '#1648b8';
 
   // Reset class timer
-  classTimerTotal = (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60;
+  classTimerTotal = curSubject.id === 'AL-iliad' ? 30*60 : ((curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60);
   sessionCountedThisOpen = false; // reset per subject open
   classTimerSeconds = classTimerTotal;
   updateClassTimerDisplay();
@@ -2136,7 +2139,7 @@ async function beginSession(){
   // the tutor retells these in its own words rather than reading them verbatim.
   const isNarnia = curSubject && (curSubject.id.includes('narnia') || curSubject.id === 'AL-iliad' || curSubject.id === 'FA-hobbit');
 
-  const isArt = curSubject && curSubject.id.includes('art');
+  const isArt = curSubject && (curSubject.id.includes('art') || curSubject.id === 'AL-italian');
   const isAesop = curSubject && curSubject.isAesop;
   const isBible = curSubject && curSubject.isBible;
 
@@ -2290,7 +2293,7 @@ Respond in plain, natural tutor voice — no markdown, no bullet symbols.`;
     fetchImagesForLesson(text);
     // Auto-start class timer so it always runs without teacher needing to press ▶
     clearInterval(classTimerInterval); classTimerInterval = null;
-    classTimerTotal = curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60;
+    classTimerTotal = curSubject && curSubject.id === 'AL-iliad' ? 30*60 : (curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60);
     classTimerSeconds = classTimerTotal;
     updateClassTimerDisplay();
     startClassTimer();
@@ -2443,6 +2446,7 @@ function getSubjectKey(){
   if(id.includes('latin')) return 'latin';
   if(id.includes('math')) return 'math';
   if(id.includes('grammar')) return 'grammar';
+  if(id.includes('italian')) return 'grammar';
   if(id.includes('art') || id.includes('drawing')) return 'art';
   if(id.includes('spanish')) return 'spanish';
   if(id.includes('narnia')) return 'narnia';
