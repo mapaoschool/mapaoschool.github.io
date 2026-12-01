@@ -115,10 +115,7 @@ function bankFinish(prefix){
   // Mark the subject done for today first, so the save below also records it in the cloud
   try{ localStorage.setItem(getDoneKey(curStudent, curSubject.id), '1'); }catch(e){}
   bankComplete();
-  clearInterval(classTimerInterval); classTimerInterval = null;
-  clearProgress(curStudent, curSubject.id);
-  renderSubjects(curStudent);
-  mcClear();
+  finishClass(); // stops the timer, shows the subject as done and closes the answer buttons
   lastQuestion = '';
   const done = keyWrapUp();
   const msg = (prefix ? prefix + ' ' : '') + done;

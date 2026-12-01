@@ -1053,6 +1053,9 @@ let isPaused = false;        // our own paused flag
 let pausedFullText = null;   // full text being read
 let readGeneration = 0;      // incremented on every readAloud() call; stale closures abort when generation changes
 let sessionCountedThisOpen = false; // prevents double-increment of sessionCount across lesson-load / markResponse / endSessionByTimer
+let subjectGen = 0; // FIX (Dec 1 2026): changes when a subject is opened or left, so late AI replies from the previous one are discarded
+const ttsPace = {}; // measured milliseconds per letter for each voice+speed (used when a voice sends no word events)
+const ttsNoEvents = {}; // voice+speed combinations already seen to send no word events
 
 // TTS gesture unlock: set true on first mic use so bot replies auto-play
 let ttsGestureUnlocked = false;
@@ -1285,7 +1288,7 @@ function logGameOpened(gameName){
 // CLASS TIMER
 // ══════════════════════════════════════════════
 function startClassTimer(){
-  if(classTimerInterval) return;
+  if(classTimerInterval || sessionEndedByTimer) return; // a finished class cannot restart its timer
   classTimerTotal = curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60;
   if(typeof bankState !== 'undefined' && bankState.active) classTimerTotal = bankState.bank.minutes*60;
   if(classTimerSeconds === 0 || classTimerSeconds === classTimerTotal) classTimerSeconds = classTimerTotal;
@@ -1308,7 +1311,48 @@ function startClassTimer(){
   }, 1000);
 }
 
+// FIX (Dec 1 2026): leaving a lesson (back button or another subject) drops everything that belongs to it:
+// late AI replies, queued/saved read-aloud text, the microphone and the class timer.
+function dropPreviousLesson(){
+  subjectGen++;
+  answerGeneration++;
+  lessonImageGen++;
+  mcGen++;
+  _pendingReadText = null;
+  pausedFullText = null;
+  stopMicSilently();
+  stopRead();
+  clearInterval(classTimerInterval); classTimerInterval = null;
+}
+
+// FIX (Dec 1 2026): when the lesson is completed the class ends: the timer stops, the subject shows as
+// done, and the answer controls stay closed until the subject is opened again.
+function finishClass(){
+  sessionEndedByTimer = true; // same lock used at time-up: blocks stray answers, hints and reteaching
+  clearInterval(classTimerInterval); classTimerInterval = null;
+  stopMicSilently();
+  mcClear();
+  closeClassControls('✓ Class finished');
+  if(curStudent && curSubject){
+    try { localStorage.setItem(getDoneKey(curStudent, curSubject.id), '1'); } catch(e){}
+    clearProgress(curStudent, curSubject.id);
+    renderSubjects(curStudent);
+  }
+}
+function closeClassControls(label){
+  ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','btn-next','mic-btn','student-input','btn-begin-top','class-timer-play'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.disabled = true;
+  });
+  const playBtn = document.getElementById('class-timer-play');
+  const pauseBtn = document.getElementById('class-timer-pause');
+  if(playBtn) playBtn.style.display = '';
+  if(pauseBtn) pauseBtn.style.display = 'none';
+  const beginBtn = document.getElementById('btn-begin-top');
+  if(beginBtn) beginBtn.textContent = label;
+}
+
 async function endSessionByTimer(){
+  const myGen = subjectGen;
   sessionEndedByTimer = true; // block any in-flight mic answer (onend fires async) from reopening this session
   if(recognition && isListening){
     clearTimeout(micSilenceTimer);
@@ -1328,6 +1372,7 @@ async function endSessionByTimer(){
   if(input) input.disabled = true;
   const micBtn = document.getElementById('mic-btn');
   if(micBtn) micBtn.disabled = true;
+  closeClassControls('⏰ Class time is up');
 
   // Auto-mark subject as done for today and increment session count
   if(curStudent && curSubject){
@@ -1379,12 +1424,14 @@ async function endSessionByTimer(){
       })
     });
     const data = await res.json();
+    if(myGen !== subjectGen) return; // the student already left this subject
     let msg = data.content?.find(b=>b.type==='text')?.text || `Time is up for today's session! Great work. See you next time!`;
     if(isMath) msg += ' ' + MATH_END_REMINDER;
     else if(keyShow() && keyReminder()) msg += ' ' + keyReminder();
     if(fbArea) fbArea.innerHTML = `<div class="feedback" style="background:rgba(40,120,60,0.12);color:#042C53;border:1px solid rgba(40,120,80,0.4);font-size:15px;line-height:1.8"><strong>⏰ Class time is up!</strong><br><br>${msg}</div>`;
     safeReadAloud(msg);
   } catch(e){
+    if(myGen !== subjectGen) return;
     if(fbArea) fbArea.innerHTML = `<div class="feedback" style="background:rgba(40,120,60,0.12);color:#042C53;border:1px solid rgba(40,120,80,0.4);font-size:15px;line-height:1.8"><strong>⏰ Class time is up!</strong><br><br>${isMath ? 'Great work today! ' + MATH_END_REMINDER : "Great work today! Time to take a break. We'll continue next time."}</div>`;
     if(isMath) safeReadAloud('Great work today! ' + MATH_END_REMINDER);
     else if(keyShow() && keyReminder()) safeReadAloud(keyReminder());
@@ -1466,8 +1513,8 @@ function resetSubjColors(){
   const topbar = document.querySelector('.tutor-topbar');
   if(topbar) topbar.style.borderBottomColor = '';
 }
-function goHome(){ stopRead(); clearInterval(classTimerInterval); classTimerInterval=null; resetSubjColors(); closeMathGames(); closeExtGames(); closePaperPractice(); const mgFab=document.getElementById('math-games-fab'); if(mgFab) mgFab.style.display='none'; const egFab=document.getElementById('ext-games-fab'); if(egFab) egFab.style.display='none'; showScreen('home'); }
-function goSubjects(){ stopRead(); resetSubjColors(); closeMathGames(); closeExtGames(); closePaperPractice(); const mgFab=document.getElementById('math-games-fab'); if(mgFab) mgFab.style.display='none'; const egFab=document.getElementById('ext-games-fab'); if(egFab) egFab.style.display='none'; showScreen('subjects'); }
+function goHome(){ dropPreviousLesson(); resetSubjColors(); closeMathGames(); closeExtGames(); closePaperPractice(); const mgFab=document.getElementById('math-games-fab'); if(mgFab) mgFab.style.display='none'; const egFab=document.getElementById('ext-games-fab'); if(egFab) egFab.style.display='none'; showScreen('home'); }
+function goSubjects(){ dropPreviousLesson(); resetSubjColors(); closeMathGames(); closeExtGames(); closePaperPractice(); const mgFab=document.getElementById('math-games-fab'); if(mgFab) mgFab.style.display='none'; const egFab=document.getElementById('ext-games-fab'); if(egFab) egFab.style.display='none'; showScreen('subjects'); }
 
 // ── TEACHER DASHBOARD ──
 const DASH_PASSWORD = 'mapao2024';
@@ -1830,6 +1877,18 @@ function openSubject(subjectId){
   const list = SUBJECTS[curStudent];
   curSubject = list.find(s=>s.id===subjectId);
   if(!curSubject) return;
+  dropPreviousLesson();
+  clearTranscript(); // the previous subject's spoken/typed answer
+  micAccumulated = '';
+  const readBtn = document.getElementById('btn-read');
+  readBtn.textContent = '▶ Read'; readBtn.style.background = ''; readBtn.style.color = ''; readBtn.style.fontWeight = ''; readBtn.style.animation = '';
+  document.getElementById('btn-next').innerHTML = 'Next →';
+  document.getElementById('btn-hint').textContent = 'Hint';
+  document.getElementById('btn-wrong').textContent = 'Reteach';
+  document.getElementById('btn-send').disabled = false;
+  document.getElementById('class-timer-play').disabled = false;
+  document.getElementById('class-timer-play').style.display = '';
+  document.getElementById('class-timer-pause').style.display = 'none';
   sessionHints = 0;
   sessionQuestionIndex = 0;
   lastQuestion = '';
@@ -2013,7 +2072,9 @@ async function beginSession(){
   // Make sure this student's cloud progress (session count, last lesson) has finished
   // loading before we calculate the session number — prevents a returning student
   // being treated as "session 1" due to a Supabase sync race on slow/mobile connections.
+  const myGen = subjectGen;
   if(window._cloudSyncPromise){ try{ await window._cloudSyncPromise; } catch(e){} }
+  if(myGen !== subjectGen) return;
 
   keyReset();
   // History of Christendom uses only the prepared lessons — never an AI-invented one.
@@ -2160,6 +2221,7 @@ Respond in plain, natural tutor voice — no markdown, no bullet symbols.`;
       })
     });
     const data = await res.json();
+    if(myGen !== subjectGen) return; // lesson for a subject the student already left
     if(data.error){
       document.getElementById('ai-response').textContent = `Error from AI: ${data.error.message || JSON.stringify(data.error)}. Please try again in a moment.`;
       btn.disabled = false; btn.innerHTML = '✦ Begin Session';
@@ -2243,6 +2305,7 @@ Respond in plain, natural tutor voice — no markdown, no bullet symbols.`;
     // Hide diagnostic banner after first session begins
     document.getElementById('diag-banner').style.display = 'none';
   } catch(e){
+    if(myGen !== subjectGen) return;
     document.getElementById('ai-response').textContent = /took too long/i.test(e.message || '')
       ? e.message + '. Please tap Begin again in a moment.'
       : 'Connection error: ' + e.message + '. Please check your internet and try again.';
@@ -2358,7 +2421,7 @@ function onVoicePickerChange(){
   const sel = document.getElementById('voice-picker');
   manualVoiceOverride = sel.value === 'auto' ? null : sel.value;
   localStorage.setItem('voiceOverride', sel.value);
-  const text = document.getElementById('ai-response').textContent;
+  const text = screenText();
   if(text && !text.includes('Tap "Begin')){ stopRead(); readAloud(text); }
 }
 
@@ -2422,8 +2485,20 @@ function readAloud(text, targetEl, preservePaused){
     // overwrite the newer content already rendered in ai-response.
     if(myGen !== readGeneration) return;
     readingStopped = false;
-    ensureVoices(()=>_doReadAloud(text, targetEl, null, preservePaused));
+    ensureVoices(()=>{ if(myGen === readGeneration) _doReadAloud(text, targetEl, null, preservePaused); });
   }, 400);
+}
+
+// The lesson text on screen with its line breaks (textContent alone glues paragraphs together)
+function screenText(){
+  const el = document.getElementById('ai-response');
+  return Array.from(el.childNodes, n => n.nodeName === 'BR' ? '\n' : n.textContent).join('');
+}
+// Relative time needed to say a word: its letters, plus the pause after punctuation
+function wordWeight(w){
+  const letters = w.replace(/[^A-Za-zÀ-ÿ0-9]/g,'').length;
+  const pause = /[.!?:]["'”’)]*$/.test(w) ? 6 : (/[,;—]["'”’)]*$/.test(w) ? 3 : 0);
+  return letters + 1 + pause;
 }
 
 function sanitizeForTTS(text){
@@ -2510,7 +2585,10 @@ function _doReadAloud(text, targetEl, startChunk, preservePaused){
 
   // Prepare word highlight spans — skip rebuild if resuming (startChunk set, spans already exist)
   const sessionBody = targetEl || document.getElementById('ai-response');
-  if(startChunk == null){
+  const wordList = text.split(/\s+/).filter(Boolean);
+  // On resume, rebuild too if something else (e.g. tutor feedback) replaced the text on screen
+  const sameOnScreen = Array.from(sessionBody.querySelectorAll('.hl-word'), s=>s.textContent).join(' ') === wordList.join(' ');
+  if(startChunk == null || !sameOnScreen){
     const words = text.split(/(\s+)/);
     highlightWords = [];
     let html = '';
@@ -2580,15 +2658,52 @@ function _doReadAloud(text, targetEl, startChunk, preservePaused){
 
   const chunks = splitIntoChunks(text, 20); // 20-word chunks for precise pause/resume
   let chunkIndex = (startChunk != null && startChunk > 0) ? startChunk : 0;
+  const readSession = readGeneration; // a chain from an older read must never speak again
+
+  // FIX (Dec 1 2026): find the word from WHERE the voice is in the text, not by counting events.
+  // Positions are counted in non-space characters, so they match even if chunk spacing differs.
+  const wordStarts = [];
+  wordList.reduce((n, w)=>{ wordStarts.push(n); return n + w.length; }, 0);
+  const flat = wordList.join('');
+  let cursor = 0;
+  const chunkStarts = chunks.map(c=>{
+    const f = c.replace(/\s+/g,'');
+    const at = flat.indexOf(f, cursor);
+    const start = at < 0 ? cursor : at;
+    cursor = start + f.length;
+    return start;
+  });
+  function wordAt(pos){
+    let lo = 0, hi = wordStarts.length - 1;
+    while(lo < hi){ const mid = Math.ceil((lo + hi) / 2); if(wordStarts[mid] <= pos) lo = mid; else hi = mid - 1; }
+    return lo;
+  }
+  function markWord(i){
+    const el = document.getElementById('hw' + i);
+    if(!el || el.classList.contains('reading-word')) return;
+    document.querySelectorAll('.hl-word.reading-word').forEach(x=>x.classList.remove('reading-word'));
+    el.classList.add('reading-word');
+    followWord(el); // autoscroll so the highlighted word stays visible
+    currentWordIndex = i;
+  }
 
   function speakChunk(){
+    if(readSession !== readGeneration){ clearInterval(resumeHack); return; }
     pausedChunkIndex = chunkIndex;   // keep module-scope in sync for pause
     pausedWordIndex = currentWordIndex;
     if(isPaused){ clearInterval(resumeHack); return; } // paused — don't finishRead, preserve state
     if(readingStopped){ clearInterval(resumeHack); finishRead(); return; }
     if(chunkIndex >= chunks.length){ clearInterval(resumeHack); finishRead(); return; }
 
-    const utt = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+    const myChunk = chunkIndex;
+    const chunkText = chunks[myChunk];
+    const firstWord = wordAt(chunkStarts[myChunk]);
+    const lastWord = wordAt(chunkStarts[myChunk] + chunkText.replace(/\s+/g,'').length - 1);
+    const weights = wordList.slice(firstWord, lastWord + 1).map(wordWeight);
+    const chunkWeight = weights.reduce((a, b)=>a + b, 0) || 1;
+    const paceKey = (chosenVoice ? chosenVoice.name : 'default') + '|' + speed;
+    let startedAt = 0;
+    const utt = new SpeechSynthesisUtterance(chunkText);
     utt.rate = speed;
     utt.pitch = pitch;
     utt.lang = isSpanish ? 'es-MX' : 'en-US';
@@ -2600,6 +2715,9 @@ function _doReadAloud(text, targetEl, startChunk, preservePaused){
       if(myGen !== readGeneration){ window.speechSynthesis.cancel(); return; }
       if(readingStopped){ window.speechSynthesis.cancel(); return; }
       isReading = true;
+      startedAt = Date.now();
+      currentWordIndex = firstWord; // every chunk starts from its own first word, so errors cannot add up
+      if(NEEDS_TTS_WATCHDOG && !boundaryFired) markWord(firstWord);
       // Hide any "tap to enable audio" hint — audio is now playing.
       const hint = document.getElementById('tts-blocked-hint');
       if(hint) hint.style.display = 'none';
@@ -2607,25 +2725,24 @@ function _doReadAloud(text, targetEl, startChunk, preservePaused){
       document.getElementById('btn-read').style.display = 'none';
       document.getElementById('btn-pause-read').style.display = '';
       document.getElementById('btn-resume-read').style.display = 'none';
-      // Edge timed-highlight fallback: if onboundary hasn't fired within 600 ms, advance
-      // words by estimated duration (~350 ms/word at rate=0.9, scaled by speed).
+      // Edge timed-highlight fallback: if onboundary hasn't fired within 600 ms, follow
+      // the voice by estimated time. Longer words and punctuation take longer, and the
+      // pace is measured from each finished chunk for this voice and speed.
       // 600 ms (down from 2 s) because Edge often never fires onboundary at all;
       // waiting 2 s meant half the first sentence was spoken with no highlight.
       if(NEEDS_TTS_WATCHDOG){
         setTimeout(()=>{
-          if(boundaryFired || readingStopped) return; // onboundary working — no need
-          const msPerWord = Math.round(350 / (speed || 0.9));
+          if(boundaryFired || readingStopped || myGen !== readGeneration || finished) return; // onboundary working — no need
           timedHlInterval = setInterval(()=>{
-            if(readingStopped || boundaryFired){ clearInterval(timedHlInterval); timedHlInterval=null; return; }
-            document.querySelectorAll('.hl-word.reading-word').forEach(el=>el.classList.remove('reading-word'));
-            const el = document.getElementById('hw' + currentWordIndex);
-            if(el){
-              el.classList.add('reading-word');
-              followWord(el);
-              currentWordIndex++;
-            }
-          }, msPerWord);
-        }, 600);
+            if(readingStopped || boundaryFired || myGen !== readGeneration){ clearInterval(timedHlInterval); timedHlInterval=null; return; }
+            const msPerUnit = ttsPace[paceKey] || 62 / (speed || 0.9);
+            let left = (Date.now() - startedAt) / msPerUnit;
+            let k = 0;
+            while(k < weights.length - 1 && left >= weights[k]){ left -= weights[k]; k++; }
+            ttsNoEvents[paceKey] = true;
+            markWord(firstWord + k);
+          }, 60);
+        }, ttsNoEvents[paceKey] ? 0 : 600); // no 600 ms lag again once the voice is known to be silent
       }
     };
     // Edge sometimes fires onstart late or not at all — apply button state
@@ -2644,23 +2761,24 @@ function _doReadAloud(text, targetEl, startChunk, preservePaused){
 
     // Word boundary highlighting + autoscroll
     let boundaryFired = false;
+    let finished = false;
     utt.onboundary = (e)=>{
-      if(e.name !== 'word') return;
+      if(e.name !== 'word' || myGen !== readGeneration) return;
       boundaryFired = true;
-      // Clear previous highlight
-      document.querySelectorAll('.hl-word.reading-word').forEach(el=>el.classList.remove('reading-word'));
-      const el = document.getElementById('hw' + currentWordIndex);
-      if(el){
-        el.classList.add('reading-word');
-        // Autoscroll so highlighted word is visible
-        followWord(el);
-        currentWordIndex++;
-      }
+      const before = chunkText.slice(0, e.charIndex || 0).replace(/\s+/g,'').length;
+      markWord(wordAt(chunkStarts[myChunk] + before));
     };
 
     utt.onend = ()=>{
+      finished = true;
       if(timedHlInterval){ clearInterval(timedHlInterval); timedHlInterval=null; }
       if(myGen !== readGeneration){ clearInterval(resumeHack); return; } // stale utterance
+      // Learn this voice's real speed from how long the chunk took
+      const took = startedAt ? Date.now() - startedAt : 0;
+      if(!readingStopped && !isPaused && took > 800){
+        const measured = took / chunkWeight;
+        ttsPace[paceKey] = ttsPace[paceKey] ? (ttsPace[paceKey] + measured) / 2 : measured;
+      }
       if(isPaused){ clearInterval(resumeHack); return; } // paused — don't advance chunk
       if(readingStopped){ clearInterval(resumeHack); finishRead(); return; }
       chunkIndex++;
@@ -2668,6 +2786,7 @@ function _doReadAloud(text, targetEl, startChunk, preservePaused){
     };
 
     utt.onerror = (e)=>{
+      finished = true;
       if(timedHlInterval){ clearInterval(timedHlInterval); timedHlInterval=null; }
       if(myGen !== readGeneration){ clearInterval(resumeHack); return; } // stale utterance
       if(isPaused){ clearInterval(resumeHack); return; } // paused — cancel() was called by pauseReadAloud(); preserve state for resume
@@ -2800,7 +2919,7 @@ function startReadAloud(){
   if(readBtn){ readBtn.style.background = ''; readBtn.style.color = ''; readBtn.style.fontWeight = ''; readBtn.style.animation = ''; readBtn.textContent = '▶ Read'; }
   // Use pending text (set by promptTapToListen) or current response text
   const hasPending = !!_pendingReadText;
-  const rawText = _pendingReadText || document.getElementById('ai-response').textContent;
+  const rawText = _pendingReadText || screenText();
   _pendingReadText = null;
   // Strip spinner/placeholder text before attempting TTS
   const text = rawText.replace(/\s*Generating.*?\.{0,3}\s*/gi,'').trim();
@@ -2825,13 +2944,15 @@ function startReadAloud(){
   // Edge Mobile enforces a strict ~100 ms gesture window; a 120 ms delay was
   // previously used here but exceeded it, causing silent autoplay-blocked fails.
   // On re-reads (no pending text, no live gesture) keep 400 ms to clear stuck state.
+  const myGen = ++readGeneration;
   const doSpeak = ()=>{
+    if(myGen !== readGeneration) return; // stopped or replaced while waiting
     readingStopped = false;
     // Eagerly show Pause button so it's available even if onstart fires late (F.C. fix)
     if(readBtn) readBtn.style.display = 'none';
     const pauseBtn = document.getElementById('btn-pause-read');
     if(pauseBtn) pauseBtn.style.display = '';
-    ensureVoices(()=>_doReadAloud(text));
+    ensureVoices(()=>{ if(myGen === readGeneration) _doReadAloud(text); });
   };
   if(hasPending){
     doSpeak(); // synchronous — stay inside user-gesture context on Edge Mobile
@@ -2862,11 +2983,13 @@ function resumeReadAloud(){
   document.getElementById('btn-pause-read').style.display = '';
   document.getElementById('btn-resume-read').style.display = 'none';
   // Restart from the saved chunk position
-  ensureVoices(()=>_doReadAloud(pausedFullText, null, pausedChunkIndex, true));
+  const myGen = readGeneration;
+  ensureVoices(()=>{ if(myGen === readGeneration) _doReadAloud(pausedFullText, null, pausedChunkIndex, true); });
 }
 
 // FIX: Stop now sets readingStopped flag so chunks don't restart
 function stopRead(){
+  readGeneration++; // also cancels a read that is still waiting to start
   readingStopped = true;
   isPaused = false;
   if(window.speechSynthesis) window.speechSynthesis.cancel();
@@ -2874,7 +2997,7 @@ function stopRead(){
 }
 
 function updateSpeed(){
-  if(window.speechSynthesis.speaking){ stopRead(); readAloud(document.getElementById('ai-response').textContent); }
+  if(window.speechSynthesis.speaking){ stopRead(); readAloud(screenText()); }
 }
 
 // ══════════════════════════════════════════════
@@ -2961,6 +3084,7 @@ async function reteachConcept(){
   if(notebookStage === 1){ handleNotebookReply(''); return; } // notebook activity: just remind, no reteach
   if(typeof bankState !== 'undefined' && bankState.active){ bankReteach(); return; }
   stopMicSilently(); // don't let TTS play over a still-listening mic
+  const myGen = subjectGen;
   const btn = document.getElementById('btn-wrong');
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','mic-btn'].forEach(id=>{
     const el = document.getElementById(id); if(el){ el.disabled=true; }
@@ -2983,11 +3107,13 @@ async function reteachConcept(){
       })
     });
     const data = await res.json();
+    if(myGen !== subjectGen || sessionEndedByTimer) return;
     const text = data.content?.find(b=>b.type==='text')?.text || "That's okay! Let's think about this differently.";
     const cleanText = stripDirectiveTags(text);
     fbArea.innerHTML = `<div class="feedback" style="background:#2A0A08;color:#FFBBB0;border:1px solid #8B3A30"><strong>📖 Let me explain it another way:</strong><br><br>${cleanText}</div>`;
     safeReadAloud(cleanText);
   } catch(e){
+    if(myGen !== subjectGen || sessionEndedByTimer) return;
     fbArea.innerHTML = `<div class="feedback" style="background:#2A0A08;color:#FFBBB0">That's okay! Let's think about it differently. Look back at what we just read — what was the main thing that happened?</div>`;
   }
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','mic-btn'].forEach(id=>{
@@ -3010,6 +3136,7 @@ async function giveHint(){
     document.getElementById('hint-ct').textContent = sessionHints;
   }
   if(typeof bankState !== 'undefined' && bankState.active){ bankHint(); return; }
+  const myGen = subjectGen;
   const btn = document.getElementById('btn-hint');
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','mic-btn'].forEach(id=>{
     const el = document.getElementById(id); if(el) el.disabled=true;
@@ -3027,11 +3154,13 @@ async function giveHint(){
       })
     });
     const data = await res.json();
+    if(myGen !== subjectGen || sessionEndedByTimer) return;
     const hint = data.content?.find(b=>b.type==='text')?.text||'Think about what you know — take your time!';
     const cleanHint = stripDirectiveTags(hint);
     document.getElementById('fb-area').innerHTML = `<div class="feedback" style="background:#0D2040;color:#A8D0FF"><strong>Hint ${sessionHints}:</strong> ${cleanHint}</div>`;
     safeReadAloud(cleanHint);
   } catch(e){
+    if(myGen !== subjectGen || sessionEndedByTimer) return;
     document.getElementById('fb-area').innerHTML = `<div class="feedback" style="background:#0D2040;color:#A8D0FF"><strong>Hint:</strong> Think about what you remember from last time — the answer is closer than you think!</div>`;
   }
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','mic-btn'].forEach(id=>{
@@ -3105,6 +3234,9 @@ function keyWrapUp(){
 // confirm that the mother has checked it.
 // ══════════════════════════════════════════════
 const NOTEBOOK_CONFIRM_Q = 'Has your mother checked your notebook?';
+// The AI sometimes asks the notebook question but forgets the tag; both mean "notebook time"
+function isNotebookReply(text){ return /\[NOTEBOOK\]/i.test(text) || text.includes(NOTEBOOK_CONFIRM_Q); }
+const STAY_ON_SUBJECT = "STAY ON THIS SUBJECT AND TODAY'S LESSON: never change to another subject or topic; if the student talks about something else, kindly bring them back to the lesson question.";
 // Shown when History of Christendom has no prepared lesson left (Nov 27 2026)
 const CHRISTENDOM_NOT_READY = 'The next History of Christendom lessons are not ready yet. Please tell your mother.';
 // Said at the end of every Math lesson (Nov 27 2026)
@@ -3136,6 +3268,7 @@ function enableAnswerButtons(){
   });
 }
 async function startNotebookActivity(){
+  const myGen = subjectGen;
   notebookStage = 1;
   const gradeCtx = {AL:'Grade 9–12',FA:'Grade 1–4 — simple warm language',FC:'Grade 1–4 — simple warm language',LJ:'Kindergarten with Grade 3 logic — very short playful sentences'};
   const lesson = (currentLessonText || document.getElementById('ai-response').textContent).substring(0, 1200);
@@ -3155,7 +3288,7 @@ async function startNotebookActivity(){
   if(!text){
     text = `Great work today! Now open your notebook. Write down 3 examples of what we learned today. Then show your notebook to your mother so she can correct it. ${NOTEBOOK_CONFIRM_Q}`;
   }
-  if(sessionEndedByTimer) return;
+  if(myGen !== subjectGen || sessionEndedByTimer) return;
   showNotebookMessage(text);
 }
 function handleNotebookReply(answer){
@@ -3165,21 +3298,24 @@ function handleNotebookReply(answer){
   let msg;
   if(YES.test(a) && !STARTS_NO.test(a)){
     notebookStage = 2;
+    // Mark done first, so the save also records it in the cloud
+    try { localStorage.setItem(getDoneKey(curStudent, curSubject.id), '1'); } catch(e){}
     if(typeof bankState !== 'undefined' && bankState.active) bankComplete();
+    else saveSession(curStudent, curSubject.id, getSession(curStudent, curSubject.id));
     msg = 'Wonderful! Thank you for showing your notebook to your mother. You worked very hard today — well done!';
     if(curSubject && curSubject.isMath) msg += ' ' + MATH_END_REMINDER;
     else if(keyShow()) msg += ' ' + keyWrapUp() + ' ' + LESSON_END_REMINDER;
     document.getElementById('fb-area').innerHTML = `<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7">✅ ${msg}</div>`;
     document.getElementById('ai-question-box').innerHTML = `<div style="font-size:13px;color:#1A1A1A;line-height:1.8;">📓 Notebook checked by mother ✓</div>`;
     lastQuestion = '';
-    mcClear();
+    finishClass(); // the class is over: stop the timer and show the subject as done
     safeReadAloud(msg);
   } else {
     msg = `That's okay! Finish writing your 3 examples, then show your notebook to your mother so she can check it. ${NOTEBOOK_CONFIRM_Q} Tell me yes when she has.`;
     if(typeof bankState !== 'undefined' && bankState.active) msg = bankNotYetText() + ' ' + NOTEBOOK_CONFIRM_Q;
     showNotebookMessage(msg);
+    enableAnswerButtons();
   }
-  enableAnswerButtons();
 }
 
 // ══════════════════════════════════════════════
@@ -3188,6 +3324,7 @@ function handleNotebookReply(answer){
 async function nextQuestion(){
   if(typeof bankState !== 'undefined' && bankState.active){ bankNext(); return; }
   stopMicSilently(); // don't let TTS play over a still-listening mic
+  const myGen = subjectGen;
   const btn = document.getElementById('btn-next');
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','btn-next','mic-btn'].forEach(id=>{
     const el = document.getElementById(id); if(el) el.disabled=true;
@@ -3212,6 +3349,7 @@ async function nextQuestion(){
       showNotebookMessage(`Remember: write 3 examples in your notebook and show it to your mother. ${NOTEBOOK_CONFIRM_Q}`);
     } else {
       await startNotebookActivity();
+      if(myGen !== subjectGen || sessionEndedByTimer) return;
     }
     enableAnswerButtons();
     btn.innerHTML='Next →';
@@ -3219,22 +3357,23 @@ async function nextQuestion(){
   }
   // FIX (Sep 23 2026): the AI used to receive NO lesson text here, so it often
   // started the whole lesson over (greeting + reading again) — the "reading loop".
-  const lessonCtx = (currentLessonText || '').substring(0, 1500);
+  const lessonCtx = (currentLessonText || '').substring(0, 6000);
   try {
     const res = await fetchWithTimeout('https://divine-sunset-f2ee.panicovillegas.workers.dev',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         model:'claude-sonnet-4-6',max_tokens:600,
-        messages:[{role:'user',content:`${UNIVERSAL_RULES}\n${curSubject.prompt}\nSTUDENT: ${studentNames[curStudent]}\n${alreadyAsked}\nTODAY'S LESSON (already read to the student — do NOT read it again, do NOT greet, do NOT restart the lesson):\n"${lessonCtx}"\n\nContinue the session with ONE NEXT question about today's lesson above. Ask a DIFFERENT question — never repeat any question already asked. Be specific, cite the source, never give away the answer. TEACH BEFORE ASKING: if the question uses any concept or term that the lesson text above does not explain, first teach it in 2–4 simple sentences, then ask. ${notebookStage === 0 && notebookTimeLeft() ? 'If today\'s lesson has NO more new questions to ask, do not invent a repeat — instead give the ' + notebookInstructions() : ''} Subject: ${curSubject.name}.`}]
+        messages:[{role:'user',content:`${UNIVERSAL_RULES}\n${curSubject.prompt}\nSTUDENT: ${studentNames[curStudent]}\n${alreadyAsked}\nTODAY'S LESSON (already read to the student — do NOT read it again, do NOT greet, do NOT restart the lesson):\n"${lessonCtx}"\n\nContinue the session with ONE NEXT question about today's lesson above. Ask a DIFFERENT question — never repeat any question already asked. Be specific, cite the source, never give away the answer. ${STAY_ON_SUBJECT} TEACH BEFORE ASKING: if the question uses any concept or term that the lesson text above does not explain, first teach it in 2–4 simple sentences, then ask. ${notebookStage === 0 && notebookTimeLeft() ? 'If today\'s lesson has NO more new questions to ask, do not invent a repeat — instead give the ' + notebookInstructions() : ''} Subject: ${curSubject.name}.`}]
       })
     });
     const data = await res.json();
+    if(myGen !== subjectGen || sessionEndedByTimer) return;
     const text = data.content?.find(b=>b.type==='text')?.text||'Could not generate next question.';
     // Strip [SHOW_PAGE:]/[SHOW_IMAGE:]/markdown so what's shown matches what's
     // spoken (sanitizeForTTS strips the same tags in safeReadAloud below).
     const cleanText = stripDirectiveTags(text);
-    if(/\[NOTEBOOK\]/i.test(text)){
+    if(isNotebookReply(text)){
       notebookStage = 1;
       showNotebookMessage(cleanText);
       enableAnswerButtons();
@@ -3265,7 +3404,9 @@ async function nextQuestion(){
     // nicely-formatted blue boxes instead of being replaced by raw highlight
     // spans of the full response text.
     safeReadAloud(cleanText);
-  } catch(e){ document.getElementById('ai-question-box').innerHTML='<span style="color:var(--vg-text3)">Connection error. Please try again.</span>'; mcShowFor(lastQuestion); }
+  } catch(e){
+    if(myGen !== subjectGen || sessionEndedByTimer) return;
+    document.getElementById('ai-question-box').innerHTML='<span style="color:var(--vg-text3)">Connection error. Please try again.</span>'; mcShowFor(lastQuestion); }
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','btn-next','mic-btn'].forEach(id=>{
     const el = document.getElementById(id); if(el) el.disabled=false;
   });
@@ -3498,7 +3639,7 @@ async function respondToAnswer(studentAnswer, mcInfo){ // mcInfo (optional): {ri
   });
   document.getElementById('btn-send').disabled = true;
 
-  const lessonText = (currentLessonText || document.getElementById('ai-response').textContent).substring(0, 1200);
+  const lessonText = (currentLessonText || document.getElementById('ai-response').textContent).substring(0, 6000);
   const questionContext = questionForThisAnswer ? `\n\nThe specific question you asked the student was:\n"${questionForThisAnswer}"` : '';
   const gradeCtx = {
     AL:'Grade 9–12 — mature, analytical, Thomistic vocabulary',
@@ -3536,19 +3677,19 @@ Respond in this exact order — no labels, no bullet points, plain tutor voice:
 
 TEACH BEFORE ASKING: if a NEW question uses any concept or term that the lesson content above does not explain, first teach it in 2–4 simple sentences, then ask it.
 
-Never say the student is jumping ahead. Stay within Catholic classical content. Do not start with "I".`}]
+Never say the student is jumping ahead. ${STAY_ON_SUBJECT} Stay within Catholic classical content. Do not start with "I".`}]
       })
     });
     const data = await res.json();
     // A newer answer was submitted while this one was still in flight — never let a
     // late, stale response overwrite the newer question/feedback now on screen.
-    if(myAnswerGen !== answerGeneration) return;
+    if(myAnswerGen !== answerGeneration || sessionEndedByTimer) return;
     if(data.error) throw new Error(data.error.message);
     const reply = data.content?.find(b=>b.type==='text')?.text || "Good try! Let's keep going.";
     // Strip [SHOW_PAGE:]/[SHOW_IMAGE:]/markdown so what's shown matches what's
     // spoken (sanitizeForTTS strips the same tags in safeReadAloud below).
     const cleanReply = stripDirectiveTags(reply);
-    if(/\[NOTEBOOK\]/i.test(reply)){
+    if(isNotebookReply(reply)){
       notebookStage = 1;
       showNotebookMessage(cleanReply);
       sessionQuestionIndex++;
@@ -3576,11 +3717,11 @@ Never say the student is jumping ahead. Stay within Catholic classical content. 
     saveProgress(curStudent, curSubject.id, sessionQuestionIndex, lastQuestion);
     mcShowFor(lastQuestion); // same question re-asked → same options (wrong ones struck out); new question → new options
   } catch(e){
-    if(myAnswerGen !== answerGeneration) return; // stale call — a newer answer is already in flight/displayed
+    if(myAnswerGen !== answerGeneration || sessionEndedByTimer) return; // stale call, or the class already ended
     mcRender(); // let the student tap again after a connection error
     fbArea.innerHTML = `<div class="feedback" style="background:#1E1630;color:#C0B0E0">Connection error. Please check your internet and try again.</div>`;
   }
-  if(myAnswerGen !== answerGeneration) return; // stale call — the newer call owns re-enabling the UI
+  if(myAnswerGen !== answerGeneration || sessionEndedByTimer) return; // stale call — the newer call owns re-enabling the UI
   // Re-enable all response buttons after AI evaluation completes
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','mic-btn'].forEach(id=>{
     const el = document.getElementById(id); if(el) el.disabled = false;
