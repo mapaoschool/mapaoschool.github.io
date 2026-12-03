@@ -246,7 +246,7 @@ async function bankRespond(answer, mcInfo, myGen){
 `Grade ${bankState.bank.grader || BANK_GRADERS[curStudent] || 'a student'}'s answer. The teacher's manual answer is the standard.
 
 LESSON:
-"${currentLessonText.substring(0,2500)}"
+"${currentLessonText.substring(0,6000)}"
 ${q.concept ? '\nCONCEPT TAUGHT: ' + q.concept : ''}
 
 QUESTION: "${q.q}"

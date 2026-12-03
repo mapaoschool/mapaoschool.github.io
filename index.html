@@ -22,6 +22,7 @@
 <script src="bank-fa-aesop.js"></script>
 <script src="bank-fc-aesop.js"></script>
 <script src="bank-lj-aesop.js"></script>
+<script src="aesop-ethics.js"></script>
 <script src="bank-al-science.js"></script>
 <script src="bank-fa-science.js"></script>
 <script src="bank-fc-science.js"></script>
@@ -932,6 +933,10 @@ const AESOP_DISCUSSION_RULES = `
 THEN AND NOW (A.L. Philosophy): Whenever a fable's action or moral, or something the student raises about it, contradicts Christian teaching (for example deceit, revenge, pride, "might makes right", helping only for reward), say so plainly and analyze it in this order: (1) THEN: how people of that time saw it, in ancient Greece, including the limits they themselves set; do not claim that all Greeks approved. (2) NOW: how we see it thanks to Christianity, with Scripture and St. Augustine or St. Thomas Aquinas. (3) WHY it changes the judgment of the fable. If there is no real contradiction, do not invent one. Cite only what you are sure of.
 Example, The Bat and the Weasels: THEN, cunning was often admired (Odysseus, Hermes), yet there were limits: in the Iliad (Book IX) Achilles hates the man who hides one thing and says another, and Aristotle calls falsehood base (Ethics IV.7). NOW, a lie is never lawful, even to save one's life (St. Augustine, On Lying; ST II-II q.110 a.3), though we may prudently keep the truth back; "putting away lying, speak ye the truth" (Eph. 4:25).
 DISCUSSION: A question, objection, doubt or opinion from the student is NOT a wrong answer. Answer it directly and honestly, grant what is true in it, and reason from principles. Do not just repeat the lesson.`;
+
+// AESOP MORALS AND ETHICS (Dec 3 2026, all students' Philosophy)
+const AESOP_MORAL_RULES = `
+FABLE MORALS AND ETHICS (every Aesop lesson, adapted to the student's age): after the fable, always give in this order: (1) THE ORIGINAL MORAL as the old collections give it; if none is printed or you are not sure, say so and do not invent a quotation; (2) HOW IT WAS SEEN BEFORE CHRIST, in the culture of ancient Greece, without claiming that all Greeks agreed; (3) THE CHRISTIAN MORAL, faithful to traditional Catholic teaching; (4) ETHICS: judge the act, its end and its means; a good end never justifies a bad means. The comprehension questions must ask, one at a time: the pre-Christian moral, the Christian moral, and one ethics question about them.`;
 
 const UNIVERSAL_RULES = `
 UNIVERSAL RULES (apply to every subject):
@@ -2293,7 +2298,7 @@ This is the first Math session. Before any regular lessons, run a short diagnost
    - Identify 3–5 words from the fable that the student may not know (e.g. archaic, figurative, or uncommon words). For each word: give its meaning in simple language, then use it in a short new sentence.
    - Then explain the fable in your own words in 2–3 simple sentences: what happened, and why.
    - Only AFTER this explanation, ask the comprehension/discussion questions.
-TIME LIMIT: This is a 10-minute session. Keep the reading brisk, vocabulary brief (1 sentence per word), and limit to 2 comprehension questions maximum.` : '';
+TIME LIMIT: This is a 10-minute session. Keep the reading brisk, vocabulary brief (1 sentence per word), and ask 3 questions: pre-Christian moral, Christian moral, ethics.` : '';
 
   const bibleVocabStep = isBible ? `
 5a. VOCABULARY & EXPLANATION — REQUIRED after the lesson reading, before any questions:
@@ -2324,6 +2329,7 @@ TIME LIMIT: This is a 10-minute session. Keep the reading brisk, vocabulary brie
   const prompt = `${UNIVERSAL_RULES}
 
 ${curSubject.prompt}
+${isAesop ? AESOP_MORAL_RULES : ''}
 ${curSubject.id === 'AL-aesop' ? AESOP_DISCUSSION_RULES : ''}
 ${mathDiagInstruction}
 
@@ -2338,7 +2344,7 @@ Generate today's complete lesson. Structure it exactly like this:
 3. Say: "I am going to ${isNarnia ? 'tell you the story' : 'read'} now. Please listen carefully."
 ${lessonInstruction}
 ${vocabStep}
-5. After the ${isNarnia ? 'retelling' : 'reading'}${hasVocab ? ' and vocabulary explanation' : ''}, ask ${hasVocab ? '2' : '2–3'} comprehension or discussion questions — ONE AT A TIME. Wait for answer before next question.
+5. After the ${isNarnia ? 'retelling' : 'reading'}${hasVocab ? ' and vocabulary explanation' : ''}, ask ${isAesop ? '3' : (hasVocab ? '2' : '2–3')} comprehension or discussion questions — ONE AT A TIME. Wait for answer before next question.
 6. End with encouragement and preview of next session
 
 SESSION NUMBER RULE: If you mention the session number, say exactly "Session ${sessionNumber}" — never a different session number. Book numbering (Lesson, Chapter, Fable, Page) is separate from the session number — call it "Lesson", "Chapter", "Fable" or "Page", never "Session".
@@ -3383,7 +3389,7 @@ const CHRISTENDOM_NOT_READY = 'The next History of Christendom lessons are not r
 // Said at the end of every Math lesson (Nov 27 2026)
 const MATH_END_REMINDER = 'Now continue with your other subjects until your mother calls you to do Math with your book and workbook.';
 function notebookQuestionLimit(){
-  return (curSubject && (curSubject.isAesop || curSubject.isBible)) ? 2 : 3;
+  return (curSubject && (curSubject.isBible)) ? 2 : 3;
 }
 function notebookBudgetReached(){
   const unique = new Set(sessionAskedQuestions.map(q => q.toLowerCase().trim())).size;
@@ -3505,7 +3511,7 @@ async function nextQuestion(){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         model:'claude-sonnet-4-6',max_tokens:600,
-        messages:[{role:'user',content:`${UNIVERSAL_RULES}\n${curSubject.prompt}\nSTUDENT: ${studentNames[curStudent]}\n${alreadyAsked}\nTODAY'S LESSON (already read to the student — do NOT read it again, do NOT greet, do NOT restart the lesson):\n"${lessonCtx}"\n\nContinue the session with ONE NEXT question about today's lesson above. Ask a DIFFERENT question — never repeat any question already asked. Be specific, cite the source, never give away the answer. ${STAY_ON_SUBJECT} TEACH BEFORE ASKING: if the question uses any concept or term that the lesson text above does not explain, first teach it in 2–4 simple sentences, then ask. ${notebookStage === 0 && notebookTimeLeft() ? 'If today\'s lesson has NO more new questions to ask, do not invent a repeat — instead give the ' + notebookInstructions() : ''} Subject: ${curSubject.name}.`}]
+        messages:[{role:'user',content:`${UNIVERSAL_RULES}\n${curSubject.prompt}\nSTUDENT: ${studentNames[curStudent]}\n${alreadyAsked}\nTODAY'S LESSON (already read to the student — do NOT read it again, do NOT greet, do NOT restart the lesson):\n"${lessonCtx}"\n\nContinue the session with ONE NEXT question about today's lesson above. Ask a DIFFERENT question — never repeat any question already asked. Be specific, cite the source, never give away the answer. ${STAY_ON_SUBJECT} TEACH BEFORE ASKING: if the question uses any concept or term that the lesson text above does not explain, first teach it in 2–4 simple sentences, then ask. ${notebookStage === 0 && notebookTimeLeft() ? 'If today\'s lesson has NO more new questions to ask, do not invent a repeat — instead give the ' + notebookInstructions() : ''} Subject: ${curSubject.name}.${curSubject.isAesop ? AESOP_MORAL_RULES : ''}`}]
       })
     });
     const data = await res.json();
@@ -3819,6 +3825,7 @@ Respond in this exact order — no labels, no bullet points, plain tutor voice:
       : 'ask a NEW, DIFFERENT question to keep the session going — never repeat a question already answered correctly this session (see list above). Do NOT re-read the lesson.' + ((notebookStage === 0 && notebookTimeLeft()) ? ' If today\'s lesson has NO more new questions to ask, instead give the ' + notebookInstructions() : '')}
 
 TEACH BEFORE ASKING: if a NEW question uses any concept or term that the lesson content above does not explain, first teach it in 2–4 simple sentences, then ask it.
+${curSubject.isAesop ? AESOP_MORAL_RULES : ''}
 ${curSubject.id === 'AL-aesop' ? AESOP_DISCUSSION_RULES + '\nIf what the student said is a question, objection or opinion rather than an attempt to answer, skip steps 1 to 3 above: answer it in 4 to 8 sentences, then ask this same pending question again, word for word.' : ''}
 
 Never say the student is jumping ahead. ${STAY_ON_SUBJECT} Stay within Catholic classical content. Do not start with "I".`}]
