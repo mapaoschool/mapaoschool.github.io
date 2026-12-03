@@ -3939,6 +3939,48 @@ if (typeof pdfjsLib !== 'undefined') {
 // Cache loaded PDF documents by URL
 const pdfDocCache = {};
 
+// LATIN MASS BOOK (Dec 3 2026): the book site blocks the app, so each device keeps
+// its own copy of the PDF (IndexedDB). It is never uploaded anywhere.
+function isLatinSubject(){ return !!(curSubject && curSubject.id.includes('latin')); }
+function latinBookStore(mode, run){
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('mapao-books', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('pdf');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction('pdf', mode);
+      const req = run(tx.objectStore('pdf'));
+      tx.oncomplete = () => { open.result.close(); resolve(req.result); };
+      tx.onerror = () => { open.result.close(); reject(tx.error); };
+    };
+  });
+}
+async function loadLatinBook(){
+  const blob = await latinBookStore('readonly', st => st.get('latin'));
+  if (!blob) throw new Error('no saved book');
+  return pdfjsLib.getDocument({ data: await blob.arrayBuffer() }).promise;
+}
+function latinBookButton(pageNum, pdfUrl, bookLabel){
+  const box = document.createElement('div');
+  box.style.cssText = 'font-size:13px;line-height:1.8;padding:10px;text-align:center;color:var(--vg-text3);';
+  box.innerHTML = 'To see the pictures on this device:<br>1. <a href="' + pdfUrl + '" target="_blank" style="color:var(--blue);font-weight:bold;">Download the book</a><br>2. Choose the downloaded file:<br>';
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/pdf';
+  input.onchange = async function(){
+    const file = input.files[0];
+    if (!file) return;
+    try {
+      await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise; // is it a real PDF?
+      await latinBookStore('readwrite', st => st.put(file, 'latin'));
+      delete pdfDocCache[pdfUrl];
+      renderBookPage(pageNum, pdfUrl, bookLabel);
+    } catch(e) { alert('That file could not be opened. Please choose the book PDF.'); }
+  };
+  box.appendChild(input);
+  return box;
+}
+
 // CORS proxy URLs to try in order
 const CORS_PROXIES = [
   url => url,                                                    // direct first
@@ -3949,6 +3991,11 @@ const CORS_PROXIES = [
 async function loadPdfWithProxy(pdfUrl) {
   if (pdfDocCache[pdfUrl]) return pdfDocCache[pdfUrl];
   let lastErr;
+  if (isLatinSubject()) {
+    try { return (pdfDocCache[pdfUrl] = await loadLatinBook()); } catch(e) { lastErr = e; }
+    // Her own Cloudflare Worker relays the book, so students need not choose a file
+    try { return (pdfDocCache[pdfUrl] = await pdfjsLib.getDocument({ url: 'https://divine-sunset-f2ee.panicovillegas.workers.dev/latin-book' }).promise); } catch(e) { lastErr = e; }
+  }
   for (const proxyFn of CORS_PROXIES) {
     try {
       const proxiedUrl = proxyFn(pdfUrl);
@@ -4022,9 +4069,23 @@ async function renderBookPage(pageNum, pdfUrl, bookLabel) {
     wrapper.appendChild(label);
     imgGrid.appendChild(wrapper);
     imgSection.style.display = 'block';
+    if (isLatinSubject()) {
+      // Show the page large in the lesson panel so it can be explained
+      imgSection.style.display = 'none';
+      document.getElementById('lesson-images-grid').replaceChildren(wrapper);
+      document.getElementById('lesson-images').style.display = 'block';
+      canvas.onclick = () => window.open(pdfUrl + '#page=' + pageNum, '_blank');
+      label.textContent = bookLabel + ' — page ' + pageNum;
+    }
 
   } catch(e) {
     imgLoading.style.display = 'none';
+    if (isLatinSubject()) {
+      imgSection.style.display = 'none';
+      document.getElementById('lesson-images-grid').replaceChildren(latinBookButton(pageNum, pdfUrl, bookLabel));
+      document.getElementById('lesson-images').style.display = 'block';
+      return;
+    }
     // Fallback: show a proper page-targeted link (not just the book cover)
     imgGrid.innerHTML = `
       <div style="font-size:11px;color:var(--ink2);padding:6px;line-height:1.9;">
@@ -4041,6 +4102,7 @@ async function renderBookPage(pageNum, pdfUrl, bookLabel) {
 // ══════════════════════════════════════════════
 // Teacher's choice (Nov 26 2026): show only approved pictures and her own book pages.
 const APPROVED_PICTURES_ONLY = true;
+const latinPage = {}; // last book page shown, per Latin Mass subject
 async function fetchImagesForLesson(lessonText) {
   // FIX (Sep 23 2026): generation token — a slow image search from an earlier
   // question/subject must never pop up later on top of the current lesson.
@@ -4095,6 +4157,14 @@ async function fetchImagesForLesson(lessonText) {
   if (typeof bankState !== 'undefined' && bankState.active && bankState.lesson) {
     const picked = await lessonPictures(bankState.lesson);
     showCenterImages(picked, '🖼️ Lesson Pictures');
+    return;
+  }
+
+  // Latin Mass: keep the current page on screen when a reply has no tag
+  if (isLatinSubject()) {
+    const m = lessonText.match(/\[SHOW_PAGE:\s*(\d+)\]/i);
+    if (m) latinPage[curSubject.id] = parseInt(m[1], 10);
+    if (latinPage[curSubject.id]) await renderBookPage(latinPage[curSubject.id], curSubject.bookUrl, curSubject.book || curSubject.name);
     return;
   }
 
