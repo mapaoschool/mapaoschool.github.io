@@ -452,6 +452,8 @@ body{font-family:'Lato',sans-serif;background:var(--vg-bg);color:var(--vg-text);
 .cloud-status-bar.checking .cloud-status-dot{background:#a78bfa;}
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
 .dash-loading{text-align:center;padding:40px;color:var(--vg-text3);font-family:'Lato',sans-serif;}
+/* Dec 3 2026: swiping down must not reload the app in the middle of a class */
+html,body,body *{overscroll-behavior-y:contain;}
 </style>
 </head>
 <body>
@@ -521,7 +523,7 @@ body{font-family:'Lato',sans-serif;background:var(--vg-bg);color:var(--vg-text);
 
   <!-- TOP BAR -->
   <div class="tutor-topbar">
-    <button class="back-btn" onclick="goSubjects()" style="color:var(--vg-text2);">←</button>
+    <button class="back-btn" onclick="leaveLesson()" style="color:var(--vg-text2);">←</button>
     <div>
       <div class="nav-title" id="tutor-title" style="font-size:15px;">Tutor</div>
       <div class="nav-sub" id="tutor-sub"></div>
@@ -1349,6 +1351,65 @@ function logGameOpened(gameName){
 }
 
 // ══════════════════════════════════════════════
+// RESUME (Dec 3 2026) — an AI lesson left by accident (back button, reload, another device)
+// comes back at the same question, without a new lesson. Lesson-bank lessons keep their own position.
+// ══════════════════════════════════════════════
+let snapOwner = null, snapLast = '';   // the lesson now on screen
+function snapKey(student, subjectId){ return 'mapao_progress_' + student + '_' + subjectId + '_snap'; }
+function snapSave(leaving){
+  if(!snapOwner || sessionEndedByTimer || !currentLessonText) return;
+  if(!curStudent || !curSubject || snapOwner !== snapKey(curStudent, curSubject.id) && !leaving) return;
+  const data = { text:currentLessonText, cite:document.getElementById('ai-cite').textContent,
+    box:document.getElementById('ai-question-box').innerHTML, q:lastQuestion, asked:sessionAskedQuestions,
+    n:sessionQuestionIndex, stage:notebookStage, mc:mcState, keyOptions:keyOptions, keyAnswered:keyAnswered };
+  const same = JSON.stringify(data);
+  if(same === snapLast && !leaving) return;
+  snapLast = same;
+  data.secs = classTimerSeconds;
+  try{ localStorage.setItem(snapOwner, JSON.stringify(data)); } catch(e){}
+}
+function snapStart(){ snapOwner = snapKey(curStudent, curSubject.id); snapLast = ''; }
+function snapClear(){
+  snapOwner = null;
+  if(curStudent && curSubject) localStorage.removeItem(snapKey(curStudent, curSubject.id));
+}
+function snapResume(){
+  let d = null;
+  try{ d = JSON.parse(localStorage.getItem(snapKey(curStudent, curSubject.id))); } catch(e){}
+  if(!d || !d.text || isDone(curStudent, curSubject.id)) return false;
+  currentLessonText = d.text; lastQuestion = d.q; sessionAskedQuestions = d.asked || [];
+  sessionQuestionIndex = d.n || 0; notebookStage = d.stage || 0;
+  keyOptions = d.keyOptions || {}; keyAnswered = d.keyAnswered || [];
+  sessionCountedThisOpen = true; // this session was already counted when the lesson started
+  let i = 0;
+  document.getElementById('ai-response').innerHTML = d.text.split(/(\s+)/).map(function(w){
+    if(/\S/.test(w)) return '<span class="hl-word" id="hw' + (i++) + '">' + w.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</span>';
+    return w.replace(/\n/g,'<br>');
+  }).join('');
+  document.getElementById('ai-cite').textContent = d.cite;
+  document.getElementById('ai-question-box').innerHTML = d.box;
+  enableAnswerButtons();
+  if(notebookStage === 1) mcShowNotebook();
+  else if(d.mc && d.mc.options && d.mc.options.length && d.mc.key === mcNormalize(d.q)){ mcState = d.mc; mcRender(); }
+  else mcShowFor(lastQuestion);
+  clearInterval(classTimerInterval); classTimerInterval = null;
+  classTimerSeconds = d.secs > 60 ? Math.min(d.secs, classTimerTotal) : classTimerTotal;
+  updateClassTimerDisplay();
+  startClassTimer();
+  snapStart();
+  safeReadAloud(lastQuestion);
+  return true;
+}
+// The lesson screen's ← asks first while a class is under way (a small screen is easy to touch by accident).
+function leaveLesson(){
+  const underWay = !sessionEndedByTimer && (currentLessonText || (typeof bankState !== 'undefined' && bankState.active));
+  if(underWay && !confirm('Do you want to leave this lesson?\n\nOK = leave. Cancel = stay.')) return;
+  goSubjects();
+}
+setInterval(function(){ snapSave(false); }, 2000);
+window.addEventListener('pagehide', function(){ snapSave(false); });
+
+// ══════════════════════════════════════════════
 // CLASS TIMER
 // ══════════════════════════════════════════════
 function startClassTimer(){
@@ -1378,6 +1439,8 @@ function startClassTimer(){
 // FIX (Dec 1 2026): leaving a lesson (back button or another subject) drops everything that belongs to it:
 // late AI replies, queued/saved read-aloud text, the microphone and the class timer.
 function dropPreviousLesson(){
+  snapSave(true); // keep the lesson being left, so it can be resumed
+  snapOwner = null;
   subjectGen++;
   answerGeneration++;
   lessonImageGen++;
@@ -1397,6 +1460,7 @@ function finishClass(){
   stopMicSilently();
   mcClear();
   closeClassControls('✓ Class finished');
+  snapClear();
   if(curStudent && curSubject){
     try { localStorage.setItem(getDoneKey(curStudent, curSubject.id), '1'); } catch(e){}
     clearProgress(curStudent, curSubject.id);
@@ -2160,6 +2224,8 @@ async function beginSession(){
     if(bankPick()){ bankBegin(); if(typeof tlLesson === 'function') tlLesson(); return; }
   }
 
+  if(snapResume()) return; // unfinished lesson: continue at the same question
+
   const btn = document.getElementById('btn-begin-top');
 
   // Check for saved lesson progress and restore question index
@@ -2327,6 +2393,7 @@ Respond in plain, natural tutor voice — no markdown, no bullet symbols.`;
       || sentences[1] || sentences[0] || cleanText.substring(0, 80);
     currentLessonText = cleanText;
     notebookStage = 0;
+    snapStart();
     const sess = getSession(curStudent, curSubject.id);
     if(!sessionCountedThisOpen){ sess.sessionCount++; sessionCountedThisOpen = true; }
     sess.lastLesson = lessonTitle.trim().substring(0, 120);

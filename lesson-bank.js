@@ -153,6 +153,7 @@ async function bankBegin(){
   stopRead();
   const l = pick.lesson;
   bankState = { active:true, bank:pick.bank, lesson:l, i:bankLoadPos(l.n, l.questions.length) };
+  const resuming = bankState.i > 0; // left in the middle: go straight to the pending question
   notebookStage = 0;
   sessionAskedQuestions = [];
   const lessonText = bankLessonText();
@@ -184,7 +185,8 @@ async function bankBegin(){
 
   if(bankState.i >= l.questions.length){ bankStartWriting(); }
   else {
-    const spoken = lessonText + '\n\n' + bankShowQuestion();
+    const question = bankShowQuestion();
+    const spoken = resuming ? question : lessonText + '\n\n' + question;
     if(!NEEDS_GESTURE_FOR_TTS) readAloud(spoken); else promptTapToListen(spoken);
   }
   fetchImagesForLesson(l.title + '. ' + (l.story || l.text || ''));
