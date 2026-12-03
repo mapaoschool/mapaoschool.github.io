@@ -1123,6 +1123,64 @@ async function syncToSupabase(student, subjectId, data, doneToday){
 }
 
 // ══════════════════════════════════════════════
+// CLOUD STATE (Dec 3 2026) — the current question and the literary concept follow the student
+// to any device. Stored in the "progress" table as rows with subject_id "state:<key>".
+// ══════════════════════════════════════════════
+const CLOUD_STATE_RE = /^(?:litconcept-|bankpos-|mapao_progress_)(AL|FA|FC|LJ)(?![A-Za-z])/;
+const rawSetItem = Storage.prototype.setItem, rawRemoveItem = Storage.prototype.removeItem;
+let cloudStateQueue = Promise.resolve();
+
+function cloudStatePush(key){
+  const student = key.match(CLOUD_STATE_RE)[1];
+  const v = localStorage.getItem(key);
+  let done = false;
+  try { const d = JSON.parse(v).done; done = !!d && localStorage.getItem(d) === '1'; } catch(e){}
+  const t = new Date().toISOString();
+  rawSetItem.call(localStorage, 'ts:' + key, t);
+  const data = { lastLesson: JSON.stringify({ v, done }), lastUpdated: t };
+  cloudStateQueue = cloudStateQueue.then(() => syncToSupabase(student, 'state:' + key, data, false));
+}
+function cloudStateApply(row){
+  const key = row.subject_id.slice(6);
+  if(!CLOUD_STATE_RE.test(key)) return;
+  const local = Date.parse(localStorage.getItem('ts:' + key)) || 0;
+  if((Date.parse(row.last_updated) || 0) <= local) return;
+  try {
+    const st = JSON.parse(row.last_lesson);
+    if(st.v === null) rawRemoveItem.call(localStorage, key);
+    else {
+      rawSetItem.call(localStorage, key, st.v);
+      if(st.done) rawSetItem.call(localStorage, JSON.parse(st.v).done, '1');
+    }
+    rawSetItem.call(localStorage, 'ts:' + key, row.last_updated);
+  } catch(e){}
+}
+function cloudBackfill(rows){
+  const inCloud = new Set(rows.map(r => r.student + '|' + r.subject_id));
+  Object.keys(localStorage).forEach(key => {
+    const st = key.match(CLOUD_STATE_RE);
+    if(st){ if(!inCloud.has(st[1] + '|state:' + key)) cloudStatePush(key); return; }
+    const m = key.match(/^mapao_(AL|FA|FC|LJ)_(.+)$/);
+    if(m && !inCloud.has(m[1] + '|' + m[2])){
+      try { syncToSupabase(m[1], m[2], JSON.parse(localStorage.getItem(key)), false); } catch(e){}
+    }
+  });
+}
+Storage.prototype.setItem = function(key, value){
+  rawSetItem.call(this, key, value);
+  if(this !== window.localStorage) return;
+  if(CLOUD_STATE_RE.test(key)) cloudStatePush(key);
+  // a finished class also updates that student's literary concept record
+  const d = String(key).match(/^done_(AL|FA|FC|LJ)_/);
+  if(d && localStorage.getItem('litconcept-' + d[1])) cloudStatePush('litconcept-' + d[1]);
+};
+Storage.prototype.removeItem = function(key){
+  const had = this.getItem(key) !== null;
+  rawRemoveItem.call(this, key);
+  if(this === window.localStorage && had && CLOUD_STATE_RE.test(key)) cloudStatePush(key);
+};
+
+// ══════════════════════════════════════════════
 // SUPABASE READ-BACK — seed localStorage from cloud on startup
 // ══════════════════════════════════════════════
 async function loadSessionsFromSupabase(){
@@ -1135,6 +1193,7 @@ async function loadSessionsFromSupabase(){
     const rows = await res.json();
     if(!Array.isArray(rows)){ window._cloudSyncStatus = 'fail'; window._cloudSyncMsg = 'Cloud returned unexpected data'; return; }
     rows.forEach(row => {
+      if(row.subject_id.indexOf('state:') === 0){ cloudStateApply(row); return; }
       const key = `mapao_${row.student}_${row.subject_id}`;
       let local = null;
       try { local = JSON.parse(localStorage.getItem(key)); } catch(e){}
@@ -1142,8 +1201,9 @@ async function loadSessionsFromSupabase(){
       const cloudCount = row.session_count || 0;
       const localUpdated = (local && local.lastUpdated) ? new Date(local.lastUpdated).getTime() : 0;
       const cloudUpdated = row.last_updated ? new Date(row.last_updated).getTime() : 0;
-      // Only overwrite local if cloud has more sessions (cloud wins on higher count)
-      if(cloudCount > localCount){
+      // The most recently saved record wins (so a lesson done on another device is picked up,
+      // even when both devices have the same session count). Without dates, the higher count wins.
+      if((cloudUpdated && localUpdated) ? cloudUpdated > localUpdated : cloudCount > localCount){
         const merged = {
           sessionCount: cloudCount,
           lastLesson: row.last_lesson || 'Not started',
@@ -1179,6 +1239,7 @@ async function loadSessionsFromSupabase(){
         }
       }
     });
+    cloudBackfill(rows); // upload progress that so far exists only on this device
     window._cloudSyncStatus = 'ok';
     window._cloudSyncMsg = `Cloud connected — ${rows.length} record${rows.length===1?'':'s'} loaded (${new Date().toLocaleTimeString()})`;
     console.log('[Ma Pao] Session data synced from cloud:', rows.length, 'records');
@@ -2076,6 +2137,7 @@ async function beginSession(){
   // loading before we calculate the session number — prevents a returning student
   // being treated as "session 1" due to a Supabase sync race on slow/mobile connections.
   const myGen = subjectGen;
+  window._cloudSyncPromise = cloudStateQueue.then(loadSessionsFromSupabase);
   if(window._cloudSyncPromise){ try{ await window._cloudSyncPromise; } catch(e){} }
   if(myGen !== subjectGen) return;
 

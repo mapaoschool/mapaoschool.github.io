@@ -282,3 +282,97 @@ Then 1–2 warm sentences to the student in plain text. If PARTIAL or WRONG, do 
     safeReadAloud(msg);
   }
 }
+
+// ══════════════════════════════════════════════
+// LITERARY CONCEPTS (Dec 2 2026): every English Literature class (all students) teaches
+// one concept, from easy to hard. The next concept comes on a new day, only after the
+// class with the current one was finished. After the last one: a second, deeper round.
+// Progress is saved to the cloud (row 'XX' + 'litconcept'), so it follows the student. [name, simple meaning, high school meaning]
+// ══════════════════════════════════════════════
+const LIT_CONCEPTS = [
+  ['Story','A story tells what happens to someone.','A narrative is an account of connected events told by a narrator.'],
+  ['Author','The author is the person who wrote the story.','The author writes the work and is not the same as the narrator, who tells it.'],
+  ['Character','A character is a person or animal in the story.','Characters are revealed by what they say, do and choose, and by what others say of them.'],
+  ['Setting','The setting is where and when the story happens.','Setting is time, place and custom, and it shapes what characters can do.'],
+  ['Beginning, middle and end','A story starts, then things happen, then it finishes.','Aristotle teaches that a whole plot has a beginning, a middle and an end.'],
+  ['Plot','The plot is what happens, in order, and why.','Plot is the arrangement of events by cause and effect.'],
+  ['Main character','The main character is the one the story is mostly about.','The protagonist is the central character whose choices drive the action.'],
+  ['Problem and solution','The problem is the trouble; the solution is how it gets fixed.','Conflict is the struggle that drives the plot: with another person, with nature, or within oneself.'],
+  ['Helper and enemy','Some characters help the main character and some work against him.','The antagonist opposes the protagonist; a foil shows a character by contrast.'],
+  ['Feelings and traits','A trait is what someone is like, such as brave or kind.','Characterization may be direct (stated) or indirect (shown).'],
+  ['Virtue and vice','A virtue is a good habit; a vice is a bad habit.','Virtue is a habit of choosing well, a mean between excess and defect.'],
+  ['Lesson of the story','The moral is the good thing a story teaches us.','Theme is the central truth about human life a work shows, said as a full sentence, not one word.'],
+  ['Narrator','The narrator is the voice that tells the story.','Point of view may be first person, third person limited or omniscient.'],
+  ['Description','Describing words help us see the story in our mind.','Imagery is language that appeals to the senses.'],
+  ['Comparison with like or as','A simile says one thing is like another.','A simile compares with like or as; an epic (Homeric) simile is long and developed.'],
+  ['Metaphor','A metaphor says one thing is another to show how they are alike.','A metaphor compares without like or as.'],
+  ['Personification','Personification makes a thing or animal act like a person.','Personification gives human qualities to what is not human.'],
+  ['Rhyme and rhythm','Rhyme is words that sound alike at the end; rhythm is the beat.','Meter is the measured pattern of rhythm; Homer composed in dactylic hexameter.'],
+  ['Kinds of stories','There are fables, fairy tales, legends, myths and true stories.','Genre is a kind of literature with its own conventions: epic, tragedy, comedy, lyric, novel, romance.'],
+  ['Dialogue','Dialogue is the words characters say to each other.','Dialogue and speeches reveal character and move the action.'],
+  ['Clues about what comes next','Sometimes a story gives a hint of what will happen.','Foreshadowing is a hint of later events.'],
+  ['The most exciting part','The climax is the biggest, most exciting moment.','Plot structure: exposition, rising action, climax, falling action, resolution.'],
+  ['Symbol','A symbol is a thing that stands for a bigger idea.','A symbol is a concrete thing that also signifies something beyond itself.'],
+  ['The hero','A hero does what is good even when it is hard.','The epic hero is of great stature, with great virtues and grave flaws; compare him with the saint.'],
+  ['The journey','In many stories someone goes away, faces trouble and comes home.','The quest is a journey toward a goal that changes the one who makes it.'],
+  ['Irony','Irony is when what happens is the opposite of what we expect.','Irony may be verbal, situational or dramatic.'],
+  ['Allegory','Some stories have a second, hidden meaning.','Allegory is a sustained second meaning; Tolkien disliked it and preferred applicability.'],
+  ['Tone and mood','Mood is how a story makes us feel.','Tone is the author\'s attitude; mood is the feeling produced in the reader.'],
+  ['Happy and sad endings','Some stories end happily and some sadly.','Tragedy moves pity and fear; Tolkien named the sudden happy turn eucatastrophe.'],
+  ['Truth, goodness and beauty','A good story helps us love what is true, good and beautiful.','Judge a work by the truth it shows, the goodness it makes lovable and the beauty of its form.']
+];
+const LIT_IDS = ['AL-iliad','FA-hobbit','FC-narnia','LJ-narnia'];
+
+// Concept state travels in the normal progress table. sessionCount only counts saves,
+// so the newest copy wins when it is loaded on another device.
+function litState(student){
+  try{ return Object.assign({ i:0, day:'', finished:false }, JSON.parse(getSession(student, 'litconcept').lastLesson)); }
+  catch(e){ return { i:0, day:'', finished:false }; }
+}
+function litSave(student, state){
+  const row = getSession(student, 'litconcept');
+  row.sessionCount = (row.sessionCount || 0) + 1;
+  row.lastLesson = JSON.stringify(state);
+  saveSession(student, 'litconcept', row);
+}
+
+function litConceptBlock(){
+  const s = litState(curStudent);
+  const today = getDoneKey(curStudent, curSubject.id);
+  if(s.finished && s.day !== today){ s.i++; s.finished = false; }
+  if(s.day !== today){ s.day = today; litSave(curStudent, s); }
+  const n = LIT_CONCEPTS.length, c = LIT_CONCEPTS[s.i % n], high = curStudent === 'AL';
+  const level = { AL:'a high school student: precise terms and analysis', FA:'an elementary student: simple words', FC:'a 2nd-grade student: very simple words, short sentences', LJ:'a kindergarten student: tiny sentences and a playful example' }[curStudent];
+  const learned = LIT_CONCEPTS.slice(0, Math.min(s.i, n)).slice(-5).map(function(x){ return x[0]; }).join(', ');
+  return '\n\nLITERARY CONCEPT OF TODAY (' + (s.i % n + 1) + ' of ' + n + '): ' + c[0] + '. Meaning: ' + (high ? c[2] : c[1])
+    + '\nTeach it to ' + level + '. Right after confirming last time and BEFORE the reading, explain it in 2-4 sentences with one example. After the reading, your FIRST question asks the student to find or use this concept in today\'s reading. Keep practising it in later questions.'
+    + (learned ? ' Concepts already learned (review one briefly when it fits): ' + learned + '.' : '')
+    + (s.i >= n ? ' This is a second round: go deeper than the first time and connect it with earlier concepts.' : '')
+    + ' The source lock applies to the story text; this concept explanation is allowed.';
+}
+
+// The app's functions are defined after this file loads, so hook in once the page is ready.
+document.addEventListener('DOMContentLoaded', function(){
+  // A finished literature class is remembered in the concept state.
+  const save = window.saveSession;
+  window.saveSession = function(student, subjectId, data){
+    save(student, subjectId, data);
+    if(LIT_IDS.indexOf(subjectId) > -1 && isDone(student, subjectId)){
+      const s = litState(student);
+      if(s.day === getDoneKey(student, subjectId) && !s.finished){ s.finished = true; litSave(student, s); }
+    }
+  };
+  const begin = window.beginSession;
+  window.beginSession = async function(){
+    const gen = subjectGen;
+    if(window._cloudSyncPromise){ try{ await window._cloudSyncPromise; }catch(e){} }
+    // Fetch the newest progress from the cloud before every lesson (the app may have been open for days)
+    try{ await Promise.race([loadSessionsFromSupabase(), new Promise(function(ok){ setTimeout(ok, 5000); })]); }catch(e){}
+    if(gen !== subjectGen) return;
+    if(curSubject && LIT_IDS.indexOf(curSubject.id) > -1){
+      if(curSubject.basePrompt === undefined) curSubject.basePrompt = curSubject.prompt;
+      curSubject.prompt = curSubject.basePrompt + litConceptBlock();
+    }
+    return begin.apply(this, arguments);
+  };
+});
