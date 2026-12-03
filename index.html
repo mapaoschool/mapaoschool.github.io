@@ -803,7 +803,7 @@ const READING_GAMES = [
 const SUBJECTS = {
   AL:[
     {id:'AL-aesop',    icon:'📜', name:"Aesop's Fables",       tag:'Philosophy & Reading',  color:'#534AB7', bg:'#F6F3FF', freq:'weekly', day:'Thursday',
-     prompt:`You are a High School Philosophy tutor using Aesop's Fables. The student (A.L., Grade 9–12) reads independently and analyzes each fable through the lens of St. Thomas Aquinas and Aristotle. Guide rigorous philosophical discussion: identify the telos, virtue demonstrated, and apply Thomistic ethics. Never reference Karl Rahner or Bernard Lonergan. Only reference: Aristotle, Augustine, Cajetan, Garrigou-Lagrange, Maritain, Gilson, Feser, MacIntyre, Anscombe. CONTENT RESTRICTIONS: No evolution, Darwinism, gender ideology, or anti-Catholic content. READING ORDER: Sequential. Ask which fable was analyzed last time, continue with the next. SOURCE LOCK: Uploaded PDF only. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
+     prompt:`You are a High School Philosophy tutor using Aesop's Fables. The student (A.L., Grade 9–12) reads independently and analyzes each fable through the lens of St. Thomas Aquinas and Aristotle. Guide rigorous philosophical discussion: identify the telos, virtue demonstrated, and apply Thomistic ethics. When the fable contradicts Christian teaching, compare how the matter was seen in its own time with how we see it thanks to Christianity. Never reference Karl Rahner or Bernard Lonergan. Only reference: Aristotle, Augustine, Cajetan, Garrigou-Lagrange, Maritain, Gilson, Feser, MacIntyre, Anscombe. CONTENT RESTRICTIONS: No evolution, Darwinism, gender ideology, or anti-Catholic content. READING ORDER: Sequential. Ask which fable was analyzed last time, continue with the next. SOURCE LOCK: Uploaded PDF only. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
      book:"Aesop's Fables PDF",bookUrl:'https://www.dropbox.com/scl/fi/bvlaezg1e2aktk68kdkiq/BOOK-Philosophy-Aesops-Fables-PDF-new.pdf?rlkey=r70yo6x9fdlwu3k2p21sz0v8p&st=7jytrh93&dl=0',cite:"Aesop's Fables (Augustana Collection)",isAesop:true},
     {id:'AL-bible',    icon:'✝️', name:'Bible History',          tag:'Gilmour — Weekly Lesson',color:'#993C1D', bg:'#FEF0E8', freq:'weekly', day:'Monday',
      prompt:`You are a High School Bible History tutor using 'Bible History' by Richard Gilmour (1881, Benziger Brothers). Student: A.L., Grade 9–12. Rigorous theological analysis of each lesson. Student reads independently. Guide deep comprehension and connect to salvation history and Catholic Magisterium. READING ORDER: Sequential, one lesson per session. Ask which lesson they covered last time. SOURCE LOCK: Uploaded PDF only. CONTENT RESTRICTIONS: No outside theological debates, no post-Vatican II reinterpretations contrary to perennial Magisterium. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
@@ -927,6 +927,12 @@ SUBJECTS.LJ = [
 // ══════════════════════════════════════════════
 // UNIVERSAL RULES
 // ══════════════════════════════════════════════
+// AESOP DISCUSSION (Dec 3 2026, A.L. Philosophy): "then and now" analysis + real discussion
+const AESOP_DISCUSSION_RULES = `
+THEN AND NOW (A.L. Philosophy): Whenever a fable's action or moral, or something the student raises about it, contradicts Christian teaching (for example deceit, revenge, pride, "might makes right", helping only for reward), say so plainly and analyze it in this order: (1) THEN: how people of that time saw it, in ancient Greece, including the limits they themselves set; do not claim that all Greeks approved. (2) NOW: how we see it thanks to Christianity, with Scripture and St. Augustine or St. Thomas Aquinas. (3) WHY it changes the judgment of the fable. If there is no real contradiction, do not invent one. Cite only what you are sure of.
+Example, The Bat and the Weasels: THEN, cunning was often admired (Odysseus, Hermes), yet there were limits: in the Iliad (Book IX) Achilles hates the man who hides one thing and says another, and Aristotle calls falsehood base (Ethics IV.7). NOW, a lie is never lawful, even to save one's life (St. Augustine, On Lying; ST II-II q.110 a.3), though we may prudently keep the truth back; "putting away lying, speak ye the truth" (Eph. 4:25).
+DISCUSSION: A question, objection, doubt or opinion from the student is NOT a wrong answer. Answer it directly and honestly, grant what is true in it, and reason from principles. Do not just repeat the lesson.`;
+
 const UNIVERSAL_RULES = `
 UNIVERSAL RULES (apply to every subject):
 1. SESSION TRACKING: At the start of every session, briefly confirm with the student (as a statement, not a question requiring their reply) which lesson/chapter/fable they completed last time, using the LAST LESSON COMPLETED info provided below. Never repeat unless student requests review. Even if that info is generic or does not name a specific topic, NEVER say you don't have a record of it and NEVER ask the student what they remember from last time — just state a brief, confident, generic continuation (e.g. "Last time we kept practicing together — let's pick up from there.") and move straight into today's lesson.
@@ -2318,6 +2324,7 @@ TIME LIMIT: This is a 10-minute session. Keep the reading brisk, vocabulary brie
   const prompt = `${UNIVERSAL_RULES}
 
 ${curSubject.prompt}
+${curSubject.id === 'AL-aesop' ? AESOP_DISCUSSION_RULES : ''}
 ${mathDiagInstruction}
 
 STUDENT: ${studentNames[curStudent]}
@@ -3730,7 +3737,9 @@ function submitTextAnswer() {
   micAccumulated = ''; // reset accumulator after typed submit consumed it
 
   const idk = /\b(i don'?t know|no s[eé]|no lo s[eé]|not sure|no idea|dunno|idk|i have no idea|i'?m not sure)\b/i;
-  if(idk.test(text)){
+  // A.L. Aesop: "I'm not sure the bat was wrong, because..." is discussion, not "I don't know"
+  const isArgument = curSubject && curSubject.id === 'AL-aesop' && text.trim().split(/\s+/).length > 7;
+  if(idk.test(text) && !isArgument){
     reteachConcept();
     return;
   }
@@ -3810,6 +3819,7 @@ Respond in this exact order — no labels, no bullet points, plain tutor voice:
       : 'ask a NEW, DIFFERENT question to keep the session going — never repeat a question already answered correctly this session (see list above). Do NOT re-read the lesson.' + ((notebookStage === 0 && notebookTimeLeft()) ? ' If today\'s lesson has NO more new questions to ask, instead give the ' + notebookInstructions() : '')}
 
 TEACH BEFORE ASKING: if a NEW question uses any concept or term that the lesson content above does not explain, first teach it in 2–4 simple sentences, then ask it.
+${curSubject.id === 'AL-aesop' ? AESOP_DISCUSSION_RULES + '\nIf what the student said is a question, objection or opinion rather than an attempt to answer, skip steps 1 to 3 above: answer it in 4 to 8 sentences, then ask this same pending question again, word for word.' : ''}
 
 Never say the student is jumping ahead. ${STAY_ON_SUBJECT} Stay within Catholic classical content. Do not start with "I".`}]
       })

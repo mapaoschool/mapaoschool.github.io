@@ -56,7 +56,7 @@ function bankSetLastLesson(status){
 }
 
 // Default order of the lesson text: [heading, lesson field]. Missing fields are skipped.
-const BANK_SECTIONS = [['','story'],['Moral','moral'],['Words','words'],['What Aristotle teaches','aristotle'],['What St. Thomas teaches','thomas'],['What the Bible teaches','bible']];
+const BANK_SECTIONS = [['','story'],['Moral','moral'],['Words','words'],['What Aristotle teaches','aristotle'],['What St. Thomas teaches','thomas'],['What the Bible teaches','bible'],['Then and now','thenNow']];
 const BANK_GRADERS = { AL:'a high school student', FA:'an elementary student', FC:'a young elementary student', LJ:'a kindergarten student' };
 function bankInitials(){ return curStudent.charAt(0) + '.' + curStudent.charAt(1) + '.'; }
 function bankUnit(){ return bankState.bank.unit || 'Lesson'; }
@@ -230,6 +230,7 @@ async function bankRespond(answer, mcInfo, myGen){
   const q = bankState.lesson.questions[bankState.i];
   if(!q || notebookStage !== 0){ enableAnswerButtons(); return; }
   let verdict, comment = '';
+  const canDiscuss = curSubject.id === 'AL-aesop';
   if(mcInfo){
     verdict = mcInfo.correct ? 'CORRECT' : 'WRONG';
   } else {
@@ -241,7 +242,7 @@ async function bankRespond(answer, mcInfo, myGen){
       const res = await fetchWithTimeout(MC_WORKER_URL, {
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({ model:'claude-sonnet-4-6', max_tokens:300, messages:[{role:'user',content:
+        body:JSON.stringify({ model:'claude-sonnet-4-6', max_tokens: canDiscuss ? 700 : 300, messages:[{role:'user',content:
 `Grade ${bankState.bank.grader || BANK_GRADERS[curStudent] || 'a student'}'s answer. The teacher's manual answer is the standard.
 
 LESSON:
@@ -254,13 +255,13 @@ STUDENT ANSWER: "${answer}"
 
 Judge by meaning, not exact wording: a synonym or paraphrase of the manual answer is CORRECT.
 Line 1 must be exactly one of: VERDICT: CORRECT / VERDICT: PARTIAL / VERDICT: WRONG
-Then 1–2 warm sentences to the student in plain text. If PARTIAL or WRONG, do NOT reveal the manual answer. Do not ask any question. Do not start with "I".${bankState.bank.gradeNote ? '\n' + bankState.bank.gradeNote : ''}` }] })
+Then 1–2 warm sentences to the student in plain text. If PARTIAL or WRONG, do NOT reveal the manual answer. Do not ask any question. Do not start with "I".${bankState.bank.gradeNote ? '\n' + bankState.bank.gradeNote : ''}${canDiscuss ? '\n' + AESOP_DISCUSSION_RULES + '\nEXCEPTION: if the student is asking a question, objecting or giving an opinion instead of trying to answer, line 1 must be VERDICT: DISCUSS, followed by your answer in 4 to 8 plain sentences. Do not reveal the manual answer and do not ask any question.' : ''}` }] })
       }, 30000);
       const data = await res.json();
       if(myGen !== answerGeneration || sessionEndedByTimer) return;
       if(data.error) throw new Error(data.error.message);
       const txt = (data.content.find(function(b){ return b.type === 'text'; }) || {}).text || '';
-      const m = txt.match(/VERDICT:\s*(CORRECT|PARTIAL|WRONG)/i);
+      const m = txt.match(/VERDICT:\s*(CORRECT|PARTIAL|WRONG|DISCUSS)/i);
       if(!m) throw new Error('no verdict');
       verdict = m[1].toUpperCase();
       comment = stripDirectiveTags(txt.replace(/^.*VERDICT:.*$/im,'')).trim();
@@ -273,6 +274,13 @@ Then 1–2 warm sentences to the student in plain text. If PARTIAL or WRONG, do 
     }
   }
   enableAnswerButtons();
+  if(verdict === 'DISCUSS'){
+    const reply = comment + ' Now, back to our question.';
+    mcRender();
+    bankFeedback('💬 ' + bankEsc(reply), true);
+    safeReadAloud(reply);
+    return;
+  }
   if(verdict === 'CORRECT'){
     const praise = 'Correct! ' + (comment || 'The answer is: ' + q.options[0].replace(/\.$/,'') + '.');
     bankFeedback('✅ ' + bankEsc(praise), true);

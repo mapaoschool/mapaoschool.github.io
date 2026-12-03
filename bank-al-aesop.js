@@ -97,7 +97,8 @@ window.LESSON_BANKS['AL-aesop'] = {
     ],
     writingConcept:'Remember telos, the end: that for the sake of which something is done. The means is what we choose to reach it. We want some ends only for the sake of further ends. The highest end we want for its own sake, and Aristotle says it is happiness: living and acting well, with virtue (Nicomachean Ethics I.7). So the end a person seeks is one thing, and the act chosen to reach it is another.',
     writing:'The bat survived. Does a good result prove the lie was right? Distinguish the end from the act.',
-    memorize:'“Truth is the equation of thought and thing.” (ST I q.16 a.1)' },
+    memorize:'“Truth is the equation of thought and thing.” (ST I q.16 a.1)',
+    thenNow:'The bat is saved by lying. Then: in ancient Greece cunning was often admired, as in Odysseus and Hermes, though not without limits: in the Iliad (Book IX) Achilles hates the man who hides one thing and says another. Now: Christianity teaches that a lie is never lawful, even to save one’s life; we may prudently keep the truth back, but not say what is false (St. Augustine, On Lying; ST II-II q.110 a.3). “Wherefore putting away lying, speak ye the truth every man with his neighbour” (Eph. 4:25).' },
 
   { n:3, title:'The Ass and the Grasshopper',
     story:'An ass heard grasshoppers singing in the field and loved their sweet song. “What do you eat to sing so well?” he asked. “Dew,” said the grasshoppers. So the ass ate nothing but dew, and he soon starved.',
@@ -374,6 +375,7 @@ window.LESSON_BANKS['AL-aesop'] = {
     memorize:'“The work of justice shall be peace.” (Isa. 32:17)' },
 
   { n:10, title:'The Wolf and the Crane',
+    thenNow:'An old moral of this fable says that whoever serves the wicked should expect no reward and be glad to escape unharmed. Then: Greek custom commonly held that one helps friends and harms enemies, and that a favor calls for a return. Now: Christ teaches us to do good without looking for payment: “Love ye your enemies: do good, and lend, hoping for nothing thereby” (Luke 6:35). Prudence remains (Matt. 10:16), and ingratitude is still a fault, but the good deed does not depend on the reward.',
     story:'A wolf had a bone stuck in his throat. He begged a crane to pull it out with her long beak and promised her a reward. The crane put her head into the wolf’s mouth and drew out the bone. When she asked for her reward, the wolf growled, “You put your head in a wolf’s mouth and took it out again safely. Is that not reward enough?”',
     moral:'Do good, but be careful whom you trust, and never be like the wolf who gives no thanks.',
     words:'Crane: a tall bird with a long beak. Reward: a gift given for good work. Ungrateful: not thankful.',
