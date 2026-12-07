@@ -253,7 +253,7 @@ function tlDraw(opts){
 function tlLesson(text){
   tlClear();
   if(!tlApplies()) return;
-  if(curSubject.isChristendom){
+  if(curSubject.isChristendom || (curSubject.isCanada && tlApplies())){
     const now = (typeof bankState !== 'undefined' && bankState.active) ? bankState : bankPick();
     const tl = now && now.lesson && now.lesson.tl;
     if(tl){

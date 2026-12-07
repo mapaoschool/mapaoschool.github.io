@@ -41,6 +41,7 @@
 <script src="lesson-bank.js"></script>
 <script src="timeline.js"></script>
 <script src="christendom.js"></script>
+<script src="canada.js"></script>
 <script src="maps.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap');
@@ -823,6 +824,12 @@ const SUBJECTS = {
     {id:'AL-history',  icon:'🌍', name:'World History',          tag:'Hillyer — High School',  color:'#854F0B', bg:'#FBF2EC', freq:'weekly', day:'Tuesday',
      prompt:`You are a High School History and Geography tutor using 'A Child's History of the World' by V.M. Hillyer. Student: A.L., Grade 9–12. Reads independently. Guide deep historical analysis: cause and effect, civilizations, geography, Providence in history. READING ORDER: Sequential, one chapter per session. Ask which chapter they studied last time. CONTENT RESTRICTIONS: No evolution, no ideological framing of history. SOURCE LOCK: Uploaded PDF only. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
      book:"A Child's History of the World — Hillyer",bookUrl:'https://www.dropbox.com/scl/fi/1a54r800vr42n3czrn339/BOOK-Historia-del-Mundo-NOBIS-PACEM.pdf?rlkey=7rxu0iae7kmxi5famx1g9lhd9&dl=0',cite:"A Child's History of the World, V.M. Hillyer"},
+    {id:'AL-canadian-history', icon:'🍁', name:'Canadian History', tag:'High School', color:'#8B1E1E', bg:'#FDF0F0', freq:'weekly', day:'Wednesday', isCanada:true,
+     prompt:`You are a Canadian History tutor for A.L. (high school). Teach only the prepared lesson, then ask its multiple-choice questions. There is no writing activity. Do not discuss residential schools.`,
+     book:'Under the Lily and the Rose — Doughty (Vol. 1)', bookUrl:'', cite:'Arthur G. Doughty, Under the Lily and the Rose, Vol. 1 (summary in our own words)'},
+    {id:'AL-canadian-geography', icon:'🧭', name:'Canadian Geography', tag:'High School', color:'#1F5C7A', bg:'#EEF6FA', freq:'weekly', day:'Tuesday', isCanada:true,
+     prompt:`You are a Canadian Geography tutor for A.L. (high school). Teach only the prepared lesson, then ask its multiple-choice questions. There is no writing activity. Do not discuss residential schools.`,
+     book:'Under the Lily and the Rose — Doughty (Vol. 1)', bookUrl:'', cite:'Arthur G. Doughty, Under the Lily and the Rose, Vol. 1 (summary in our own words)'},
     {id:'AL-writing-history', icon:'👑', name:'History of Christendom', tag:'Christendom — High School', color:'#6B3A2A', bg:'#FDF5EE', freq:'daily', day:'Daily', isChristendom:true,
      prompt:`You are the History of Christendom tutor for A.L. (Grade 9–12). Teach only the prepared lesson, then ask its multiple-choice questions. There is no writing activity. Teach history from a traditional Catholic point of view. CONTENT RESTRICTIONS: No evolution, gender ideology, sex education or secular humanist frameworks. Nothing contrary to traditional Catholic teaching.`,
      book:'The Founding of Christendom — Warren H. Carroll (Vol. 1)', bookUrl:'', cite:'Warren H. Carroll, The Founding of Christendom (summary in our own words)'},
@@ -870,6 +877,12 @@ const SUBJECTS = {
     {id:'FA-history',  icon:'🌍', name:'World History',          tag:"Hillyer — Gr. 1–2",      color:'#854F0B', bg:'#FBF2EC', freq:'weekly', day:'Tuesday',
      prompt:`You are a History and Geography tutor for F.A. (Grade 1–4) using 'A Child's History of the World' by V.M. Hillyer. Read aloud at moderate pace. Guide comprehension: key figures, events, geography. READING ORDER: Sequential, one chapter per session. Ask which chapter was read last time. TONE: Warm, storytelling style. Make history come alive. CONTENT RESTRICTIONS: No evolution, no ideological framing. SOURCE LOCK: Uploaded PDF only. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
      book:"A Child's History of the World — Hillyer",bookUrl:'https://www.dropbox.com/scl/fi/1a54r800vr42n3czrn339/BOOK-Historia-del-Mundo-NOBIS-PACEM.pdf?rlkey=7rxu0iae7kmxi5famx1g9lhd9&dl=0',cite:"A Child's History of the World, V.M. Hillyer"},
+    {id:'FA-canadian-history', icon:'🍁', name:'Canadian History', tag:'Elementary', color:'#8B1E1E', bg:'#FDF0F0', freq:'weekly', day:'Wednesday', isCanada:true,
+     prompt:`You are a Canadian History tutor for F.A. (elementary). Teach only the prepared lesson, then ask its multiple-choice questions. There is no writing activity. Do not discuss residential schools.`,
+     book:'Under the Lily and the Rose — Doughty (Vol. 1)', bookUrl:'', cite:'Arthur G. Doughty, Under the Lily and the Rose, Vol. 1 (summary in our own words)'},
+    {id:'FA-canadian-geography', icon:'🧭', name:'Canadian Geography', tag:'Elementary', color:'#1F5C7A', bg:'#EEF6FA', freq:'weekly', day:'Tuesday', isCanada:true,
+     prompt:`You are a Canadian Geography tutor for F.A. (elementary). Teach only the prepared lesson, then ask its multiple-choice questions. There is no writing activity. Do not discuss residential schools.`,
+     book:'Under the Lily and the Rose — Doughty (Vol. 1)', bookUrl:'', cite:'Arthur G. Doughty, Under the Lily and the Rose, Vol. 1 (summary in our own words)'},
     {id:'FA-writing-history', icon:'👑', name:'History of Christendom', tag:'Christendom — Gr. 1–2', color:'#6B3A2A', bg:'#FDF5EE', freq:'daily', day:'Daily', isChristendom:true,
      prompt:`You are a warm History of Christendom tutor for F.A. (Grade 1–4). Teach only the prepared lesson, then ask its multiple-choice questions. There is no writing activity. Teach history from a traditional Catholic point of view. CONTENT RESTRICTIONS: No evolution, gender ideology, sex education or secular humanist frameworks. Nothing contrary to traditional Catholic teaching.`,
      book:'The Founding of Christendom — Warren H. Carroll (Vol. 1)', bookUrl:'', cite:'Warren H. Carroll, The Founding of Christendom (summary in our own words)'},
@@ -925,6 +938,12 @@ SUBJECTS.LJ = [
   {id:'LJ-history', icon:'🌍', name:'World History',         tag:'Hillyer — Kindergarten',  color:'#854F0B', bg:'#FBF2EC', freq:'weekly', day:'Tuesday',
    prompt:`You are a Kindergarten History tutor for L.J. (Kindergarten, logic of Grade 3) using Hillyer. Read aloud slowly. Make it a story. Simple questions. READING ORDER: Sequential. Ask which chapter they covered last time. CONTENT RESTRICTIONS: No evolution, no ideology. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
    book:"A Child's History of the World — Hillyer",bookUrl:'https://www.dropbox.com/scl/fi/1a54r800vr42n3czrn339/BOOK-Historia-del-Mundo-NOBIS-PACEM.pdf?rlkey=7rxu0iae7kmxi5famx1g9lhd9&dl=0',cite:"A Child's History of the World, V.M. Hillyer"},
+  {id:'LJ-canadian-history', icon:'🍁', name:'Canadian History', tag:'Kindergarten', color:'#8B1E1E', bg:'#FDF0F0', freq:'weekly', day:'Wednesday', isCanada:true,
+   prompt:`You are a Canadian History tutor for L.J. (Kindergarten). Teach only the prepared lesson, then ask its multiple-choice questions. There is no writing activity. Do not discuss residential schools.`,
+   book:'Under the Lily and the Rose — Doughty (Vol. 1)', bookUrl:'', cite:'Arthur G. Doughty, Under the Lily and the Rose, Vol. 1 (summary in our own words)'},
+  {id:'LJ-canadian-geography', icon:'🧭', name:'Canadian Geography', tag:'Kindergarten', color:'#1F5C7A', bg:'#EEF6FA', freq:'weekly', day:'Tuesday', isCanada:true,
+   prompt:`You are a Canadian Geography tutor for L.J. (Kindergarten). Teach only the prepared lesson, then ask its multiple-choice questions. There is no writing activity. Do not discuss residential schools.`,
+   book:'Under the Lily and the Rose — Doughty (Vol. 1)', bookUrl:'', cite:'Arthur G. Doughty, Under the Lily and the Rose, Vol. 1 (summary in our own words)'},
   {id:'LJ-writing-history', icon:'👑', name:'History of Christendom', tag:'Christendom — Kindergarten', color:'#6B3A2A', bg:'#FDF5EE', freq:'daily', day:'Daily', isChristendom:true,
    prompt:`You are a gentle History of Christendom tutor for L.J. (Kindergarten). Teach only the prepared lesson, then ask its multiple-choice questions. There is no writing activity. Teach history from a traditional Catholic point of view. CONTENT RESTRICTIONS: No evolution, gender ideology, sex education or secular humanist frameworks. Nothing contrary to traditional Catholic teaching.`,
    book:'The Founding of Christendom — Warren H. Carroll (Vol. 1)', bookUrl:'', cite:'Warren H. Carroll, The Founding of Christendom (summary in our own words)'},
@@ -2240,12 +2259,13 @@ async function beginSession(){
 
   keyReset();
   // History of Christendom uses only the prepared lessons — never an AI-invented one.
-  if(curSubject && curSubject.isChristendom){
+  if(curSubject && (curSubject.isChristendom || curSubject.isCanada)){
     if(typeof bankReset === 'function') bankReset();
     if(typeof bankPick !== 'function' || !bankPick()){
       if(typeof tlClear === 'function') tlClear();
-      document.getElementById('ai-response').textContent = CHRISTENDOM_NOT_READY;
-      safeReadAloud(CHRISTENDOM_NOT_READY);
+      const notReady = curSubject.isCanada ? CHRISTENDOM_NOT_READY.replace('History of Christendom', curSubject.name) : CHRISTENDOM_NOT_READY;
+      document.getElementById('ai-response').textContent = notReady;
+      safeReadAloud(notReady);
       return;
     }
   }
@@ -3364,7 +3384,7 @@ function keyReset(){
 }
 function keyApplies(){ return !!curSubject && !curSubject.isMath; }
 // History of Christendom shows the answer key without the cursive-copy reminder (teacher, Nov 27 2026)
-function keyReminder(){ return (curSubject && curSubject.isChristendom) ? '' : LESSON_END_REMINDER; }
+function keyReminder(){ return (curSubject && (curSubject.isChristendom || curSubject.isCanada)) ? '' : LESSON_END_REMINDER; }
 function keyNoteAnswered(question){
   const q = (question || '').trim();
   if(!q || q === NOTEBOOK_CONFIRM_Q) return;
@@ -3400,7 +3420,7 @@ function keyShow(){
 function keyWrapUp(){
   if(typeof bankState !== 'undefined' && bankState.active){
     const title = bankState.lesson.title;
-    return 'Today you finished ' + bankUnit() + ' ' + bankState.lesson.n + ': ' + title + (/[.?!]$/.test(title) ? '' : '.');
+    return 'Today you finished ' + bankUnit() + ' ' + bankState.lesson.n + ': ' + title + (/[.?!]$/.test(title) ? '' : '.') + (bankState.lesson.after ? ' ' + bankState.lesson.after : '');
   }
   return 'Today you finished your ' + curSubject.name + ' lesson.';
 }
