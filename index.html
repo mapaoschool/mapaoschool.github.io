@@ -41,6 +41,7 @@
 <script src="lesson-bank.js"></script>
 <script src="timeline.js"></script>
 <script src="christendom.js"></script>
+<script src="maps.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -639,6 +640,8 @@ html,body,body *{overscroll-behavior-y:contain;}
           <div id="lesson-images-loading" style="display:none;font-size:12px;color:var(--vg-text3);padding:6px 0;font-family:'Lato',sans-serif;"><span class="spinner"></span> Loading images...</div>
           <div id="lesson-images-grid" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
+        <!-- Maps (Dec 7 2026): History of Christendom, World History, Bible History, Canadian History -->
+        <div id="lesson-maps" style="display:none;margin-top:14px;padding-bottom:10px;"></div>
       </div>
 
       <!-- Student text input -->
@@ -2152,6 +2155,7 @@ function openSubject(subjectId){
   document.getElementById('lesson-images').style.display = 'none';
   document.getElementById('lesson-images-loading').style.display = 'none';
   document.getElementById('lesson-images-grid').innerHTML = '';
+  if(typeof mapsReset === 'function') mapsReset(); // Dec 7 2026: clear the previous subject's map
   document.getElementById('book-page-btn-wrap').style.display = 'none';
   document.getElementById('student-input').value = '';
   document.getElementById('student-answer-display').style.display = 'none';
@@ -2343,7 +2347,7 @@ TIME LIMIT: This is a 10-minute session. Keep the reading brisk, vocabulary brie
     ? `Not recorded in the system — but this student has already completed ${sess.sessionCount} previous session(s) of this subject. Do NOT treat this as the student's first lesson, do NOT restart from the very beginning, and do NOT ask the student to recall or name the last lesson (you will not receive their answer). Instead, briefly and confidently state that you're continuing on from the last session, then move directly into today's lesson.`
     : sess.lastLesson;
 
-  const prompt = `${UNIVERSAL_RULES}
+  const prompt = `${UNIVERSAL_RULES}${typeof mapPromptRule==='function'?mapPromptRule(curSubject):''}
 
 ${curSubject.prompt}
 ${isAesop ? AESOP_MORAL_RULES : ''}
@@ -2692,6 +2696,7 @@ function sanitizeForTTS(text){
     // Remove bracket tags (already parsed by the app)
     .replace(/\[SHOW_PAGE:\s*\d+\]/gi, '')
     .replace(/\[SHOW_IMAGE:[^\]]*\]/gi, '')
+    .replace(/\[SHOW_MAP:[^\]]*\]/gi, '')
     .replace(/\[LESSON:[^\]]*\]/gi, '')
     .replace(/\[NOTEBOOK\]/gi, '')
     .replace(/\[KEY\]|\[\/KEY\]/gi, '')
@@ -2712,6 +2717,7 @@ function stripDirectiveTags(text){
     .replace(/#+\s/g, '')
     .replace(/\[SHOW_PAGE:\s*\d+\]/gi, '')
     .replace(/\[SHOW_IMAGE:[^\]]*\]/gi, '')
+    .replace(/\[SHOW_MAP:[^\]]*\]/gi, '')
     .replace(/\[LESSON:[^\]]*\]/gi, '')
     .replace(/\[NOTEBOOK\]/gi, '')
     .replace(/\[KEY\]|\[\/KEY\]/gi, '')
@@ -3537,7 +3543,7 @@ async function nextQuestion(){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         model:'claude-sonnet-4-6',max_tokens:600,
-        messages:[{role:'user',content:`${UNIVERSAL_RULES}\n${curSubject.prompt}\nSTUDENT: ${studentNames[curStudent]}\n${alreadyAsked}\nTODAY'S LESSON (already read to the student — do NOT read it again, do NOT greet, do NOT restart the lesson):\n"${lessonCtx}"\n\nContinue the session with ONE NEXT question about today's lesson above. Ask a DIFFERENT question — never repeat any question already asked. Be specific, cite the source, never give away the answer. ${STAY_ON_SUBJECT} TEACH BEFORE ASKING: if the question uses any concept or term that the lesson text above does not explain, first teach it in 2–4 simple sentences, then ask. ${notebookStage === 0 && notebookTimeLeft() ? 'If today\'s lesson has NO more new questions to ask, do not invent a repeat — instead give the ' + notebookInstructions() : ''} Subject: ${curSubject.name}.${curSubject.isAesop ? AESOP_MORAL_RULES : ''}`}]
+        messages:[{role:'user',content:`${UNIVERSAL_RULES}${typeof mapPromptRule==='function'?mapPromptRule(curSubject):''}\n${curSubject.prompt}\nSTUDENT: ${studentNames[curStudent]}\n${alreadyAsked}\nTODAY'S LESSON (already read to the student — do NOT read it again, do NOT greet, do NOT restart the lesson):\n"${lessonCtx}"\n\nContinue the session with ONE NEXT question about today's lesson above. Ask a DIFFERENT question — never repeat any question already asked. Be specific, cite the source, never give away the answer. ${STAY_ON_SUBJECT} TEACH BEFORE ASKING: if the question uses any concept or term that the lesson text above does not explain, first teach it in 2–4 simple sentences, then ask. ${notebookStage === 0 && notebookTimeLeft() ? 'If today\'s lesson has NO more new questions to ask, do not invent a repeat — instead give the ' + notebookInstructions() : ''} Subject: ${curSubject.name}.${curSubject.isAesop ? AESOP_MORAL_RULES : ''}`}]
       })
     });
     const data = await res.json();
@@ -4114,6 +4120,8 @@ async function fetchImagesForLesson(lessonText) {
   document.getElementById('img-grid').innerHTML = '';
   document.getElementById('lesson-images').style.display = 'none';
   document.getElementById('lesson-images-grid').innerHTML = '';
+  // Maps (Dec 7 2026): a map for every place named in a history/Bible lesson (maps.js)
+  try{ if(typeof showLessonMaps === 'function') showLessonMaps(lessonText, curSubject); }catch(e){}
   if(skipImages) return;
 
   const isArt = curSubject && curSubject.id.includes('art');

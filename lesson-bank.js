@@ -70,7 +70,17 @@ function bankLessonText(){
   (b.sections || BANK_SECTIONS).forEach(function(s){
     if(l[s[1]]) parts.push((s[0] ? s[0] + ': ' : '') + l[s[1]]);
   });
+  // Maps (Dec 7 2026): the tutor says where each place in the lesson is (maps.js); the map shows under the lesson
+  if(typeof mapSpokenText === 'function' && typeof mapSubjectOk === 'function' && mapSubjectOk(curSubject)){
+    const mt = mapSpokenText(bankMapSource(), b.student === 'L.J.' ? 2 : 3);
+    if(mt) parts.push(mt);
+  }
   return parts.join('\n\n');
+}
+// All the words of the lesson the student hears (title + each section): used to find places for the map.
+function bankMapSource(){
+  const b = bankState.bank, l = bankState.lesson;
+  return [l.title].concat((b.sections || BANK_SECTIONS).map(function(s){ return l[s[1]] || ''; })).join('. ');
 }
 function bankNotYetText(){
   return bankWord('notYet', "That's okay! Finish your writing, then show your workbook to your mother so she can check it.");
@@ -189,7 +199,7 @@ async function bankBegin(){
     const spoken = resuming ? question : lessonText + '\n\n' + question;
     if(!NEEDS_GESTURE_FOR_TTS) readAloud(spoken); else promptTapToListen(spoken);
   }
-  fetchImagesForLesson(l.title + '. ' + (l.story || l.text || ''));
+  fetchImagesForLesson(bankMapSource());
 }
 
 // "Next →" button
