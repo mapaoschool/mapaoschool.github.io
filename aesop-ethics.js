@@ -786,6 +786,788 @@ const DATA = {
   }
  }
 };
+Object.assign(DATA, {
+ "11": {
+  "orig": "The old translation prints no moral: the fisherman piped in vain, then used his net. The point: use means that fit the end.",
+  "hi": {
+   "pre": "Greeks prized skill (techne): every end has its fitting tool. Herodotus tells that Cyrus used this very fable against cities that would not join him when invited and offered to submit only after he had conquered.",
+   "chr": "A good intention is not enough: choose good and fitting means, and ask God for wisdom (James 1:5).",
+   "eth": "The end was good (food for living) and the first means was useless, not wicked. A later success does not make the first choice wise.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "Use means that fit the end.",
+     "Music can do anything.",
+     "Fortune does everything."
+    ],
+    [
+     "What does the Christian moral add?",
+     "Choose good and fitting means, and ask God for wisdom.",
+     "Any means is fine if we mean well.",
+     "Planning shows a lack of faith."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "No, a later success does not make a poor choice of means wise.",
+     "Because a good result proves every choice was wise.",
+     "Because music is sinful."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago people said: use the right tool for the job.",
+   "chr": "God gave us reason to choose good ways.",
+   "eth": "Catching fish for food is good. Choosing a silly way is not wise.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "Use the right tool.",
+     "Always play music.",
+     "Never fish."
+    ],
+    [
+     "What do Christians learn?",
+     "God gave us reason to choose good ways.",
+     "God does not care how we work.",
+     "We should not think first."
+    ],
+    [
+     "What is good or bad here?",
+     "Catching food is good; a silly way is not wise.",
+     "Catching food is wrong.",
+     "Music is wicked."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they said: use the right tool.",
+   "chr": "God helps us think.",
+   "eth": "Good to plan.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Use the right tool",
+     "Eat the net",
+     "Sleep all day"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "God helps us think",
+     "God likes mess",
+     "Never think"
+    ],
+    [
+     "Which is good?",
+     "Planning",
+     "Throwing things",
+     "Crying"
+    ]
+   ]
+  }
+ },
+ "12": {
+  "orig": "“Self-help is the best help.”",
+  "hi": {
+   "pre": "The Greeks said that the gods help those who also help themselves; lazy prayer was mocked.",
+   "chr": "We pray as if all depends on God and work with all our strength: grace does not remove our effort (1 Cor. 15:10).",
+   "eth": "To neglect a duty one can do, while asking another to do it, is sloth. Asking help is good; refusing one’s part is not.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "Help yourself too, and do not only call on others.",
+     "Never do anything yourself.",
+     "Mud cannot be escaped."
+    ],
+    [
+     "What does the Christian moral add?",
+     "Pray and also work; grace does not remove effort.",
+     "Prayer makes work wrong.",
+     "We can do all without God."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "Asking for help is good, but refusing one’s own part is wrong.",
+     "It is always wrong to ask for help.",
+     "God helps only those who never pray."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago people said: help yourself first, then others will help.",
+   "chr": "We pray to the true God and also work.",
+   "eth": "It is good to ask for help. It is wrong to be lazy.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "Help yourself too.",
+     "Only shout.",
+     "Stay in the mud."
+    ],
+    [
+     "What do Christians learn?",
+     "We pray to God and also work.",
+     "We pray to heroes of stories.",
+     "We never pray."
+    ],
+    [
+     "What is good or bad here?",
+     "Asking help is good; being lazy is wrong.",
+     "Asking help is bad.",
+     "Being lazy is good."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they said: push too!",
+   "chr": "We pray to God and we work.",
+   "eth": "Lazy is not good.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Push too",
+     "Only shout",
+     "Go to sleep"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "Pray and work",
+     "Only play",
+     "Never pray"
+    ],
+    [
+     "Which is good?",
+     "Working",
+     "Being lazy",
+     "Yelling"
+    ]
+   ]
+  }
+ },
+ "13": {
+  "orig": "The old translation prints no moral: the grasshopper sang all summer and was left hungry. The point: prepare in good time.",
+  "hi": {
+   "pre": "Greek farmers, like Hesiod, praised work in season and warned that the idle would go hungry.",
+   "chr": "Work and foresight are duties (2 Thess. 3:10), and mercy to the needy is also commanded: we feed the hungry and teach them to prepare.",
+   "eth": "The ants may keep what their families need. Mocking the hungry adds a fault that mercy would avoid.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "Work in season, or go hungry.",
+     "Winter never comes.",
+     "Singing fills the pantry."
+    ],
+    [
+     "What does the Christian moral add?",
+     "Work and look ahead, and also be merciful to the needy.",
+     "Never help the hungry.",
+     "Do not prepare at all."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "It adds mercy: feed the hungry and teach them to prepare.",
+     "It says no one should ever save food.",
+     "It says the grasshopper did nothing unwise."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago people said: work now so you will not be hungry later.",
+   "chr": "We work and get ready, and we also share with the hungry.",
+   "eth": "Idleness is bad. Being unkind to the hungry is also bad.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "Work now so you will not be hungry later.",
+     "Only sing.",
+     "Never store food."
+    ],
+    [
+     "What do Christians learn?",
+     "Get ready, and share with the hungry.",
+     "Mock the hungry.",
+     "Never work."
+    ],
+    [
+     "What is good or bad here?",
+     "Idleness is bad, and unkindness is bad too.",
+     "Idleness is good.",
+     "Mocking is kind."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they said: get ready.",
+   "chr": "Jesus says share with the hungry.",
+   "eth": "Work is good. Sharing is good.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Get ready",
+     "Only play",
+     "Eat snow"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "Share with the hungry",
+     "Laugh at them",
+     "Hide"
+    ],
+    [
+     "Which is good?",
+     "Sharing",
+     "Teasing",
+     "Wasting"
+    ]
+   ]
+  }
+ },
+ "14": {
+  "orig": "“The loiterer often blames delay on his more active friend.”",
+  "hi": {
+   "pre": "Greek wisdom said “Know thyself”: another fable gives each man a bag of others’ faults in front and his own behind.",
+   "chr": "Look first at your own fault, then help your brother gently (Matt. 7:3-5).",
+   "eth": "Blaming without examining the facts is rash judgment, an injustice to the one blamed.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "Slow people often blame others for delay.",
+     "Masters are never wrong.",
+     "Dogs cause all delays."
+    ],
+    [
+     "What does the Christian moral add?",
+     "Look at your own fault first, then help your brother gently.",
+     "Never admit a fault.",
+     "Blame quickly and loudly."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "Blaming without looking at the facts is unjust to the other.",
+     "Blaming is fine if we are in a hurry.",
+     "The dog was wrong to answer truthfully."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago people said: slow people often blame others.",
+   "chr": "Jesus says to look at our own faults first.",
+   "eth": "It is unfair to blame someone before we look.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "Slow people often blame others.",
+     "Dogs are always slow.",
+     "Blame is always fair."
+    ],
+    [
+     "What do Christians learn?",
+     "Look at our own faults first.",
+     "Look only at others.",
+     "Never say sorry."
+    ],
+    [
+     "What is good or bad here?",
+     "Blaming before looking is unfair.",
+     "Blaming fast is fair.",
+     "Telling the truth is rude."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they said: look at yourself too.",
+   "chr": "Jesus says look at me first.",
+   "eth": "Blaming too fast is not good.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Look at yourself too",
+     "Blame the dog",
+     "Stay home"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "Look at me first",
+     "Point at others",
+     "Yell"
+    ],
+    [
+     "Which is good?",
+     "Being fair",
+     "Blaming",
+     "Pouting"
+    ]
+   ]
+  }
+ },
+ "15": {
+  "orig": "The old translation prints no moral: the dog lost both the real meat and its shadow. The point: grasping at more can lose what we have.",
+  "hi": {
+   "pre": "Greeks warned against pleonexia, the desire to have more than one’s share, which ruins the one who has it.",
+   "chr": "Thank God for daily bread; the heart is not satisfied by grasping but by God (Heb. 13:5).",
+   "eth": "The dog meant to take another’s meat: the wish itself was unjust, and his loss followed from it.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "Grasping for more can lose all.",
+     "Always snatch what you see.",
+     "Shadows are better than meat."
+    ],
+    [
+     "What does the Christian moral add?",
+     "Be thankful and content; God, not grasping, satisfies the heart.",
+     "Wanting everything is a virtue.",
+     "Never be thankful."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "He wished to take what he believed was another’s.",
+     "He crossed a bridge.",
+     "He was carrying food home."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago people said: if you grab for more, you may lose all.",
+   "chr": "We thank God for what we have.",
+   "eth": "Wanting to take another’s food is wrong.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "Grab for more and you may lose all.",
+     "Grab all you see.",
+     "Shadows taste good."
+    ],
+    [
+     "What do Christians learn?",
+     "Thank God for what we have.",
+     "Never be thankful.",
+     "Take from others."
+    ],
+    [
+     "What is good or bad here?",
+     "Wanting to take another’s food is wrong.",
+     "Taking is fine.",
+     "Carrying food is wrong."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they said: do not grab.",
+   "chr": "We say thank you to God.",
+   "eth": "Grabbing is not good.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Do not grab",
+     "Grab more",
+     "Eat water"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "Say thank you to God",
+     "Want everything",
+     "Never share"
+    ],
+    [
+     "Which is good?",
+     "Sharing",
+     "Snatching",
+     "Whining"
+    ]
+   ]
+  }
+ },
+ "16": {
+  "orig": "The old translation prints no moral: one simple test showed the young mole’s claim was false. The point: boasting exposes itself.",
+  "hi": {
+   "pre": "Greeks mocked the alazon, the boaster, whose claims are exposed by the first test.",
+   "chr": "We are what we are before God; truth and humility go together (Eph. 4:25). A parent corrects with love.",
+   "eth": "To claim what one knows one lacks is a lie. The mother’s gentle test serves the truth.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "A boaster is found out by a simple test.",
+     "Boasting makes it true.",
+     "Mothers should believe all."
+    ],
+    [
+     "What does the Christian moral add?",
+     "Speak the truth about yourself with humility, and correct with love.",
+     "Boasting is a virtue.",
+     "Ridicule is the best correction."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "Claiming a power one does not have is against the truth.",
+     "Boasting is good if it makes mother glad.",
+     "It is only wrong if someone tests you."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago people laughed at boasters.",
+   "chr": "Christians tell the truth and are not afraid to say “I cannot”.",
+   "eth": "Saying false things about yourself is wrong.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "Boasters get found out.",
+     "Boasting works.",
+     "Tests are unfair."
+    ],
+    [
+     "What do Christians learn?",
+     "Tell the truth, even “I cannot”.",
+     "Pretend always.",
+     "Laugh cruelly."
+    ],
+    [
+     "What is good or bad here?",
+     "Saying false things about yourself is wrong.",
+     "Bragging is good.",
+     "Testing is wicked."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they said: do not brag.",
+   "chr": "Jesus loves the truth.",
+   "eth": "Telling the truth is good.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Do not brag",
+     "Brag more",
+     "Hide"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "Tell the truth",
+     "Make it up",
+     "Boast"
+    ],
+    [
+     "Which is good?",
+     "Truth",
+     "Bragging",
+     "Fibbing"
+    ]
+   ]
+  }
+ },
+ "17": {
+  "orig": "The old translation prints no moral: fear made the herdsman promise more and more. The point: we often wish away what we asked for.",
+  "hi": {
+   "pre": "Pagans often bargained with their gods: a gift in exchange for a favour.",
+   "chr": "We do not bargain with God, and never offer anything to false spirits (Ex. 20:3). A vow to the true God is made freely and thoughtfully.",
+   "eth": "A promise to false spirits does not bind as a vow does; offering sacrifice to them is a sin against the first commandment.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "We may wish away what we asked for when we see its price.",
+     "Promise anything when afraid.",
+     "Spirits keep our herds."
+    ],
+    [
+     "What does the Christian moral add?",
+     "Pray to the true God alone, and promise only after thinking.",
+     "Bargain with any spirit.",
+     "Break promises freely."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "It is a sin against the first commandment.",
+     "It is a wise way to pray.",
+     "It is right when one is afraid."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago pagans made deals with spirits.",
+   "chr": "We pray only to the true God and think before we promise.",
+   "eth": "It is wrong to promise things to false gods.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "People made deals with spirits.",
+     "People never promised.",
+     "Lions kept promises."
+    ],
+    [
+     "What do Christians learn?",
+     "Pray only to the true God and think first.",
+     "Promise to forest spirits.",
+     "Never pray."
+    ],
+    [
+     "What is good or bad here?",
+     "Promising to false gods is wrong.",
+     "It is wise.",
+     "Thinking is wrong."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they made quick promises.",
+   "chr": "We pray only to God.",
+   "eth": "Think first. That is good.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Quick promises",
+     "No lions",
+     "Eat grass"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "Pray to God and think",
+     "Pray to trees",
+     "Never think"
+    ],
+    [
+     "Which is good?",
+     "Thinking first",
+     "Rushing",
+     "Screaming"
+    ]
+   ]
+  }
+ },
+ "18": {
+  "orig": "“Slow but steady wins the race.”",
+  "hi": {
+   "pre": "Greeks admired steady effort (ponos) and warned of hubris, the pride that goes before a fall.",
+   "chr": "The Christian runs his race with perseverance, trusting grace and not himself (Heb. 12:1; 1 Cor. 9:24).",
+   "eth": "The hare’s fault was not speed but presumption and neglect. The tortoise’s merit was constancy.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "Slow but steady wins the race.",
+     "The fastest always wins.",
+     "Sleep wins races."
+    ],
+    [
+     "What does the Christian moral add?",
+     "Run with perseverance, trusting God’s grace and not oneself.",
+     "Rely only on yourself.",
+     "Quit when tired."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "The hare’s presumption and neglect.",
+     "Being fast.",
+     "Being born a hare."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago people said: slow and steady wins.",
+   "chr": "God helps us finish good works.",
+   "eth": "Being proud and careless is bad. Keeping on is good.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "Slow and steady wins.",
+     "Fast always wins.",
+     "Naps win."
+    ],
+    [
+     "What do Christians learn?",
+     "God helps us finish good works.",
+     "Quit early.",
+     "Boast and sleep."
+    ],
+    [
+     "What is good or bad here?",
+     "Pride and carelessness are bad.",
+     "Running fast is bad.",
+     "Racing is a sin."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they said: keep going.",
+   "chr": "God helps us keep going.",
+   "eth": "Not quitting is good.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Keep going",
+     "Take a nap",
+     "Stop"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "God helps us keep going",
+     "Quit",
+     "Brag"
+    ],
+    [
+     "Which is good?",
+     "Not quitting",
+     "Giving up",
+     "Laughing at others"
+    ]
+   ]
+  }
+ },
+ "19": {
+  "orig": "The old translation prints no moral: the lowly bramble speaks as if it were the great one. The point: self-importance is laughable.",
+  "hi": {
+   "pre": "Greeks laughed at self-importance and told of quarrels over beauty that ended badly, like the judgment of Paris.",
+   "chr": "Each gift comes from God, so there is no ground for boasting (1 Cor. 4:7); the peacemakers are blessed (Matt. 5:9).",
+   "eth": "Making peace is good; making peace in order to seem great is vanity.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "Self-importance is laughable.",
+     "The loudest is the greatest.",
+     "Quarrels decide beauty."
+    ],
+    [
+     "What does the Christian moral add?",
+     "All gifts come from God; be humble and make peace.",
+     "Boast of your gifts.",
+     "Peace does not matter."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "A good deed done to seem important is spoiled by vanity.",
+     "Peace is bad.",
+     "The bramble was the most beautiful."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago people laughed at someone who acted too important.",
+   "chr": "God gave each one gifts. We make peace humbly.",
+   "eth": "Showing off is wrong. Making peace is good.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "Showing off is silly.",
+     "Showing off is wise.",
+     "Fighting is best."
+    ],
+    [
+     "What do Christians learn?",
+     "God gave gifts; make peace humbly.",
+     "Say you are the best.",
+     "Keep quarreling."
+    ],
+    [
+     "What is good or bad here?",
+     "Showing off is wrong; peace is good.",
+     "Peace is wrong.",
+     "Thorns are sins."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they laughed at show-offs.",
+   "chr": "Jesus says be a peacemaker.",
+   "eth": "Showing off is not good.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Do not show off",
+     "Show off",
+     "Fight"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "Be a peacemaker",
+     "Be bossy",
+     "Keep fighting"
+    ],
+    [
+     "Which is good?",
+     "Making peace",
+     "Showing off",
+     "Poking"
+    ]
+   ]
+  }
+ },
+ "20": {
+  "orig": "“Birds of a feather flock together.”",
+  "hi": {
+   "pre": "Greeks said that like goes with like, and a man was often judged by his companions.",
+   "chr": "Evil company corrupts good manners (1 Cor. 15:33), yet each is judged by God for his own deeds (Ezech. 18:20).",
+   "eth": "Company is a reason for care and suspicion, not proof of guilt. Justice examines what the stork himself did.",
+   "q": [
+    [
+     "What is the pre-Christian moral of this fable?",
+     "Birds of a feather flock together.",
+     "Company never matters.",
+     "A net judges rightly."
+    ],
+    [
+     "What does the Christian moral add?",
+     "Avoid evil company, yet judge each by his own deeds.",
+     "Condemn all who stand near.",
+     "Any company is safe."
+    ],
+    [
+     "Ethically, what is the right judgment?",
+     "Being in bad company is not by itself proof of guilt.",
+     "Whoever stands near a thief is a thief.",
+     "Company never matters."
+    ]
+   ]
+  },
+  "mid": {
+   "pre": "Long ago people said: you are like your friends.",
+   "chr": "We choose good friends, and we judge fairly.",
+   "eth": "Choose friends well. Do not blame without proof.",
+   "q": [
+    [
+     "What did people say long ago?",
+     "You are known by your friends.",
+     "Friends do not matter.",
+     "Nets are friends."
+    ],
+    [
+     "What do Christians learn?",
+     "Choose good friends and judge fairly.",
+     "Choose any friends.",
+     "Blame without looking."
+    ],
+    [
+     "What is good or bad here?",
+     "Blaming without proof is wrong.",
+     "It is fair to blame all.",
+     "Having friends is wrong."
+    ]
+   ]
+  },
+  "lo": {
+   "pre": "Long ago they said: friends are alike.",
+   "chr": "Jesus is our best friend.",
+   "eth": "Good friends are good.",
+   "q": [
+    [
+     "What did they say long ago?",
+     "Friends are alike",
+     "No friends",
+     "Eat seeds"
+    ],
+    [
+     "What do we learn with Jesus?",
+     "Choose good friends",
+     "Choose mean ones",
+     "Hide always"
+    ],
+    [
+     "Which is good?",
+     "Good friends",
+     "Stealing",
+     "Pushing"
+    ]
+   ]
+  }
+ }
+});
 const LEVEL = { AL:'hi', FA:'mid', FC:'mid', LJ:'lo' };
 const PARTS = [['Moral before Christ','pre'],['Christian moral','chr'],['Ethics','eth']];
 Object.keys(LEVEL).forEach(function(st){

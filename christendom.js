@@ -5,7 +5,8 @@
 // Left out on purpose: Carroll's discussion of evolution and his dates earlier than 4000 B.C.
 // Question wording is a DRAFT until Maria reviews it.
 // In every question the FIRST option is the correct one; the app shuffles them.
-// Lessons ready: 1 Introduction, 2 Prologue, 3-5 Chapter 1, 6-9 Chapter 2.
+// Lessons ready: 1 Introduction, 2 Prologue, 3-5 Chapter 1, 6-9 Chapter 2, 10-13 Chapter 3 (Dec 11 2026).
+// Chapter 3: left out the natural explanations of the plagues, manna and sea crossing, and the speculation about Meribah.
 // tl = what the CLAA timeline shows for the lesson (names must match timeline.js).
 (function(){
 window.LESSON_BANKS = window.LESSON_BANKS || {};
@@ -19,7 +20,11 @@ const TL = {
   6:{ names:['Life of Abraham'], when:'about 2000–1700 BC', note:'Carroll places Abraham about 1900–1700 BC. The CLAA list gives 2000–1780 BC.' },
   7:{ names:['Life of Abraham','Code of Hammurabi'], when:'about 2000–1700 BC' },
   8:{ names:['Life of Abraham','Life of Joseph'], when:'about 1850–1600 BC' },
-  9:{ names:['Life of Joseph','Hebrews slaves in Egypt','Life of Moses'], when:'about 1700–1350 BC', note:'Historians do not all agree on these dates. Carroll places the Exodus about 1300–1250 BC; the CLAA list gives 1450–1410 BC.' }
+  9:{ names:['Life of Joseph','Hebrews slaves in Egypt','Life of Moses'], when:'about 1700–1350 BC', note:'Historians do not all agree on these dates. Carroll places the Exodus about 1300–1250 BC; the CLAA list gives 1450–1410 BC.' },
+  10:{ names:['Hebrews slaves in Egypt','Life of Moses'], when:'about 1300 BC', note:'Historians do not all agree. Carroll places Moses in the 1200s BC; the CLAA list gives 1528–1409 BC.' },
+  11:{ names:['Life of Moses','Hebrew Exodus'], when:'about 1275 BC', note:'Carroll places the Exodus about 1275 BC; the CLAA list gives 1450–1410 BC.' },
+  12:{ names:['Life of Moses','Hebrew Exodus'], when:'about 1275 BC' },
+  13:{ names:['Life of Moses','Judges in Israel','Trojan War'], when:'about 1275–1230 BC' }
 };
 function q(part, question, options, hint, reteach, concept){
   const o = { part:part, q:question, options:options, hint:hint, reteach:reteach };
@@ -168,6 +173,66 @@ window.LESSON_BANKS['AL-writing-history'] = bank('A.L.', 'a high school student 
     q('Akhenaten', 'Which belief did he not overcome?', ['That the king was divine', 'That the Nile was a canal', 'That bricks need clay', 'That Asia did not exist'], 'It concerns the Pharaoh himself.', 'The divine kingship remained.'),
     q('Akhenaten', 'What happened after his death?', ['The old system returned almost unchanged', 'All Egypt kept his faith', 'Egypt joined Israel', 'The pyramids were destroyed'], 'His faith died with him.', 'The old ways were restored.'),
     q('Meaning', 'If there was any influence, which way did Carroll think it passed?', ['From Israel to Akhenaten', 'From Akhenaten to Abraham', 'From Rome to Egypt', 'From the Hyksos to Ur'], 'Abraham came long before.', 'Abraham’s faith was far older than Akhenaten.')
+  ] },
+{ n:10, title:'The Burning Bush: I AM (Chapter 3, part 1)',
+  story:'Sinai is a bare and thirsty land of rock. There God came to a shepherd who had fled from Egypt: Moses, a child of Israel with an Egyptian name. From a bush that burned and was not consumed, God sent him to free His people. When Moses asked God’s name, God answered: I AM WHO AM. He is the One who simply is, whose being depends on nothing, and on whom everything else depends. St. Thomas Aquinas built much of his teaching about God on these words.\n\nNo other religion has anything like this: God declaring Himself to a particular man, in a particular place and time.',
+  more:'Some modern critics have doubted that Moses wrote anything, or even that he lived. Carroll answers that the unique faith of Israel needs a great founder, and that writing was already in use around Israel in his day. The first alphabet of the family from which ours comes has been found in Sinai itself. So there is no good reason to doubt that Moses could write, or order written, what the Bible says he did.\n\nHe went back to Egypt with only God’s commission: one man before an empire. With his brother Aaron he told Pharaoh, Let my people go. Pharaoh answered that he did not know the Lord, and refused.',
+  words:'Commission: a task given with authority. Self-existent: existing of oneself, depending on nothing. Alphabet: a set of letters for the sounds of a language.',
+  faith:'God is He Who Is. All creatures receive their being from Him.',
+  questions:[
+    q('Moses', 'What was Moses doing in Sinai when God called him?', ['Living as a shepherd, having fled Egypt', 'Commanding Pharaoh’s army', 'Building a pyramid', 'Ruling as a king'], 'He had run away.', 'Moses was a shepherd and a fugitive.'),
+    q('The Name', 'What name did God give of Himself?', ['I AM WHO AM', 'The God of the sun', 'Lord of the Nile', 'King of Ur'], 'It is about being itself.', 'God said: I AM WHO AM.'),
+    q('The Name', 'What does this name teach about God?', ['He exists of Himself and gives being to all else', 'He began to exist when Moses saw Him', 'He is one god among many', 'He lives only on one mountain'], 'He depends on nothing.', 'God is self-existent Being.'),
+    q('Aquinas', 'Which saint built much of his teaching about God on this name?', ['St. Thomas Aquinas', 'St. Patrick', 'St. Christopher', 'St. Nicholas'], 'The Angelic Doctor.', 'St. Thomas Aquinas did.'),
+    q('History', 'What do some modern critics doubt?', ['That Moses wrote, or even that he lived', 'That Egypt had a river', 'That Sinai is dry', 'That Pharaohs ruled Egypt'], 'They attack the author of the first books.', 'Some doubt the very existence of Moses.'),
+    q('History', 'Why does Carroll say Moses must have existed?', ['The unique faith of Israel needs a great founder', 'A statue of him stands in Egypt', 'Pharaoh wrote his life', 'The Greeks met him'], 'A great faith needs a founder.', 'Israel’s faith cannot be explained without him.'),
+    q('History', 'What has been found in Sinai that bears on writing?', ['An early alphabet', 'A printing press', 'A Roman road', 'A paper book of Moses'], 'Letters.', 'An early form of alphabet appears there.'),
+    q('Egypt', 'What did Pharaoh answer to Moses?', ['That he did not know the Lord and would not let Israel go', 'That Israel could leave at once', 'That he would join them', 'That Moses should be king'], 'He refused.', 'Pharaoh refused.')
+  ] },
+{ n:11, title:'Passover and the Sea (Chapter 3, part 2)',
+  story:'Carroll judges that the Pharaoh of the Exodus was most probably Ramses the Second, one of the most powerful kings who ever lived, who reigned about sixty-six years. The Israelites laboured on his store cities and lived in the district of Goshen, near the delta of the Nile.\n\nGod struck Egypt with ten plagues. Still Pharaoh would not give up his slaves. Then, on a night of full moon in early spring, each family of Israel marked its door with the blood of a lamb. That night the first-born of Egypt died, and every house marked with the blood was passed over. This is the Passover.',
+  more:'Israel marched out under the hand of God. Pharaoh changed his mind and pursued them with chariots. Israel was penned in between the sea and the desert. A strong wind blew all night, the waters were driven back, and Israel crossed. When the Egyptians followed, the waters returned and covered them. Moses and the people sang a song of praise to the Lord.\n\nThe Jews have kept the Passover ever since. For Christians it fixes the time of Easter each year, because Jesus Christ is the true Lamb of God whose Blood saves us.',
+  words:'Plague: a great affliction. Passover: the night God spared the homes marked with the blood of the lamb. First-born: the eldest child.',
+  faith:'The lamb of the Passover is a figure of Jesus Christ, the Lamb of God (1 Corinthians 5:7).',
+  questions:[
+    q('Pharaoh', 'Which Pharaoh does Carroll think faced Moses?', ['Ramses the Second', 'Akhenaten', 'Narmer', 'Joseph'], 'He reigned a very long time.', 'Most probably Ramses II.'),
+    q('Goshen', 'Where did the Israelites live in Egypt?', ['In Goshen, near the delta of the Nile', 'On top of Mount Sinai', 'In Ur', 'In the far south of Africa'], 'Near the mouths of the Nile.', 'They lived in Goshen.'),
+    q('Plagues', 'How many plagues struck Egypt?', ['Ten', 'Three', 'Seven', 'Forty'], 'The same number as the Commandments.', 'There were ten plagues.'),
+    q('Passover', 'With what did the Israelites mark their doors?', ['The blood of a lamb', 'Red paint from the Nile', 'Oil of olives', 'The royal seal'], 'It points to Christ.', 'They used the blood of lambs.'),
+    q('The Sea', 'What drove back the waters, by God’s command?', ['A strong wind all night', 'A dam built by the Israelites', 'An army of Hittites', 'A summer without rain'], 'Exodus says it blew from the east.', 'A strong wind drove the sea back.'),
+    q('The Sea', 'What happened to the pursuing Egyptians?', ['The returning waters covered them', 'They joined Israel', 'They went around by Ur', 'They conquered Canaan'], 'The sea came back.', 'The waters returned and covered them.'),
+    q('Meaning', 'Whom does the Passover lamb prefigure?', ['Jesus Christ, the Lamb of God', 'Pharaoh’s son', 'Aaron the priest', 'King David'], 'Behold the Lamb of God.', 'The lamb is a figure of Christ.'),
+    q('Meaning', 'What does the Passover fix for Christians each year?', ['The time of Easter', 'The date of Christmas', 'The first day of January', 'The length of Lent only in Egypt'], 'The Resurrection.', 'It fixes the time of Easter.')
+  ] },
+{ n:12, title:'Fire on Sinai (Chapter 3, part 3)',
+  story:'Moses led the people to the mountain where he had seen the burning bush. God offered them a covenant: if they obeyed Him and kept it, they would be His own people, a kingdom of priests and a holy nation. They answered that all the Lord had spoken they would do. On the third day there was fire on the mountain, with smoke and thunder.\n\nThere God gave the Ten Commandments, the heart of the covenant. The first three concern our duties to God: to have no other gods, not to take His name in vain, and to keep His day holy. The other seven concern our neighbour.',
+  more:'While Moses was still on the mountain, the people made a golden calf and worshipped it, and Aaron himself had cast it. Moses came down, broke the tablets and destroyed the idol. By prayer he turned away God’s anger. The tablets were written again and the covenant renewed. It was the first of many lessons that fallen men cannot keep God’s law by their own strength: the Law alone was not enough for salvation.\n\nThe tablets were placed in the Ark of the Covenant, a chest carried on poles, with two cherubim above it. It held no image of God. A tent, the Tabernacle, sheltered it.',
+  words:'Covenant: a solemn bond between God and His people. Apostasy: falling away from the faith. Tabernacle: the tent that housed the Ark.',
+  faith:'We need the grace of Christ to keep the Commandments.',
+  questions:[
+    q('Covenant', 'What did the people answer when God offered the covenant?', ['All the Lord has spoken we will do', 'We will think about it for a year', 'We want to return to Egypt', 'Only Moses must obey'], 'They promised.', 'They pledged to obey.'),
+    q('Commandments', 'What is the heart of the covenant of Sinai?', ['The Ten Commandments', 'The golden calf', 'The ten plagues', 'The store cities'], 'Written on stone.', 'The Ten Commandments.'),
+    q('Commandments', 'The first three Commandments concern our duties to whom?', ['God', 'Our neighbour', 'Pharaoh', 'The angels'], 'No other gods.', 'They concern God.'),
+    q('The Calf', 'What did the people do while Moses was on the mountain?', ['Worshipped a golden calf', 'Built the Temple', 'Crossed the Jordan', 'Wrote an alphabet'], 'An idol.', 'They worshipped a golden calf.'),
+    q('The Calf', 'How did Moses turn away God’s anger?', ['By prayer', 'By paying gold', 'By returning to Egypt', 'By fighting Aaron'], 'He interceded.', 'Moses prayed for his people.'),
+    q('Meaning', 'What lesson began here?', ['The Law alone was not enough for salvation', 'Fallen men never sin', 'Idols are harmless', 'God does not forgive'], 'Something more was needed: grace.', 'The Law alone could not save.'),
+    q('The Ark', 'What did the Ark of the Covenant contain?', ['The tablets of the Commandments', 'A golden statue of God', 'Pharaoh’s crown', 'Joseph’s coat'], 'Two stones.', 'It held the two tablets.'),
+    q('The Ark', 'How did the Ark differ from the shrines of other peoples?', ['It held no image of God', 'It was made of ice', 'It stayed in Egypt', 'It had no poles'], 'God is a pure Spirit.', 'There was no image of God.')
+  ] },
+{ n:13, title:'Forty Years and the Farewell of Moses (Chapter 3, part 4)',
+  story:'Israel left Sinai for a violent world. In these years the age of the Trojan War, great cities and empires around the eastern Mediterranean were falling. The Israelites camped at the oasis of Kadesh-barnea, south of Canaan. When their scouts reported how strong the people of Canaan were, they rebelled and wanted to go back to slavery in Egypt. Moses again prayed for them. God decreed that none of the grown men of that generation would enter the Promised Land except Joshua and Caleb, who had stayed faithful.\n\nSo they wandered in the desert until forty years had passed.',
+  more:'At the waters of Meribah the people complained for water, and Moses struck the rock. Moses and Aaron failed God there in their trust, and they too would not enter the land. Moses accepted his punishment and persevered: he rose again greater than before.\n\nOn the plains of Moab he took leave of Israel. He gave them the Law, renewed the covenant and set before them a blessing, if they obeyed, and a curse, if they did not. He also foretold that God would raise up a great Prophet from their race, whose words must be obeyed. That Prophet is Jesus Christ, who said of Moses: he wrote of Me (John 5:46).',
+  words:'Oasis: a place with water in a desert. Persevere: to keep on faithfully. Prophet: one who speaks for God.',
+  faith:'The one who falls can rise again by repentance.',
+  questions:[
+    q('The World', 'What famous war belongs to this age?', ['The Trojan War', 'The Punic Wars', 'The Crusades', 'The war of 1812'], 'Think of the Iliad.', 'This was the age of the Trojan War.'),
+    q('Scouts', 'Why did the people rebel at Kadesh-barnea?', ['They feared the strength of those in Canaan', 'They found no desert', 'Pharaoh had joined them', 'The Ark was lost'], 'The scouts frightened them.', 'Fear made them rebel.'),
+    q('Scouts', 'Which two faithful men would enter the land?', ['Joshua and Caleb', 'Aaron and Core', 'Moses and Pharaoh', 'Esau and Jacob'], 'One of them became leader.', 'Joshua and Caleb.'),
+    q('Time', 'How long did Israel wander?', ['Forty years', 'Forty days', 'Four years', 'Four hundred years'], 'A generation.', 'Forty years.'),
+    q('Meribah', 'What did Moses strike to give water?', ['A rock', 'The Nile', 'A tree', 'The Ark'], 'It was hard.', 'He struck the rock.'),
+    q('Meribah', 'How did Moses respond to his punishment?', ['He accepted it and persevered', 'He abandoned God', 'He returned to Egypt', 'He denied that he had sinned'], 'He came back to God.', 'He accepted it and grew in faith.'),
+    q('Farewell', 'What did Moses set before Israel?', ['A blessing and a curse', 'A crown and a sword', 'Two roads to Egypt', 'Gold and silver'], 'Depending on obedience.', 'A blessing and a curse.'),
+    q('The Prophet', 'Who is the great Prophet Moses foretold?', ['Jesus Christ', 'Joshua’s son', 'Pharaoh', 'Gilgamesh'], 'He said Moses wrote of Him.', 'Jesus Christ is that Prophet.')
   ] }
 ]);
 
@@ -284,6 +349,54 @@ const FA = bank('F.A.', 'an elementary student studying the history of Christend
     q('Akhenaten', 'What did Akhenaten want?', ['Only one god', 'Many new idols', 'No cities', 'A bigger army'], 'Not many.', 'He wanted only one god.'),
     q('Akhenaten', 'What did Egypt do after he died?', ['Went back to its old ways', 'Kept all his changes', 'Moved to Canaan', 'Stopped having kings'], 'The change did not last.', 'Egypt returned to its old ways.'),
     q('Faith', 'From whom was the faith of Israel handed down?', ['Abraham', 'Akhenaten', 'Gilgamesh', 'Menes'], 'Our father in faith.', 'It came from Abraham.')
+  ] },
+{ n:10, title:'The Burning Bush',
+  story:'Moses was a shepherd in Sinai. He had run away from Egypt. One day he saw a bush that burned but did not burn up. God spoke to him from it. Moses asked God His name, and God said: I AM WHO AM. God has always been. He needs nothing, and everything needs Him.',
+  more:'God sent Moses back to Egypt to free His people. Moses went with his brother Aaron and said to Pharaoh, Let my people go. Pharaoh said he did not know the Lord, and he would not let them go.',
+  words:'Shepherd: one who cares for sheep. Pharaoh: a king of Egypt.',
+  questions:[
+    q('Moses', 'What was Moses doing when God called him?', ['Caring for sheep', 'Building a pyramid', 'Fighting a war', 'Sailing a ship'], 'He was a shepherd.', 'Moses was a shepherd.'),
+    q('Bush', 'What was strange about the bush?', ['It burned but did not burn up', 'It walked', 'It was made of gold', 'It grew in the sea'], 'Fire.', 'It burned but was not consumed.'),
+    q('Name', 'What did God say His name was?', ['I AM WHO AM', 'I was once', 'The sun disk', 'The Nile'], 'It begins with I AM.', 'God said I AM WHO AM.'),
+    q('Helper', 'Who went with Moses to Pharaoh?', ['Aaron', 'Joseph', 'Noah', 'Peter'], 'His brother.', 'Aaron went with him.'),
+    q('Pharaoh', 'What did Moses ask Pharaoh?', ['Let my people go', 'Give me your crown', 'Build me an ark', 'Teach me to write'], 'Freedom.', 'Let my people go.'),
+    q('Pharaoh', 'What did Pharaoh answer?', ['No', 'Yes, at once', 'Come back as king', 'Take my chariots'], 'He refused.', 'Pharaoh said no.')
+  ] },
+{ n:11, title:'The Passover and the Sea',
+  story:'God sent ten plagues on Egypt, but Pharaoh would not let the people go. Then God told each family of Israel to put the blood of a lamb on its door. That night the first-born of Egypt died, but God passed over the houses marked with the blood. This is called the Passover.',
+  more:'Israel left Egypt. Pharaoh chased them with chariots to the sea. A strong wind blew all night and drove the water back, and the people crossed. Then the water came back over the Egyptians. Moses and the people sang to thank God. The lamb of the Passover reminds us of Jesus, the Lamb of God.',
+  words:'Plague: a great trouble. Passover: when God passed over the houses of Israel.',
+  questions:[
+    q('Plagues', 'How many plagues did God send?', ['Ten', 'Two', 'Five', 'Forty'], 'Count your fingers.', 'Ten plagues.'),
+    q('Passover', 'What did families put on their doors?', ['The blood of a lamb', 'A painting', 'A flag', 'Mud from the Nile'], 'From a young sheep.', 'The blood of a lamb.'),
+    q('Passover', 'What is that night called?', ['The Passover', 'The Flood', 'The Exile', 'The Census'], 'God passed over.', 'It is the Passover.'),
+    q('Sea', 'What drove back the water?', ['A strong wind that God sent', 'A big wall of wood', 'Many buckets', 'A ship'], 'It blew all night.', 'A strong wind.'),
+    q('Sea', 'What did the people do after crossing?', ['Sang to thank God', 'Went back to Pharaoh', 'Went to sleep for a year', 'Built a pyramid'], 'They were joyful.', 'They sang to God.'),
+    q('Jesus', 'Who is the Lamb of God?', ['Jesus', 'Aaron', 'Pharaoh', 'Moses'], 'We hear it at Mass.', 'Jesus is the Lamb of God.')
+  ] },
+{ n:12, title:'The Ten Commandments',
+  story:'God led His people to Mount Sinai. He made a covenant with them, and they promised to obey. There was fire, smoke and thunder on the mountain. God gave Moses the Ten Commandments on two stone tablets.',
+  more:'While Moses was away, the people made a golden calf and worshipped it. Moses was angry and broke the tablets. He prayed for the people, and God forgave them. God’s law was written again. The tablets were kept in the Ark of the Covenant, a holy chest carried on poles.',
+  words:'Covenant: a solemn promise between God and His people. Ark of the Covenant: the holy chest.',
+  questions:[
+    q('Mountain', 'Where did God give the Commandments?', ['On Mount Sinai', 'In a pyramid', 'On a ship', 'In Rome'], 'A mountain in the desert.', 'On Mount Sinai.'),
+    q('Law', 'How many Commandments are there?', ['Ten', 'Three', 'Twelve', 'Seven'], 'Like your fingers.', 'There are Ten Commandments.'),
+    q('Law', 'On what were they written?', ['Two stone tablets', 'Leaves', 'Sand', 'Cloth'], 'Hard and flat.', 'On two stone tablets.'),
+    q('Sin', 'What did the people worship while Moses was away?', ['A golden calf', 'A burning bush', 'The Ark', 'A lamb'], 'An idol of gold.', 'A golden calf.'),
+    q('Mercy', 'What did Moses do for the people?', ['He prayed for them', 'He left them forever', 'He made a bigger calf', 'He sold them'], 'He asked God.', 'Moses prayed for them.'),
+    q('Ark', 'What was kept in the Ark of the Covenant?', ['The tablets of the Law', 'The golden calf', 'Food for a year', 'Pharaoh’s crown'], 'God’s law.', 'The tablets were in the Ark.')
+  ] },
+{ n:13, title:'Forty Years in the Desert',
+  story:'The people came near the Promised Land. Scouts went to look and came back afraid. The people did not trust God. So they had to stay in the desert for forty years. Of the grown men, only Joshua and Caleb, who trusted God, would enter the land.',
+  more:'At a place called Meribah, Moses struck a rock and water came out. But Moses failed to trust God as he should, so he would not enter the land either. He was sorry and stayed faithful. Before he died, he told the people to obey God. He said God would send a great Prophet. That Prophet is Jesus.',
+  words:'Scout: one sent ahead to look. Prophet: one who speaks for God.',
+  questions:[
+    q('Scouts', 'How did the people feel after the scouts came back?', ['Afraid', 'Very brave', 'Sleepy', 'Rich'], 'They did not trust.', 'They were afraid.'),
+    q('Desert', 'How long did they stay in the desert?', ['Forty years', 'Four days', 'One year', 'A hundred years'], 'A very long time.', 'Forty years.'),
+    q('Faith', 'Which two men trusted God and would enter the land?', ['Joshua and Caleb', 'Esau and Jacob', 'Pharaoh and Aaron', 'Noah and Abraham'], 'One name begins with J.', 'Joshua and Caleb.'),
+    q('Water', 'What came out of the rock?', ['Water', 'Milk', 'Gold', 'Fire'], 'They were thirsty.', 'Water came out.'),
+    q('Moses', 'What did Moses tell the people to do?', ['Obey God', 'Go back to Egypt', 'Make idols', 'Forget the Law'], 'His last advice.', 'He told them to obey God.'),
+    q('Prophet', 'Who is the great Prophet Moses spoke of?', ['Jesus', 'Caleb', 'Pharaoh', 'Joseph'], 'Our Saviour.', 'The Prophet is Jesus.')
   ] }
 ]);
 window.LESSON_BANKS['FA-writing-history'] = FA;
@@ -353,6 +466,34 @@ window.LESSON_BANKS['LJ-writing-history'] = bank('L.J.', 'a kindergarten student
     q('Listen', 'Where did Joseph go?', ['To Egypt', 'To the moon', 'To a farm'], 'The land of the Nile.', 'He went to Egypt.', 'Joseph went to Egypt.'),
     q('Listen', 'Who took care of Joseph?', ['God', 'A fish', 'A tree'], 'He loves us.', 'God took care of him.', 'God took care of Joseph.'),
     q('Listen', 'Did God forget His people?', ['No', 'Yes', 'Only the dog knows'], 'God always remembers.', 'No, God did not forget.', 'God did not forget His people.')
+  ] },
+{ n:10, title:'The Burning Bush',
+  story:'Moses took care of sheep. He saw a bush on fire. It did not burn up! God spoke to Moses. God sent him to help His people.',
+  questions:[
+    q('Listen', 'What did Moses see?', ['A bush on fire', 'A big ship', 'A red train'], 'It was hot and bright.', 'He saw a bush on fire.', 'Moses saw a bush on fire.'),
+    q('Listen', 'Who spoke to Moses?', ['God', 'A fish', 'A sheep'], 'He made everything.', 'God spoke to him.', 'God spoke to Moses.'),
+    q('Listen', 'What did Moses take care of?', ['Sheep', 'Lions', 'Whales'], 'They say baa.', 'He took care of sheep.', 'Moses took care of sheep.')
+  ] },
+{ n:11, title:'Crossing the Sea',
+  story:'Pharaoh would not let God’s people go. God helped them. A big wind pushed back the water. The people walked across the sea and thanked God.',
+  questions:[
+    q('Listen', 'Who helped the people?', ['God', 'A cat', 'A robot'], 'He loves His people.', 'God helped them.', 'God helped His people.'),
+    q('Listen', 'What pushed back the water?', ['A big wind', 'A spoon', 'A pillow'], 'Whoosh!', 'A big wind.', 'A big wind pushed back the water.'),
+    q('Listen', 'What did the people do after crossing?', ['Thanked God', 'Went to the moon', 'Forgot God'], 'Say thank you.', 'They thanked God.', 'The people thanked God.')
+  ] },
+{ n:12, title:'God’s Ten Commandments',
+  story:'God gave Moses ten rules on a mountain. They are the Ten Commandments. They tell us to love God and to be good to others.',
+  questions:[
+    q('Listen', 'How many Commandments are there?', ['Ten', 'Two', 'Zero'], 'Count your fingers.', 'Ten.', 'There are Ten Commandments.'),
+    q('Listen', 'Who gave the Commandments?', ['God', 'A dog', 'A king of toys'], 'He is good.', 'God gave them.', 'God gave the Commandments.'),
+    q('Listen', 'Whom do they tell us to love?', ['God', 'Only candy', 'Only toys'], 'First of all.', 'We love God.', 'The Commandments tell us to love God.')
+  ] },
+{ n:13, title:'A Long Walk',
+  story:'God’s people walked in the desert a long, long time. God fed them and gave them water. Moses told them to obey God.',
+  questions:[
+    q('Listen', 'Where did the people walk?', ['In the desert', 'Under the sea', 'On the clouds'], 'Sand.', 'In the desert.', 'They walked in the desert.'),
+    q('Listen', 'Who gave them water?', ['God', 'A baby', 'A bird'], 'He takes care of us.', 'God gave water.', 'God gave them water.'),
+    q('Listen', 'What did Moses tell them to do?', ['Obey God', 'Run away from God', 'Make a mess'], 'Do what He says.', 'Obey God.', 'Moses told them to obey God.')
   ] }
 ]);
 })();
