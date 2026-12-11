@@ -6,7 +6,7 @@
 //  * AI-taught lessons (Bible History, and Canadian History once it exists): the tutor is told to
 //    explain where each place is and to end with [SHOW_MAP: Place; Place]. The app also finds places
 //    in the tutor's own words, so a missing tag still gives a map.
-// Maps come from OpenStreetMap (free embedded map, no key). They show the land AS IT IS TODAY; for
+// The app draws the maps itself (geo-data.js), with English names. They show the land AS IT IS TODAY; for
 // vanished places the wording says what the place is called now.
 // To add a place: add one line to MAP_PLACES = [name, "regex of names", latitude, longitude, half-size in
 // degrees (0.3 city, 1 region, 5 country, 20 continent), "verb phrase that follows the name"].
@@ -294,7 +294,8 @@ function mapSpokenText(text, limit){
 // Added to the AI tutor's rules for map subjects.
 function mapPromptRule(subject){
   if(!mapSubjectOk(subject)) return '';
-  return '\n5b. MAPS (this subject only; this overrides rule 5 for [SHOW_MAP:] and nothing else): the app shows a real map under the lesson for the places you name. Whenever your message mentions a place (a country, city, capital, river, sea, lake, mountain, volcano or region), explain in one short, plain sentence where it is today (the country or region, and a nearby sea, river or well-known city). For a place that no longer exists under that name, also say what it is called today. This is a geography fact, not a quotation from the book. Then end the message with [SHOW_MAP: Place; Place] naming up to 3 places, spelled as they are in the book. You may say "look at the map below".\n';
+  return '\n5c. COUNTRY CARD (this subject only): the app itself shows the flag, money, language, government and today\'s leader of each country. Never state who rules a country today or what its government is now; your knowledge may be out of date. Say: look at the country card.' +
+    '\n5b. MAPS (this subject only; this overrides rule 5 for [SHOW_MAP:] and nothing else): the app shows a real map under the lesson for the places you name. Whenever your message mentions a place (a country, city, capital, river, sea, lake, mountain, volcano or region), explain in one short, plain sentence where it is today (the country or region, and a nearby sea, river or well-known city). For a place that no longer exists under that name, also say what it is called today. This is a geography fact, not a quotation from the book. Then end the message with [SHOW_MAP: Place; Place] naming up to 3 places, spelled as they are in the book. You may say "look at the map below".\n';
 }
 
 function mk(tag, text, css){
@@ -341,12 +342,10 @@ function mapRender(){
     panel.appendChild(row);
   }
 
-  var frame = mk('iframe', '', 'width:100%;height:280px;border:0;border-radius:8px;background:#e8e0d0;display:block;');
-  frame.setAttribute('title', 'Map of ' + p.n);
-  frame.setAttribute('loading', 'lazy');
-  frame.setAttribute('referrerpolicy', 'no-referrer');
-  frame.src = mapSrc(p);
-  panel.appendChild(frame);
+  // Dec 11 2026: the app draws its own map, with English names (OpenStreetMap labels in local scripts)
+  var span = Math.max(p.span, 2.5) * (mapState.zoom || 1.6);
+  panel.appendChild(window.geoDraw ? geoDraw({ lat:p.lat, lon:p.lon, span:span, dot:p.n.replace(/^the /i, '') })
+                                   : mk('div', 'The map could not be loaded.'));
 
   var cap = mk('div', '', "font-family:'Lato',sans-serif;font-size:14px;line-height:1.45;margin-top:8px;color:#2b2118;");
   var nm = p.n.charAt(0).toUpperCase() + p.n.slice(1);
@@ -354,12 +353,14 @@ function mapRender(){
   cap.appendChild(document.createTextNode(p.where + '.'));
   panel.appendChild(cap);
 
-  var small = mk('div', '', "font-family:'Lato',sans-serif;font-size:11px;margin-top:4px;color:#6b5f45;");
-  small.appendChild(document.createTextNode('The map shows the land as it is today. © OpenStreetMap contributors. '));
-  var a = mk('a', 'Open a bigger map', 'color:#6B3A2A;');
-  a.href = mapBigLink(p); a.target = '_blank'; a.rel = 'noopener';
-  small.appendChild(a);
-  panel.appendChild(small);
+  var zoom = mk('div', '', 'margin-top:6px;');
+  [['➕ Closer', 0.6], ['➖ Farther', 1.7]].forEach(function(z){
+    var b = mk('button', z[0], "font-family:'Lato',sans-serif;font-size:13px;padding:6px 10px;border-radius:14px;cursor:pointer;border:1px solid #b59f78;background:#f6ecd6;color:#2b2118;margin-right:6px;");
+    b.type = 'button';
+    b.onclick = function(){ mapState.zoom = mapClamp((mapState.zoom || 1.6) * z[1], 0.5, 14); mapRender(); };
+    zoom.appendChild(b);
+  });
+  panel.appendChild(zoom);
 }
 
 // A place the tutor named that is not in the list: ask OpenStreetMap's name search (best effort).
@@ -387,6 +388,8 @@ function mapsReset(){
   mapState.gen++;
   mapState.places = [];
   mapState.cur = 0;
+  mapState.zoom = 0;
+  if(window.countryReset) countryReset();
   var panel = document.getElementById('lesson-maps');
   if(panel){ panel.style.display = 'none'; while(panel.firstChild) panel.removeChild(panel.firstChild); }
 }
@@ -409,7 +412,9 @@ function showLessonMaps(text, subject){
     mapState.gen++;
     mapState.places = found;
     mapState.cur = 0;
+    mapState.zoom = 0;
     mapRender();
+    if(window.countryShow) countryShow(found, subject); // flag, money, government... (countries.js)
     if(!found.length || unknown.length){
       var g = mapState.gen;
       unknown.forEach(function(nm){ mapGeocode(nm, g); });

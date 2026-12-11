@@ -43,6 +43,8 @@
 <script src="christendom.js"></script>
 <script src="canada.js"></script>
 <script src="maps.js"></script>
+<script src="geo-data.js"></script>
+<script src="countries.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -1078,6 +1080,7 @@ const NEEDS_TTS_WATCHDOG = IS_EDGE_CHROMIUM || (IS_LINUX && IS_CHROMIUM);
 // ══════════════════════════════════════════════
 let curStudent = null;
 let curSubject = null;
+window.curStudentId = () => curStudent;
 let sessionHints = 0;
 let speechUtterance = null;
 let timerInterval = null;
@@ -1412,7 +1415,7 @@ function snapSave(leaving){
   if(!curStudent || !curSubject || snapOwner !== snapKey(curStudent, curSubject.id) && !leaving) return;
   const data = { text:currentLessonText, cite:document.getElementById('ai-cite').textContent,
     box:document.getElementById('ai-question-box').innerHTML, q:lastQuestion, asked:sessionAskedQuestions,
-    n:sessionQuestionIndex, stage:notebookStage, mc:mcState, keyOptions:keyOptions, keyAnswered:keyAnswered };
+    n:sessionQuestionIndex, stage:notebookStage, pic:lastPictureText, mc:mcState, keyOptions:keyOptions, keyAnswered:keyAnswered };
   const same = JSON.stringify(data);
   if(same === snapLast && !leaving) return;
   snapLast = same;
@@ -1448,6 +1451,7 @@ function snapResume(){
   updateClassTimerDisplay();
   startClassTimer();
   snapStart();
+  fetchImagesForLesson(d.pic || d.text);
   safeReadAloud(lastQuestion);
   return true;
 }
@@ -1465,7 +1469,7 @@ window.addEventListener('pagehide', function(){ snapSave(false); });
 // ══════════════════════════════════════════════
 function startClassTimer(){
   if(classTimerInterval || sessionEndedByTimer) return; // a finished class cannot restart its timer
-  classTimerTotal = curSubject && curSubject.id === 'AL-iliad' ? 30*60 : (curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60);
+  classTimerTotal = curSubject && curSubject.id === 'AL-iliad' ? 30*60 : (curSubject && (curSubject.isMath || curSubject.isAesop) ? 10*60 : 15*60);
   if(typeof bankState !== 'undefined' && bankState.active) classTimerTotal = bankState.bank.minutes*60;
   if(classTimerSeconds === 0 || classTimerSeconds === classTimerTotal) classTimerSeconds = classTimerTotal;
   const playBtn = document.getElementById('class-timer-play');
@@ -1580,7 +1584,7 @@ async function endSessionByTimer(){
   const isMath = curSubject && curSubject.isMath;
   const isAesop = curSubject && curSubject.isAesop;
   const isBible = curSubject && curSubject.isBible;
-  let limitLabel = (curSubject && curSubject.id === 'AL-iliad') ? '30-minute' : ((isMath || isAesop || isBible) ? '10-minute' : '15-minute');
+  let limitLabel = (curSubject && curSubject.id === 'AL-iliad') ? '30-minute' : ((isMath || isAesop) ? '10-minute' : '15-minute');
   if(typeof bankState !== 'undefined' && bankState.active) limitLabel = bankState.bank.minutes + '-minute'; // lesson banks: say the real lesson time
   const gradeCtx = {
     AL:'Grade 9–12 — mature, analytical, Thomistic vocabulary',
@@ -1618,7 +1622,7 @@ async function endSessionByTimer(){
 }
 function resetClassTimer(){
   clearInterval(classTimerInterval); classTimerInterval=null;
-  classTimerTotal = curSubject && curSubject.id === 'AL-iliad' ? 30*60 : (curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60);
+  classTimerTotal = curSubject && curSubject.id === 'AL-iliad' ? 30*60 : (curSubject && (curSubject.isMath || curSubject.isAesop) ? 10*60 : 15*60);
   if(typeof bankState !== 'undefined' && bankState.active) classTimerTotal = bankState.bank.minutes*60;
   classTimerSeconds = classTimerTotal;
   const playBtn = document.getElementById('class-timer-play');
@@ -2079,6 +2083,7 @@ function openSubject(subjectId){
   if(typeof bankReset === 'function') bankReset();
   if(typeof tlLesson === 'function') tlLesson(); // CLAA timeline for the coming lesson
   lessonImageGen++;
+  lastPictureText = '';
   stopRead();
   clearInterval(classTimerInterval); classTimerInterval = null;
 
@@ -2108,7 +2113,7 @@ function openSubject(subjectId){
   if(topbar) topbar.style.borderBottomColor = '#1648b8';
 
   // Reset class timer
-  classTimerTotal = curSubject.id === 'AL-iliad' ? 30*60 : ((curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60);
+  classTimerTotal = curSubject.id === 'AL-iliad' ? 30*60 : ((curSubject.isMath || curSubject.isAesop) ? 10*60 : 15*60);
   sessionCountedThisOpen = false; // reset per subject open
   classTimerSeconds = classTimerTotal;
   updateClassTimerDisplay();
@@ -2170,6 +2175,7 @@ function openSubject(subjectId){
   document.getElementById('hint-warn').style.display = 'none';
   document.getElementById('img-section').style.display = 'none';
   document.getElementById('img-grid').innerHTML = '';
+  document.getElementById('img-loading').style.display = 'none';
   // FIX (Nov 26 2026): also clear the previous subject's pictures from the center panel
   document.getElementById('lesson-images').style.display = 'none';
   document.getElementById('lesson-images-loading').style.display = 'none';
@@ -2346,7 +2352,7 @@ TIME LIMIT: This is a 10-minute session. Keep the reading brisk, vocabulary brie
    - Identify 3–5 words or names from the lesson that the student may not know (e.g. Biblical names, places, theological terms). For each: give its meaning or context in simple language, then use it in a short sentence.
    - Then explain the lesson in your own words in 2–3 simple sentences: what happened, who was involved, and its significance in salvation history.
    - Only AFTER this explanation, ask the comprehension/discussion questions.
-TIME LIMIT: This is a 10-minute session. Keep the reading brisk, vocabulary brief (1 sentence per word), and limit to 2 comprehension questions maximum.` : '';
+TIME LIMIT: This is a 15-minute session. Keep your whole first message under 600 words so there is time for 3 comprehension questions, asked one at a time. Keep vocabulary brief (1 sentence per word).` : '';
 
   const vocabStep = aesopVocabStep || bibleVocabStep;
   const hasVocab = isAesop || isBible;
@@ -2377,7 +2383,7 @@ ${mathDiagInstruction}
 STUDENT: ${studentNames[curStudent]}
 LAST LESSON COMPLETED: ${lastLessonInfo}
 SESSION NUMBER: ${sessionNumber}
-${hasVocab ? 'SESSION TIME LIMIT: 10 minutes total. Move quickly through each section.' : ''}
+${hasVocab ? 'SESSION TIME LIMIT: ' + (isBible ? 15 : 10) + ' minutes total. Move quickly through each section.' : ''}
 
 Generate today's complete lesson. Structure it exactly like this:
 1. Warm greeting using the student's initials
@@ -2385,7 +2391,7 @@ Generate today's complete lesson. Structure it exactly like this:
 3. Say: "I am going to ${isNarnia ? 'tell you the story' : 'read'} now. Please listen carefully."
 ${lessonInstruction}
 ${vocabStep}
-5. After the ${isNarnia ? 'retelling' : 'reading'}${hasVocab ? ' and vocabulary explanation' : ''}, ask ${isAesop ? '3' : (hasVocab ? '2' : '2–3')} comprehension or discussion questions — ONE AT A TIME. Wait for answer before next question.
+5. After the ${isNarnia ? 'retelling' : 'reading'}${hasVocab ? ' and vocabulary explanation' : ''}, ask ${(isAesop || isBible) ? '3' : '2–3'} comprehension or discussion questions — ONE AT A TIME. Wait for answer before next question.
 6. End with encouragement and preview of next session
 
 SESSION NUMBER RULE: If you mention the session number, say exactly "Session ${sessionNumber}" — never a different session number. Book numbering (Lesson, Chapter, Fable, Page) is separate from the session number — call it "Lesson", "Chapter", "Fable" or "Page", never "Session".
@@ -2477,7 +2483,7 @@ Respond in plain, natural tutor voice — no markdown, no bullet symbols.`;
     fetchImagesForLesson(text);
     // Auto-start class timer so it always runs without teacher needing to press ▶
     clearInterval(classTimerInterval); classTimerInterval = null;
-    classTimerTotal = curSubject && curSubject.id === 'AL-iliad' ? 30*60 : (curSubject && (curSubject.isMath || curSubject.isAesop || curSubject.isBible) ? 10*60 : 15*60);
+    classTimerTotal = curSubject && curSubject.id === 'AL-iliad' ? 30*60 : (curSubject && (curSubject.isMath || curSubject.isAesop) ? 10*60 : 15*60);
     classTimerSeconds = classTimerTotal;
     updateClassTimerDisplay();
     startClassTimer();
@@ -3441,7 +3447,7 @@ const CHRISTENDOM_NOT_READY = 'The next History of Christendom lessons are not r
 // Said at the end of every Math lesson (Nov 27 2026)
 const MATH_END_REMINDER = 'Now continue with your other subjects until your mother calls you to do Math with your book and workbook.';
 function notebookQuestionLimit(){
-  return (curSubject && (curSubject.isBible)) ? 2 : 3;
+  return 3;
 }
 function notebookBudgetReached(){
   const unique = new Set(sessionAskedQuestions.map(q => q.toLowerCase().trim())).size;
@@ -4046,6 +4052,7 @@ async function renderBookPage(pageNum, pdfUrl, bookLabel) {
   const imgSection = document.getElementById('img-section');
   const imgGrid = document.getElementById('img-grid');
   const imgLoading = document.getElementById('img-loading');
+  const myImgGen = lessonImageGen; // FIX (Dec 11 2026): the book can take long; never show its page in another subject
 
   // Show loading indicator but keep section hidden until we have real content
   imgSection.style.display = 'block';
@@ -4062,6 +4069,7 @@ async function renderBookPage(pageNum, pdfUrl, bookLabel) {
 
   try {
     const doc = await loadPdfWithProxy(pdfUrl);
+    if (myImgGen !== lessonImageGen) return;
     const totalPages = doc.numPages;
     if (pageNum < 1 || pageNum > totalPages) {
       imgLoading.style.display = 'none';
@@ -4080,6 +4088,7 @@ async function renderBookPage(pageNum, pdfUrl, bookLabel) {
     canvas.onclick = () => window.open(pageViewerUrl, '_blank');
 
     await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    if (myImgGen !== lessonImageGen) return;
 
     imgLoading.style.display = 'none';
     const wrapper = document.createElement('div');
@@ -4105,6 +4114,7 @@ async function renderBookPage(pageNum, pdfUrl, bookLabel) {
     }
 
   } catch(e) {
+    if (myImgGen !== lessonImageGen) return;
     imgLoading.style.display = 'none';
     if (isLatinSubject()) {
       imgSection.style.display = 'none';
@@ -4129,10 +4139,12 @@ async function renderBookPage(pageNum, pdfUrl, bookLabel) {
 // Teacher's choice (Nov 26 2026): show only approved pictures and her own book pages.
 const APPROVED_PICTURES_ONLY = true;
 const latinPage = {}; // last book page shown, per Latin Mass subject
+let lastPictureText = ''; // what the current pictures came from, kept so a resumed lesson shows them again
 async function fetchImagesForLesson(lessonText) {
   // FIX (Sep 23 2026): generation token — a slow image search from an earlier
   // question/subject must never pop up later on top of the current lesson.
   const myImgGen = ++lessonImageGen;
+  if (/\[SHOW_(PAGE|MAP):/i.test(lessonText) || !lastPictureText) lastPictureText = lessonText;
   // Beginner Italian: the word pictures are in the lesson; no image search
   const skipImages = curSubject && /^(FA|FC|LJ)-italian$/.test(curSubject.id);
   // Reset both sidebar and center image panels

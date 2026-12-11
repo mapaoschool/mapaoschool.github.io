@@ -74,6 +74,9 @@ function bankLessonText(){
   if(typeof mapSpokenText === 'function' && typeof mapSubjectOk === 'function' && mapSubjectOk(curSubject)){
     const mt = mapSpokenText(bankMapSource(), b.student === 'L.J.' ? 2 : 3);
     if(mt) parts.push(mt);
+    // Dec 11 2026: the country's language, money, government, leader and a compass tip (countries.js)
+    const ct = typeof countrySpokenText === 'function' ? countrySpokenText(bankMapSource(), b.student, l.n) : '';
+    if(ct) parts.push(ct);
   }
   return parts.join('\n\n');
 }
