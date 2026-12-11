@@ -78,6 +78,7 @@ function bankLessonText(){
     const ct = typeof countrySpokenText === 'function' ? countrySpokenText(bankMapSource(), b.student, l.n) : '';
     if(ct) parts.push(ct);
   }
+  if(typeof needsTeacherKey === 'function' && needsTeacherKey()) parts.push(teacherKeyIntro());
   return parts.join('\n\n');
 }
 // All the words of the lesson the student hears (title + each section): used to find places for the map.
@@ -142,7 +143,12 @@ function bankStartWriting(prefix){
   notebookStage = 1;
   mcClear();
   bankSavePos();
-  const text = (prefix ? prefix + ' ' : '') + bankWritingText();
+  const needsKey = typeof needsTeacherKey === 'function' && needsTeacherKey();
+  if(needsKey){
+    clearInterval(classTimerInterval); classTimerInterval = null; // the experiment has no time limit
+    if(teacherKeyWaiting()){ showTeacherKeyStep(); return; }
+  }
+  const text = (prefix ? prefix + ' ' : '') + bankWritingText() + (needsKey ? ' ' + teacherKeyIntro() : '');
   showNotebookMessage(text);
 }
 

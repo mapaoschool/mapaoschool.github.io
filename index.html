@@ -1560,7 +1560,8 @@ async function endSessionByTimer(){
   // Auto-mark subject as done for today and increment session count
   if(curStudent && curSubject){
     const key = getDoneKey(curStudent, curSubject.id);
-    try { localStorage.setItem(key, '1'); } catch(e){}
+    const finished = !needsTeacherKey() || isDone(curStudent, curSubject.id); // Science 2 needs the teacher's key
+    if(finished){ try { localStorage.setItem(key, '1'); } catch(e){} }
     const sess = getSession(curStudent, curSubject.id);
     if(!sessionCountedThisOpen){ sess.sessionCount++; sessionCountedThisOpen = true; }
     // FIX (Sep 2026): beginSession() already saved the SPECIFIC topic covered this
@@ -1572,7 +1573,7 @@ async function endSessionByTimer(){
       sess.lastLesson = `Session ${sess.sessionCount} — ${curSubject.name}`;
     }
     saveSession(curStudent, curSubject.id, sess);
-    syncToSupabase(curStudent, curSubject.id, sess, true);
+    syncToSupabase(curStudent, curSubject.id, sess, finished);
     clearProgress(curStudent, curSubject.id); // Session complete — clear resume point
     const t = `Session ${sess.sessionCount} · Last: ${sess.lastLesson}`;
     document.getElementById('tracker-text') && (document.getElementById('tracker-text').textContent = t);
@@ -1611,11 +1612,12 @@ async function endSessionByTimer(){
     let msg = data.content?.find(b=>b.type==='text')?.text || `Time is up for today's session! Great work. See you next time!`;
     if(isMath) msg += ' ' + MATH_END_REMINDER;
     else if(keyShow() && keyReminder()) msg += ' ' + keyReminder();
+    if(needsTeacherKey()) msg = 'Class time is up, but Science 2 is not finished yet. Open it again to continue. ' + teacherKeyIntro();
     if(fbArea) fbArea.innerHTML = `<div class="feedback" style="background:rgba(40,120,60,0.12);color:#042C53;border:1px solid rgba(40,120,80,0.4);font-size:15px;line-height:1.8"><strong>⏰ Class time is up!</strong><br><br>${msg}</div>`;
     safeReadAloud(msg);
   } catch(e){
     if(myGen !== subjectGen) return;
-    if(fbArea) fbArea.innerHTML = `<div class="feedback" style="background:rgba(40,120,60,0.12);color:#042C53;border:1px solid rgba(40,120,80,0.4);font-size:15px;line-height:1.8"><strong>⏰ Class time is up!</strong><br><br>${isMath ? 'Great work today! ' + MATH_END_REMINDER : "Great work today! Time to take a break. We'll continue next time."}</div>`;
+    if(fbArea) fbArea.innerHTML = `<div class="feedback" style="background:rgba(40,120,60,0.12);color:#042C53;border:1px solid rgba(40,120,80,0.4);font-size:15px;line-height:1.8"><strong>⏰ Class time is up!</strong><br><br>${isMath ? 'Great work today! ' + MATH_END_REMINDER : (needsTeacherKey() ? 'Science 2 is not finished yet. Open it again to continue. ' + teacherKeyIntro() : "Great work today! Time to take a break. We'll continue next time.")}</div>`;
     if(isMath) safeReadAloud('Great work today! ' + MATH_END_REMINDER);
     else if(keyShow() && keyReminder()) safeReadAloud(keyReminder());
   }
@@ -2003,6 +2005,10 @@ function toggleDone(event, studentId, subjectId){
   event.stopPropagation();
   const key = getDoneKey(studentId, subjectId);
   const nowDone = !isDone(studentId, subjectId);
+  if(nowDone && needsTeacherKey(subjectId)){
+    alert('Science 2 is finished only when your teacher types her key at the end of the lesson.');
+    return;
+  }
   try { localStorage.setItem(key, nowDone ? '1' : '0'); } catch(e){}
   const sess = getSession(studentId, subjectId);
   syncToSupabase(studentId, subjectId, sess, nowDone);
@@ -3496,12 +3502,81 @@ async function startNotebookActivity(){
   if(myGen !== subjectGen || sessionEndedByTimer) return;
   showNotebookMessage(text);
 }
+// ══════════════════════════════════════════════
+// SCIENCE 2: TEACHER KEY (Dec 11 2026)
+// After the notebook check the student calls the teacher and shows the finished experiment.
+// Science 2 counts as finished only when the teacher types her key (same as the Dashboard password).
+// Time running out does not finish it, and the circle on the subject card cannot mark it done.
+// ══════════════════════════════════════════════
+const SCIENCE2_KEY = DASH_PASSWORD; // change this line to use a different key
+let teacherKeyOk = false;
+function needsTeacherKey(subjectId){
+  const id = subjectId || (curSubject && curSubject.id) || '';
+  return /-science2$/.test(id);
+}
+function teacherKeyIntro(){
+  return curStudent === 'LJ'
+    ? 'Remember: when you finish your experiment, call your teacher and show it to her. Your class is finished only when she types her secret key.'
+    : 'Important: when you finish today\'s experiment, call your teacher and show it to her. She must type her key. Science 2 does not count as finished until she has entered the key to confirm today\'s experiment.';
+}
+// Remembers that the notebook was already checked, so the student comes back to the key step
+function teacherKeyWaitKey(){ return 'teacherkey-wait-' + curStudent + '-' + curSubject.id; }
+function teacherKeyMark(){
+  return (typeof bankState !== 'undefined' && bankState.active) ? String(bankState.lesson.n) : getDoneKey(curStudent, curSubject.id);
+}
+function teacherKeyWaiting(){
+  try{ return localStorage.getItem(teacherKeyWaitKey()) === teacherKeyMark(); }catch(e){ return false; }
+}
+function showTeacherKeyStep(){
+  try{ localStorage.setItem(teacherKeyWaitKey(), teacherKeyMark()); }catch(e){}
+  notebookStage = 1;
+  clearInterval(classTimerInterval); classTimerInterval = null; // waiting for the teacher has no time limit
+  stopMicSilently();
+  mcClear();
+  lastQuestion = '';
+  ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','btn-next','mic-btn','student-input'].forEach(function(id){
+    const el = document.getElementById(id); if(el) el.disabled = true;
+  });
+  const msg = 'One more step. Call your teacher now and show her that you finished today\'s experiment. Your teacher types her key. Science 2 is NOT finished until she does.';
+  document.getElementById('fb-area').innerHTML = '<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7"><strong>🔬 Call your teacher</strong><br><br>' + msg + '</div>';
+  const box = document.getElementById('ai-question-box');
+  box.innerHTML = '';
+  function add(tag, css, text){ const el = document.createElement(tag); el.style.cssText = css; if(text) el.textContent = text; box.appendChild(el); return el; }
+  add('div', 'background:#FFF6D6;border:1px solid #E8C870;border-radius:6px;padding:10px 12px;margin-bottom:8px;font-size:14px;color:#1A1A1A;line-height:1.6;', '🔒 Teacher only: type your key to confirm today\'s experiment.');
+  const input = add('input', 'width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #8A6D1D;border-radius:6px;margin-bottom:8px;background:#FFFFFF;color:#1A1A1A;');
+  input.type = 'password'; input.id = 'teacher-key-input'; input.autocomplete = 'new-password'; input.placeholder = 'Teacher key';
+  const btn = add('button', 'width:100%;padding:11px;font-size:15px;background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;border-radius:6px;cursor:pointer;', '✔ Confirm experiment');
+  btn.type = 'button'; btn.id = 'teacher-key-btn';
+  const err = add('div', 'color:#8B1A10;font-size:13px;margin-top:6px;');
+  err.id = 'teacher-key-err';
+  function submit(){
+    if(input.value.trim() !== SCIENCE2_KEY){
+      err.textContent = 'That is not the key. Please call your teacher.';
+      input.value = ''; input.focus();
+      return;
+    }
+    stopRead();
+    teacherKeyOk = true;
+    try{ localStorage.removeItem(teacherKeyWaitKey()); }catch(e){}
+    handleNotebookReply('yes'); // the normal end of class
+    teacherKeyOk = false;
+  }
+  btn.onclick = submit;
+  input.onkeydown = function(e){ if(e.key === 'Enter') submit(); };
+  keyShow();
+  box.scrollIntoView({block:'nearest'});
+  safeReadAloud(msg);
+}
+
 function handleNotebookReply(answer){
+  // Science 2: once at the key step, only the teacher's key finishes the class
+  if(needsTeacherKey() && !teacherKeyOk && teacherKeyWaiting()){ showTeacherKeyStep(); return; }
   const a = (answer || '').trim();
   const YES = /(?:^|[^A-Za-zÀ-ÿ])(yes|yeah|yep|yup|done|finished|checked|she did|she has|s[ií]|ya|listo|lista|termin[eé]|revis[oó]|oui|fini)(?![A-Za-zÀ-ÿ])/i;
   const STARTS_NO = /^\s*(no|not|nope|non|todav[ií]a|a[uú]n|pas)(?![A-Za-zÀ-ÿ])/i;
   let msg;
   if(YES.test(a) && !STARTS_NO.test(a)){
+    if(needsTeacherKey() && !teacherKeyOk){ showTeacherKeyStep(); return; }
     notebookStage = 2;
     // Mark done first, so the save also records it in the cloud
     try { localStorage.setItem(getDoneKey(curStudent, curSubject.id), '1'); } catch(e){}
@@ -3511,7 +3586,7 @@ function handleNotebookReply(answer){
     if(curSubject && curSubject.isMath) msg += ' ' + MATH_END_REMINDER;
     else if(keyShow()) msg += ' ' + keyWrapUp() + ' ' + LESSON_END_REMINDER;
     document.getElementById('fb-area').innerHTML = `<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7">✅ ${msg}</div>`;
-    document.getElementById('ai-question-box').innerHTML = `<div style="font-size:13px;color:#1A1A1A;line-height:1.8;">📓 Notebook checked by mother ✓</div>`;
+    document.getElementById('ai-question-box').innerHTML = `<div style="font-size:13px;color:#1A1A1A;line-height:1.8;">📓 Notebook checked by mother ✓${needsTeacherKey() ? '<br>🔬 Experiment confirmed by teacher ✓' : ''}</div>`;
     lastQuestion = '';
     finishClass(); // the class is over: stop the timer and show the subject as done
     safeReadAloud(msg);
