@@ -228,8 +228,9 @@ function countrySpokenText(text, student, n){
   if(!list.length) return '';
   var c = list[0].c;
   var tip = 'Compass lesson: ' + COMPASS_TIPS[(n || 0) % COMPASS_TIPS.length];
-  if(student === 'L.J.') return c.name + ' today. The people speak ' + c.language + '. The money is the ' + c.money + '. Look at its flag below. ' + tip;
-  return c.name + ' today. Capital: ' + c.capital + '. Language: ' + c.language + '. Money: ' + c.money + '. Type of government: ' + c.gov + '. Leader: ' + c.leader.replace(/ · /g, '. ') + '. Look at the flag and the maps below. ' + tip;
+  var then = window.thenSpoken ? window.thenSpoken(c, student) : '';
+  if(student === 'L.J.') return c.name + ' today. The people speak ' + c.language + '. The money is the ' + c.money + '. Look at its flag below.' + then + ' ' + tip;
+  return c.name + ' today. Capital: ' + c.capital + '. Language: ' + c.language + '. Money: ' + c.money + '. Type of government: ' + c.gov + '. Leader: ' + c.leader.replace(/ · /g, '. ') + '. Look at the flag and the maps below.' + then + ' ' + tip;
 }
 
 function say(text){ if(typeof window.safeReadAloud === 'function') window.safeReadAloud(text); }
@@ -368,24 +369,26 @@ function countryRender(){
       if(i === countryState.cur){ b.style.background = '#6B3A2A'; b.style.color = '#fff'; }
     });
   }
-  var title = c.name + ' today';
-  if(item.place.n !== c.name) title = item.place.n.replace(/^the /i, '') + ' → ' + c.name + ' today';
+  var title = c.name + ' TODAY';
+  if(item.place.n !== c.name) title = item.place.n.replace(/^the /i, '') + ' → ' + c.name + ' TODAY';
   el('div', title, FONT + 'font-size:17px;font-weight:700;color:#2b2118;margin-bottom:8px;', card);
+  el('div', 'This flag, money, capital, language, government, leader and map are from TODAY.', FONT + 'font-size:13px;font-weight:700;color:#8B1E1E;margin-bottom:8px;', card);
   var pics = el('div', '', 'display:flex;flex-wrap:wrap;gap:14px;', card);
   var f = el('div', '', 'flex:1 1 140px;', pics);
   var img = el('img', '', 'width:150px;max-width:100%;border:1px solid #999;display:block;', f);
   img.src = 'data:image/jpeg;base64,' + FLAGS[c.code]; img.alt = 'Flag of ' + c.name;
-  el('div', 'Flag: ' + (c.flag ? c.flag + ', the flag of ' + the(c.name) : 'the flag of ' + the(c.name)), FONT + 'font-size:13px;margin-top:4px;color:#2b2118;', f);
+  el('div', 'Flag today: ' + (c.flag ? c.flag + ', the flag of ' + the(c.name) : 'the flag of ' + the(c.name)), FONT + 'font-size:13px;margin-top:4px;color:#2b2118;', f);
   var mo = el('div', '', 'flex:1 1 140px;', pics);
   moneyPicture(el('div', '', '', mo), c);
-  el('div', 'Money: ' + c.money + ' (' + c.sym + ')', FONT + 'font-size:13px;margin-top:4px;color:#2b2118;', mo);
-  [['Capital', c.capital], ['Language', c.language], ['Type of government', c.gov], ['Leader today', c.leader]].forEach(function(r){
+  el('div', 'Money today: ' + c.money + ' (' + c.sym + ')', FONT + 'font-size:13px;margin-top:4px;color:#2b2118;', mo);
+  [['Capital today', c.capital], ['Language today', c.language], ['Type of government today', c.gov], ['Leader today', c.leader]].forEach(function(r){
     var d = el('div', '', FONT + 'font-size:14px;line-height:1.5;margin-top:6px;color:#2b2118;', card);
     el('strong', r[0] + ': ', '', d); d.appendChild(document.createTextNode(r[1]));
   });
   el('div', 'Leaders checked ' + CHECKED + '.', FONT + 'font-size:11px;margin-top:4px;color:#6b5f45;', card);
+  if(window.thenRender) window.thenRender(card, c, el, moneyPicture); // back then (history-then.js)
   if(m){
-    heading('🌍 World map: where is ' + the(c.name) + '?', card);
+    heading('🌍 World map TODAY (today\'s borders and names): where is ' + the(c.name) + '?', card);
     card.appendChild(geoDraw({ world:true, mark:c.name, lat:m.lat, lon:m.lon, dot:c.name }));
   }
   var ex = el('div', '', '', card), comp = el('div', '', '', card);

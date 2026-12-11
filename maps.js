@@ -295,6 +295,7 @@ function mapSpokenText(text, limit){
 function mapPromptRule(subject){
   if(!mapSubjectOk(subject)) return '';
   return '\n5c. COUNTRY CARD (this subject only): the app itself shows the flag, money, language, government and today\'s leader of each country. Never state who rules a country today or what its government is now; your knowledge may be out of date. Say: look at the country card.' +
+    '\n5d. THEN AND NOW (this subject only): the country card shows TODAY. Say so, and when the lesson is about a past time, explain in one to three short sentences what that place was called then, what money it used and how it was governed, if that differs from today. State only what you are sure of.' +
     '\n5b. MAPS (this subject only; this overrides rule 5 for [SHOW_MAP:] and nothing else): the app shows a real map under the lesson for the places you name. Whenever your message mentions a place (a country, city, capital, river, sea, lake, mountain, volcano or region), explain in one short, plain sentence where it is today (the country or region, and a nearby sea, river or well-known city). For a place that no longer exists under that name, also say what it is called today. This is a geography fact, not a quotation from the book. Then end the message with [SHOW_MAP: Place; Place] naming up to 3 places, spelled as they are in the book. You may say "look at the map below".\n';
 }
 
