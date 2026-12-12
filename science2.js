@@ -567,9 +567,9 @@ window.LESSON_BANKS = window.LESSON_BANKS || {};
 Object.keys(STUDENTS).forEach(function(id){
   const s = STUDENTS[id];
   window.LESSON_BANKS[id + '-science2'] = { student:s.name, marker:id + ' Science 2 Lesson', unit:'Lesson',
-    cite:'Science 2 (scope guide: Diocese of La Crosse science curriculum)', minutes:15, grader:s.grader, readOptions:s.readOptions,
+    cite:'Natural Sciences (scope guide: Diocese of La Crosse science curriculum)', minutes:15, grader:s.grader, readOptions:s.readOptions,
     sections:[['Christian scientist','story'],['','more'],['Observation or experiment, with an adult','experiment']],
-    writingStart:'Now open your notebook for Science 2, Lesson {n}:',
+    writingStart:'Now open your Natural Sciences experiment workbook, Lesson {n}:',
     checkLine:'Show your notebook to your mother so she can correct it.',
     notYet:"That's okay! Finish your notebook work, then show it to your mother so she can check it.",
     lessons:LESSONS[id] };

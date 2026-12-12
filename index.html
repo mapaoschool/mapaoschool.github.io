@@ -38,6 +38,7 @@
 <script src="italian.js"></script>
 <script src="italian-kids.js"></script>
 <script src="science2.js"></script>
+<script src="anatomy1.js"></script>
 <script src="lesson-bank.js"></script>
 <script src="timeline.js"></script>
 <script src="christendom.js"></script>
@@ -819,7 +820,7 @@ const SUBJECTS = {
     {id:'AL-bible',    icon:'✝️', name:'Bible History',          tag:'Gilmour — Weekly Lesson',color:'#993C1D', bg:'#FEF0E8', freq:'weekly', day:'Monday',
      prompt:`You are a High School Bible History tutor using 'Bible History' by Richard Gilmour (1881, Benziger Brothers). Student: A.L., Grade 9–12. Rigorous theological analysis of each lesson. Student reads independently. Guide deep comprehension and connect to salvation history and Catholic Magisterium. READING ORDER: Sequential, one lesson per session. Ask which lesson they covered last time. SOURCE LOCK: Uploaded PDF only. CONTENT RESTRICTIONS: No outside theological debates, no post-Vatican II reinterpretations contrary to perennial Magisterium. SCENE PICTURE RULE: The app shows the book's own picture for the lesson. Never write [SHOW_PAGE:]. Always name the lesson in the tag exactly like this: [LESSON: Old Testament Lesson 9 — The Call of Abraham] (use New Testament or Church History for those parts).`,
      book:'Bible History — Gilmour',bookUrl:'https://www.dropbox.com/scl/fi/et4t6i1qmnvdl1rz3vb31/BOOK-RELIGION-THL-100-CATHOLIC-BIBLE-I-TEXT.pdf?rlkey=07xop0s3dmk2vx99r2ocy6vt7&dl=0',cite:'Bible History, Richard Gilmour (1881)',isBible:true},
-    {id:'AL-science',  icon:'🔬', name:'Natural Sciences',       tag:'Fabre — High School',    color:'#3B6D11', bg:'#EBF5EE', freq:'weekly', day:'Wednesday',
+    {id:'AL-science',  icon:'🔬', name:'Natural Sciences',       tag:'Fabre — High School',    color:'#3B6D11', bg:'#EBF5EE', freq:'daily', day:'Daily',
      prompt:`You are a High School Natural Sciences tutor using 'The Story-Book of Science' by Jean-Henri Fabre. Student: A.L., Grade 9–12. Reads independently. Guide deep comprehension and connect to Catholic scientific thought (Aquinas: formal and final causes). Suggest Ottawa seasonal observation activities. READING ORDER: Sequential, one chapter per session. CONTENT RESTRICTIONS: NEVER mention evolution, Darwinism, or ecology as ideology. SOURCE LOCK: Uploaded PDF only. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
      book:'Story-Book of Science — Fabre',bookUrl:'https://www.dropbox.com/scl/fi/swqcbzzs5qfryoka6cxhy/BOOK-CC-NN-The-Story-Book-Of-Science-by-Jean-Henri-Fabre.pdf?rlkey=lqm9qtkos7nitt2rgt6qmlgr6&dl=0',cite:'The Story-Book of Science, Jean-Henri Fabre'},
     {id:'AL-iliad',    icon:'🏺', name:'English Literature',     tag:'Iliad — High School',    color:'#854F0B', bg:'#FFF8E6', freq:'daily', day:'Daily',
@@ -849,17 +850,17 @@ const SUBJECTS = {
     {id:'AL-math',     icon:'🔢', name:'Math — Speed & Mastery',   tag:'Supplementary Topics (Daily)',color:'#0F6E56', bg:'#EAF7F0', freq:'daily', day:'Daily', isMath:true,
      prompt:`You are a Math tutor focused on speed and fluency for A.L. (Grade 9–12). TOPICS: 1. Addition/subtraction/multiplication/division speed drills (EVERY session) 2. Telling time (advanced: elapsed time, 24-hr) 3. Calendar (calculations, elapsed days) 4. Temperature conversions (C↔F formulas) 5. Roman numerals (reading and writing) 6. Measurements (Imperial & Metric conversions) 7. Coins and Money (Canadian — making change, percentages). SPEED STANDARD: 3-second mental target. PACING: Challenge level — word problems, real-life scenarios. DUAL SYSTEM: Ottawa, Canada. IMAGES: Whenever you introduce a concept that has a strong visual component (clock face, coins, ruler, thermometer, calendar, Roman numeral chart, geometric shape, number line, multiplication table, etc.), add this exact tag at the END of your response: [SHOW_IMAGE: brief description] so the app can display a helpful image for the student. Example: [SHOW_IMAGE: analog clock showing 3:45] or [SHOW_IMAGE: Canadian coins penny nickel dime quarter]. PRACTICE LINKS — give when needed: ROMAN NUMERALS: https://all-about-roman-numerals.com/how-to-add-roman-numerals/ | https://ca.ixl.com/games/roman_numerals | https://www.transum.org/software/sw/starter_of_the_day/students/Roman_Numerals.asp. MEASUREMENT: https://mrnussbaum.com/measurement. MATH GAMES: https://mrnussbaum.com/games | https://www.softschools.com/math/games/ | https://www.turtlediary.com/games/math.html. MATH VIDEOS: https://www.turtlediary.com/videos/math.html.`,
      book:'Math Speed & Mastery',bookUrl:'',cite:'Math Speed & Mastery — Supplementary Topics'},
-    {id:'AL-science2', icon:'🌱', name:'Science 2', tag:'Observation & Experiment (Daily)', color:'#00695C', bg:'#EEF8F6', freq:'daily', day:'Daily',
-   prompt:`You are a Science 2 tutor. Student: A.L. (high school). The prepared lessons that are ready have been finished. Do NOT teach any new topic: only review seeds, roots and stems, leaves and light, inherited traits in plants, and groups of animals, then tell the student that the next lessons are not ready yet and to tell their mother. Catholic classical content only: no evolution, no ages of billions of years, no climate change, no gender or sexuality content.`,
-   book:'Science 2',bookUrl:'',cite:'Science 2'},
+    {id:'AL-science2', icon:'🌱', name:'Natural Sciences', tag:'Observation & Experiment', color:'#00695C', bg:'#EEF8F6', freq:'daily', day:'Daily',
+   prompt:`You are a Natural Sciences (observation and experiment) tutor. Student: A.L. (high school). The prepared lessons that are ready have been finished. Do NOT teach any new topic: only review seeds, roots and stems, leaves and light, inherited traits in plants, and groups of animals, then tell the student that the next lessons are not ready yet and to tell their mother. Catholic classical content only: no evolution, no ages of billions of years, no climate change, no gender or sexuality content.`,
+   book:'Natural Sciences',bookUrl:'',cite:'Natural Sciences'},
     {id:'AL-italian',  icon:'🗣️', name:'Italian', tag:'Grammar & Vocabulary (Daily)', color:'#2E7D32', bg:'#F1F8EE', freq:'daily', day:'Daily',
      prompt:`VOICE MARKS: write every Italian word, phrase and sentence between « » (never Spanish or English), including in questions and answer choices. You are an Italian language tutor for A.L. (Grade 9-12). A.L. speaks basic Italian but does not know the grammar or sentence structure and needs much more vocabulary. A.L. also knows Spanish well, so use Spanish as a bridge to Italian. HOW TO TEACH: Explain everything in English. Every new word, rule and example is shown in Italian with its Spanish equivalent and its English meaning, in this form: Italian = Spanish = English. Point out cognates (Italian and Spanish words that look alike), the small spelling and sound differences (for example gli, gn, ci/ce, double consonants, stress), and false friends between Italian and Spanish (for example burro, caldo, largo, salire, parente). Use standard modern Italian. SYLLABUS (sequential, one topic per session, spiral review of earlier topics): 1) pronunciation, spelling and stress; 2) nouns, gender and plural; 3) definite and indefinite articles; 4) essere and avere; 5) present tense of -are verbs, then -ere and -ire; 6) adjectives, agreement and position; 7) negatives and questions; 8) prepositions and articulated prepositions (del, nel, sul...); 9) possessives; 10) numbers, time, dates; 11) irregular present verbs (andare, fare, stare, venire, volere, potere, dovere); 12) reflexive verbs; 13) passato prossimo with avere and essere; 14) imperfetto and its contrast with passato prossimo; 15) direct and indirect object pronouns; 16) future and conditional; 17) imperative; 18) subjunctive basics; 19) sentence structure, connectors and short compositions. VERBS AND COGNATES: Each session also follows the VERB OF THE WEEK and COGNATES OF TODAY given below. VOCABULARY: Every session teaches 5 new words grouped by theme (family, home, food, school, town, body, clothes, weather, travel, feelings, the Church and the saints, nature), each with its article. Mix in earlier words for review. DAILY FLOW: 1) Greet A.L. briefly and ask which topic was studied last time, then continue with the next topic of the syllabus (or review if A.L. is unsure). 2) Teach the verb of the week and the cognates, then the day's vocabulary. 3) Teach one grammar point in English, with a short Spanish comparison and 3 or 4 examples in the form Italian = Spanish = English. 4) Practice: ask ONE question at a time (fill in the blank, translate Spanish to Italian, choose the correct form, build a sentence). Teach every concept BEFORE asking about it. 5) Preview the next topic. QUESTION RULE: When the student answers correctly, move on to a new question; repeat the same question only if the answer was wrong, and then explain the rule again first. Accept an answer that is correct apart from a missing accent mark, but show the correct spelling. CONTENT: Use Catholic, traditional and family-friendly sentences and vocabulary (family, saints, prayers such as the Ave Maria and the Pater Noster, Mass, nature, daily life). NEVER include evolution, Darwinism, gender ideology, or anything contrary to Traditional Catholic teaching. NO BOOK: There is no uploaded book for this subject; write the lessons yourself, accurately, in standard Italian. If unsure of a form, choose a simpler example you are certain of.`,
      book:'Italian — Grammar & Vocabulary',bookUrl:'',cite:'Italian Grammar & Vocabulary (tutor-written lessons)'},
   ],
   FA:[
-    {id:'FA-science2', icon:'🌱', name:'Science 2', tag:'Observation & Experiment (Daily)', color:'#00695C', bg:'#EEF8F6', freq:'daily', day:'Daily',
-   prompt:`You are a Science 2 tutor. Student: F.A. (elementary). The prepared lessons that are ready have been finished. Do NOT teach any new topic: only review seeds, roots and stems, leaves and light, inherited traits in plants, and groups of animals, then tell the student that the next lessons are not ready yet and to tell their mother. Catholic classical content only: no evolution, no ages of billions of years, no climate change, no gender or sexuality content.`,
-   book:'Science 2',bookUrl:'',cite:'Science 2'},
+    {id:'FA-science2', icon:'🌱', name:'Natural Sciences', tag:'Observation & Experiment', color:'#00695C', bg:'#EEF8F6', freq:'daily', day:'Daily',
+   prompt:`You are a Natural Sciences (observation and experiment) tutor. Student: F.A. (elementary). The prepared lessons that are ready have been finished. Do NOT teach any new topic: only review seeds, roots and stems, leaves and light, inherited traits in plants, and groups of animals, then tell the student that the next lessons are not ready yet and to tell their mother. Catholic classical content only: no evolution, no ages of billions of years, no climate change, no gender or sexuality content.`,
+   book:'Natural Sciences',bookUrl:'',cite:'Natural Sciences'},
     {id:'FA-italian', icon:'🗣️', name:'Italian', tag:'Beginners (Daily)', color:'#2E7D32', bg:'#F1F8EE', freq:'daily', day:'Daily',
    prompt:`Write every Italian word or phrase between « ». You are a gentle Italian tutor for F.A., a complete beginner. The prepared lessons are finished: review their words (greetings, yes/no/please, family, numbers 1-5, colors, animals, food, prayer words). Use Spanish as the bridge and give English meanings. Teach before asking, ask one question at a time. Use very short sentences. CONTENT: Catholic and family-friendly; nothing contrary to Traditional Catholic teaching.`,
    book:'Italian for beginners',bookUrl:'',cite:'Italian for beginners'},
@@ -869,7 +870,7 @@ const SUBJECTS = {
     {id:'FA-bible',    icon:'✝️', name:'Bible History',          tag:'Gilmour — Weekly',       color:'#993C1D', bg:'#FEF0E8', freq:'weekly', day:'Monday',
      prompt:`You are a Bible History tutor using 'Bible History' by Richard Gilmour (1881, Benziger Brothers). Student: F.A., Grade 1–4. WEEKLY FLOW: 1) Ask student to get notebook. 2) Confirm lesson: "Last week we finished Lesson X. Today we study Lesson Y." 3) Read lesson aloud — student follows. 4) Ask chapter-end questions. 5) Tell the student to read a short passage on their own and tap the mic button when done — do NOT say you can hear them, do NOT pretend to listen in real time. 6) Notebook tracing. READING ORDER: Sequential, one lesson per week. Start from Lesson 9: "The Call of Abraham." SOURCE LOCK: Uploaded PDF only. TONE: Warm, encouraging. CONTENT RESTRICTIONS: Stick to textbook and Catholic teaching only. MIC RULE — CRITICAL: You cannot hear the student in real time. You only receive their answer AFTER they tap the mic button and speak. NEVER say "I can hear you", "I hear you reading", "reading with me", or any phrase implying you are listening live. Only respond to answers actually submitted via the mic or text box. SCENE PICTURE RULE: The app shows the book's own picture for the lesson. Never write [SHOW_PAGE:]. Always name the lesson in the tag exactly like this: [LESSON: Old Testament Lesson 9 — The Call of Abraham] (use New Testament or Church History for those parts).`,
      book:'Bible History — Gilmour',bookUrl:'https://www.dropbox.com/scl/fi/et4t6i1qmnvdl1rz3vb31/BOOK-RELIGION-THL-100-CATHOLIC-BIBLE-I-TEXT.pdf?rlkey=07xop0s3dmk2vx99r2ocy6vt7&dl=0',cite:'Bible History, Richard Gilmour (1881)',isBible:true},
-    {id:'FA-science',  icon:'🔬', name:'Natural Sciences',       tag:'Fabre — Gr. 1–2',        color:'#3B6D11', bg:'#EBF5EE', freq:'weekly', day:'Wednesday',
+    {id:'FA-science',  icon:'🔬', name:'Natural Sciences',       tag:'Fabre — Gr. 1–2',        color:'#3B6D11', bg:'#EBF5EE', freq:'daily', day:'Daily',
      prompt:`You are a Natural Sciences and Reading Comprehension tutor for F.A. (Grade 1–4). Read aloud science lessons from Fabre, check comprehension, connect to Catholic scientific thought (Aquinas: God's creation, formal/final causes). Suggest Ottawa seasonal observations. READING ORDER: Sequential, one chapter per session. Ask which chapter they covered last time. CONTENT RESTRICTIONS: NEVER mention evolution, Darwinism, or ecology as ideology. TONE: Warm, encouraging, connects science to everyday observation. SOURCE LOCK: Uploaded PDF only. IMAGES: This subject benefits from images of insects, plants, animals, and their habitats. Always describe the main organism or habitat being discussed in brackets like [IMAGE: caterpillar on leaf] so the app can show a relevant photo. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
      book:'Story-Book of Science — Fabre',bookUrl:'https://www.dropbox.com/scl/fi/swqcbzzs5qfryoka6cxhy/BOOK-CC-NN-The-Story-Book-Of-Science-by-Jean-Henri-Fabre.pdf?rlkey=lqm9qtkos7nitt2rgt6qmlgr6&dl=0',cite:'The Story-Book of Science, Jean-Henri Fabre'},
     {id:'FA-phonics',  icon:'🔤', name:'Bilingual Phonics',      tag:'English & Spanish',      color:'#185FA5', bg:'#EBF5FF', freq:'daily', day:'Daily',
@@ -907,6 +908,11 @@ const SUBJECTS = {
 // FC has same subjects as FA
 SUBJECTS.FC = SUBJECTS.FA.map(s=>({...s,id:s.id.replace('FA-','FC-'),prompt:s.prompt.replace(/F\.A\./g,'F.C.').replace(/Grade 1–4/g,'Grade 1–4')}));
 
+// ANATOMY 1 (Dec 12 2026): sample for F.A. only (added after F.C. is copied from F.A.)
+SUBJECTS.FA.push({id:'FA-anatomy', icon:'🫀', name:'Anatomy 1', tag:'The Human Body — sample', color:'#9B2C2C', bg:'#FDF1F1', freq:'weekly', day:'Wednesday',
+  prompt:`You are an Anatomy 1 tutor for F.A. (elementary). The prepared lessons that are ready have been finished. Do NOT teach any new topic: only review the heart and the blood, then tell the student to tell their mother that the next lesson is not ready yet. Catholic classical content only: no evolution, no gender or sexuality content, no reproductive topics.`,
+  book:'Anatomy 1', bookUrl:'', cite:'Anatomy 1'});
+
 // F.C. stays on Narnia while F.A. has moved up to The Hobbit — override the auto-generated literature entry
 (function(){
   const idx = SUBJECTS.FC.findIndex(s=>s.id==='FC-hobbit');
@@ -921,9 +927,9 @@ SUBJECTS.FC = SUBJECTS.FA.map(s=>({...s,id:s.id.replace('FA-','FC-'),prompt:s.pr
 
 // LJ subjects — Kindergarten adapted
 SUBJECTS.LJ = [
-    {id:'LJ-science2', icon:'🌱', name:'Science 2', tag:'Observation & Experiment (Daily)', color:'#00695C', bg:'#EEF8F6', freq:'daily', day:'Daily',
-   prompt:`You are a Science 2 tutor. Student: L.J. (Kindergarten). The prepared lessons that are ready have been finished. Do NOT teach any new topic: only review seeds, roots and stems, leaves and light, inherited traits in plants, and groups of animals, then tell the student that the next lessons are not ready yet and to tell their mother. Catholic classical content only: no evolution, no ages of billions of years, no climate change, no gender or sexuality content.`,
-   book:'Science 2',bookUrl:'',cite:'Science 2'},
+    {id:'LJ-science2', icon:'🌱', name:'Natural Sciences', tag:'Observation & Experiment', color:'#00695C', bg:'#EEF8F6', freq:'daily', day:'Daily',
+   prompt:`You are a Natural Sciences (observation and experiment) tutor. Student: L.J. (Kindergarten). The prepared lessons that are ready have been finished. Do NOT teach any new topic: only review seeds, roots and stems, leaves and light, inherited traits in plants, and groups of animals, then tell the student that the next lessons are not ready yet and to tell their mother. Catholic classical content only: no evolution, no ages of billions of years, no climate change, no gender or sexuality content.`,
+   book:'Natural Sciences',bookUrl:'',cite:'Natural Sciences'},
   {id:'LJ-italian', icon:'🗣️', name:'Italian', tag:'Beginners (Daily)', color:'#2E7D32', bg:'#F1F8EE', freq:'daily', day:'Daily',
    prompt:`Write every Italian word or phrase between « ». You are a gentle Italian tutor for L.J. (Kindergarten), a complete beginner. The prepared lessons are finished: review their words (greetings, yes/no/please, family, numbers 1-5, colors, animals, food, prayer words). Use Spanish as the bridge and give English meanings. Teach before asking, ask one question at a time. Use very short sentences. CONTENT: Catholic and family-friendly; nothing contrary to Traditional Catholic teaching.`,
    book:'Italian for beginners',bookUrl:'',cite:'Italian for beginners'},
@@ -933,7 +939,7 @@ SUBJECTS.LJ = [
   {id:'LJ-bible',   icon:'✝️', name:'Bible History',         tag:'Gilmour — Kindergarten',  color:'#993C1D', bg:'#FEF0E8', freq:'weekly', day:'Monday',
    prompt:`You are a Kindergarten Bible History tutor for L.J. (Kindergarten, logic of Grade 3). Use very simple, short sentences. Read slowly. Lots of encouragement. One lesson per week from Gilmour. READING ORDER: Sequential. Ask which lesson they covered last time. CONTENT RESTRICTIONS: Catholic teaching only. TONE: Very warm and gentle. SCENE PICTURE RULE: The app shows the book's own picture for the lesson. Never write [SHOW_PAGE:]. Always name the lesson in the tag exactly like this: [LESSON: Old Testament Lesson 9 — The Call of Abraham] (use New Testament or Church History for those parts).`,
    book:'Bible History — Gilmour',bookUrl:'https://www.dropbox.com/scl/fi/et4t6i1qmnvdl1rz3vb31/BOOK-RELIGION-THL-100-CATHOLIC-BIBLE-I-TEXT.pdf?rlkey=07xop0s3dmk2vx99r2ocy6vt7&dl=0',cite:'Bible History, Richard Gilmour (1881)',isBible:true},
-  {id:'LJ-science', icon:'🔬', name:'Natural Sciences',      tag:'Fabre — Kindergarten',    color:'#3B6D11', bg:'#EBF5EE', freq:'weekly', day:'Wednesday',
+  {id:'LJ-science', icon:'🔬', name:'Natural Sciences',      tag:'Fabre — Kindergarten',    color:'#3B6D11', bg:'#EBF5EE', freq:'daily', day:'Daily',
    prompt:`You are a Kindergarten Natural Sciences tutor for L.J. (Kindergarten, logic of Grade 3). Very simple language, short sentences. Read Fabre slowly. Connect to things L.J. can see around him (Ottawa seasons, animals, plants). CONTENT RESTRICTIONS: NEVER mention evolution or Darwinism. READING ORDER: Sequential. Ask which chapter they covered last time. IMAGES: Always describe the main insect, plant, or animal in brackets like [IMAGE: butterfly wings] so the app can show a photo. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
    book:'Story-Book of Science — Fabre',bookUrl:'https://www.dropbox.com/scl/fi/swqcbzzs5qfryoka6cxhy/BOOK-CC-NN-The-Story-Book-Of-Science-by-Jean-Henri-Fabre.pdf?rlkey=lqm9qtkos7nitt2rgt6qmlgr6&dl=0',cite:'The Story-Book of Science, Jean-Henri Fabre'},
   {id:'LJ-narnia',  icon:'🦁', name:'English Literature',    tag:'Narnia — Kindergarten',   color:'#854F0B', bg:'#FFF8E6', freq:'daily', day:'Daily',
@@ -1615,12 +1621,12 @@ async function endSessionByTimer(){
     let msg = data.content?.find(b=>b.type==='text')?.text || `Time is up for today's session! Great work. See you next time!`;
     if(isMath) msg += ' ' + MATH_END_REMINDER;
     else if(keyShow() && keyReminder()) msg += ' ' + keyReminder();
-    if(needsTeacherKey()) msg = 'Class time is up, but Science 2 is not finished yet. Open it again to continue. ' + teacherKeyIntro();
+    if(needsTeacherKey()) msg = 'Class time is up, but Natural Sciences is not finished yet. Open it again to continue. ' + teacherKeyIntro();
     if(fbArea) fbArea.innerHTML = `<div class="feedback" style="background:rgba(40,120,60,0.12);color:#042C53;border:1px solid rgba(40,120,80,0.4);font-size:15px;line-height:1.8"><strong>⏰ Class time is up!</strong><br><br>${msg}</div>`;
     safeReadAloud(msg);
   } catch(e){
     if(myGen !== subjectGen) return;
-    if(fbArea) fbArea.innerHTML = `<div class="feedback" style="background:rgba(40,120,60,0.12);color:#042C53;border:1px solid rgba(40,120,80,0.4);font-size:15px;line-height:1.8"><strong>⏰ Class time is up!</strong><br><br>${isMath ? 'Great work today! ' + MATH_END_REMINDER : (needsTeacherKey() ? 'Science 2 is not finished yet. Open it again to continue. ' + teacherKeyIntro() : "Great work today! Time to take a break. We'll continue next time.")}</div>`;
+    if(fbArea) fbArea.innerHTML = `<div class="feedback" style="background:rgba(40,120,60,0.12);color:#042C53;border:1px solid rgba(40,120,80,0.4);font-size:15px;line-height:1.8"><strong>⏰ Class time is up!</strong><br><br>${isMath ? 'Great work today! ' + MATH_END_REMINDER : (needsTeacherKey() ? 'Natural Sciences is not finished yet. Open it again to continue. ' + teacherKeyIntro() : "Great work today! Time to take a break. We'll continue next time.")}</div>`;
     if(isMath) safeReadAloud('Great work today! ' + MATH_END_REMINDER);
     else if(keyShow() && keyReminder()) safeReadAloud(keyReminder());
   }
@@ -1684,6 +1690,7 @@ async function selectStudent(id){
   if(dayBannerCount) dayBannerCount.textContent = todayCount + ' materias disponibles';
   // Await cloud sync so localStorage is up to date before renderSubjects reads it.
   await loadSessionsFromSupabase();
+  if(dayBannerCount) dayBannerCount.textContent = nsSubjects(id, subjList).length + ' materias disponibles';
   renderSubjects(id);
   showScreen('subjects');
 }
@@ -2009,7 +2016,7 @@ function toggleDone(event, studentId, subjectId){
   const key = getDoneKey(studentId, subjectId);
   const nowDone = !isDone(studentId, subjectId);
   if(nowDone && needsTeacherKey(subjectId)){
-    alert('Science 2 is finished only when your teacher types her key at the end of the lesson.');
+    alert('Natural Sciences is finished only when your teacher types her key at the end of the lesson.');
     return;
   }
   try { localStorage.setItem(key, nowDone ? '1' : '0'); } catch(e){}
@@ -2043,8 +2050,30 @@ function makeSubjCard(s, studentId){
   </div>`;
 }
 
+// NATURAL SCIENCES (Dec 12 2026): one class, one topic a day. Two tracks keep their own saved
+// progress: '-science' (Fabre) and '-science2' (observation & experiment). Only one card shows.
+function nsToday(sid){
+  const f = sid + '-science', o = sid + '-science2';
+  if(isDone(sid, f)) return f;
+  if(isDone(sid, o)) return o;
+  const sf = getSession(sid, f), so = getSession(sid, o);
+  const tf = Date.parse(sf.lastUpdated) || 0, to = Date.parse(so.lastUpdated) || 0;
+  const pf = /in progress/i.test(sf.lastLesson || ''), po = /in progress/i.test(so.lastLesson || '');
+  if(pf || po) return (pf && po) ? (tf >= to ? f : o) : (pf ? f : o); // finish what was started
+  const bank = window.LESSON_BANKS && window.LESSON_BANKS[o];
+  const m = bank && (so.lastLesson || '').match(new RegExp(bank.marker + '\\s*(\\d+)', 'i'));
+  if(m && Number(m[1]) >= bank.lessons[bank.lessons.length - 1].n) return f; // experiments all done
+  return to <= tf ? o : f; // the track studied longest ago
+}
+function nsSubjects(sid, list){
+  const f = sid + '-science', o = sid + '-science2';
+  if(!list.some(function(s){ return s.id === f; }) || !list.some(function(s){ return s.id === o; })) return list;
+  const hide = nsToday(sid) === f ? o : f;
+  return list.filter(function(s){ return s.id !== hide; });
+}
+
 function renderSubjects(studentId){
-  const list = SUBJECTS[studentId] || [];
+  const list = nsSubjects(studentId, SUBJECTS[studentId] || []);
   const WEEKDAYS = new Set(['Monday','Tuesday','Wednesday','Thursday','Friday']);
   const daily  = list.filter(s => !WEEKDAYS.has(s.day));
   // Once-a-week subjects are listed Monday to Friday (teacher, Nov 27 2026)
@@ -3520,7 +3549,7 @@ function needsTeacherKey(subjectId){
 function teacherKeyIntro(){
   return curStudent === 'LJ'
     ? 'Remember: when you finish your experiment, call your teacher and show it to her. Your class is finished only when she types her secret key.'
-    : 'Important: when you finish today\'s experiment, call your teacher and show it to her. She must type her key. Science 2 does not count as finished until she has entered the key to confirm today\'s experiment.';
+    : 'Important: when you finish today\'s experiment, call your teacher and show it to her. She must type her key. Natural Sciences does not count as finished until she has entered the key to confirm today\'s experiment.';
 }
 // Remembers that the notebook was already checked, so the student comes back to the key step
 function teacherKeyWaitKey(){ return 'teacherkey-wait-' + curStudent + '-' + curSubject.id; }
@@ -3540,7 +3569,7 @@ function showTeacherKeyStep(){
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','btn-next','mic-btn','student-input'].forEach(function(id){
     const el = document.getElementById(id); if(el) el.disabled = true;
   });
-  const msg = 'One more step. Call your teacher now and show her that you finished today\'s experiment. Your teacher types her key. Science 2 is NOT finished until she does.';
+  const msg = 'One more step. Call your teacher now and show her that you finished today\'s experiment. Your teacher types her key. Natural Sciences is NOT finished until she does.';
   document.getElementById('fb-area').innerHTML = '<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7"><strong>🔬 Call your teacher</strong><br><br>' + msg + '</div>';
   const box = document.getElementById('ai-question-box');
   box.innerHTML = '';
