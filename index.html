@@ -908,11 +908,6 @@ const SUBJECTS = {
 // FC has same subjects as FA
 SUBJECTS.FC = SUBJECTS.FA.map(s=>({...s,id:s.id.replace('FA-','FC-'),prompt:s.prompt.replace(/F\.A\./g,'F.C.').replace(/Grade 1–4/g,'Grade 1–4')}));
 
-// ANATOMY 1 (Dec 12 2026): sample for F.A. only (added after F.C. is copied from F.A.)
-SUBJECTS.FA.push({id:'FA-anatomy', icon:'🫀', name:'Anatomy 1', tag:'The Human Body — sample', color:'#9B2C2C', bg:'#FDF1F1', freq:'weekly', day:'Wednesday',
-  prompt:`You are an Anatomy 1 tutor for F.A. (elementary). The prepared lessons that are ready have been finished. Do NOT teach any new topic: only review the heart and the blood, then tell the student to tell their mother that the next lesson is not ready yet. Catholic classical content only: no evolution, no gender or sexuality content, no reproductive topics.`,
-  book:'Anatomy 1', bookUrl:'', cite:'Anatomy 1'});
-
 // F.C. stays on Narnia while F.A. has moved up to The Hobbit — override the auto-generated literature entry
 (function(){
   const idx = SUBJECTS.FC.findIndex(s=>s.id==='FC-hobbit');
@@ -973,6 +968,13 @@ SUBJECTS.LJ = [
    prompt:`You are a Math tutor focused on speed and fluency for L.J. (Kindergarten). IMAGES: Whenever you introduce a concept that has a strong visual component (clock face, coins, shapes, number line, calendar, ruler, etc.), add this exact tag at the END of your response: [SHOW_IMAGE: brief description] so the app can show the student a picture. Example: [SHOW_IMAGE: analog clock showing 4 oclock] or [SHOW_IMAGE: circle triangle square shapes]. Keep examples fun and Kindergarten-friendly., logic of Grade 3). Use very short, playful, simple language. TOPICS (priority order): 1. Addition/subtraction speed drills (EVERY session — 5-second standard) 2. Telling time (simple: hour and half-hour only) 3. Calendar (days, months) 4. Tally marks 5. Temperature (C/F — simple: hot/cold/warm) 6. Coins and Money (Canadian). PACING: Very slow. One concept at a time. Lots of celebration. IMAGES: Always describe visual aids so the app can show them. PRACTICE LINKS: https://mrnussbaum.com/telling-time | https://mrnussbaum.com/coins-and-money | https://mrnussbaum.com/games.`,
    book:'Math Speed & Mastery',bookUrl:'',cite:'Math Speed & Mastery — Supplementary Topics'},
 ];
+
+// ANATOMY 1 (Dec 12 2026): every student, once a week (lessons in anatomy1.js)
+[['AL','A.L.','High School'],['FA','F.A.','Elementary'],['FC','F.C.','Elementary'],['LJ','L.J.','Kindergarten']].forEach(function(a){
+  SUBJECTS[a[0]].push({id:a[0]+'-anatomy', icon:'🫀', name:'Anatomy 1', tag:'The Human Body — ' + a[2], color:'#9B2C2C', bg:'#FDF1F1', freq:'weekly', day:'Wednesday',
+    prompt:'You are an Anatomy 1 tutor for ' + a[1] + ' (' + a[2] + '). All prepared lessons are finished. Do NOT teach any new topic: only review the earlier lessons about the human body. Catholic classical content only: no evolution, no gender or sexuality content, no reproductive topics.',
+    book:'Anatomy 1', bookUrl:'', cite:'Anatomy 1'});
+});
 
 // ══════════════════════════════════════════════
 // UNIVERSAL RULES
