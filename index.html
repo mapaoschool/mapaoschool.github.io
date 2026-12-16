@@ -18,6 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="bank-al-bible.js"></script>
+<script src="bank-fa-bible.js"></script>
+<script src="bank-fc-bible.js"></script>
+<script src="bank-lj-bible.js"></script>
 <script src="bank-al-aesop.js"></script>
 <script src="bank-fa-aesop.js"></script>
 <script src="bank-fc-aesop.js"></script>
@@ -2671,6 +2675,7 @@ function updateVoiceLabel(){
 
 function getSubjectKey(){
   if(!curSubject) return 'aesop';
+  if(typeof bankIsEs === 'function' && bankIsEs()) return 'spanish';
   const id = curSubject.id.toLowerCase();
   // Explicit mappings for ambiguous IDs
   if(id.includes('latin')) return 'latin';
@@ -2866,11 +2871,13 @@ function _doReadAloud(text, targetEl, startChunk, preservePaused){
   }, 1000);
 
   const speed = parseFloat(document.getElementById('voice-speed').value);
-  const isSpanish = curSubject && curSubject.id.includes('spanish');
+  const isSpanish = curSubject && (curSubject.id.includes('spanish') || (typeof bankIsEs === 'function' && bankIsEs()));
 
   let chosenVoice = null;
   if(manualVoiceOverride){
     chosenVoice = allVoices.find(v=>v.name===manualVoiceOverride) || null;
+    // Spanish classes keep a Spanish voice even if an English one was picked in the menu
+    if(chosenVoice && isSpanish && !chosenVoice.lang.startsWith('es')) chosenVoice = null;
   }
   if(!chosenVoice){
     const key = getSubjectKey();
@@ -3432,7 +3439,7 @@ function keyReset(){
 }
 function keyApplies(){ return !!curSubject && !curSubject.isMath; }
 // History of Christendom shows the answer key without the cursive-copy reminder (teacher, Nov 27 2026)
-function keyReminder(){ return (curSubject && (curSubject.isChristendom || curSubject.isCanada)) ? '' : LESSON_END_REMINDER; }
+function keyReminder(){ if(typeof bankIsEs === 'function' && bankIsEs()) return ''; return (curSubject && (curSubject.isChristendom || curSubject.isCanada)) ? '' : LESSON_END_REMINDER; }
 function keyNoteAnswered(question){
   const q = (question || '').trim();
   if(!q || q === NOTEBOOK_CONFIRM_Q) return;
@@ -3468,6 +3475,7 @@ function keyShow(){
 function keyWrapUp(){
   if(typeof bankState !== 'undefined' && bankState.active){
     const title = bankState.lesson.title;
+    if(bankIsEs()) return 'Hoy terminaste la Lección ' + bankState.lesson.n + ': ' + title + '.';
     return 'Today you finished ' + bankUnit() + ' ' + bankState.lesson.n + ': ' + title + (/[.?!]$/.test(title) ? '' : '.') + (bankState.lesson.after ? ' ' + bankState.lesson.after : '');
   }
   return 'Today you finished your ' + curSubject.name + ' lesson.';
@@ -3502,12 +3510,12 @@ function notebookInstructions(){
 }
 function showNotebookMessage(text){
   const fbArea = document.getElementById('fb-area');
-  fbArea.innerHTML = `<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7"><strong>📓 Notebook time</strong><br><br>${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
-  document.getElementById('ai-question-box').innerHTML = `<div style="background:#FFF6D6;border:1px solid #E8C870;border-radius:6px;padding:10px 12px;margin-bottom:8px;font-size:14px;color:#1A1A1A;line-height:1.6;">${NOTEBOOK_CONFIRM_Q}</div>`;
+  fbArea.innerHTML = `<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7"><strong>📓 ${(typeof bankIsEs === 'function' && bankIsEs()) ? 'Tu workbook' : 'Notebook time'}</strong><br><br>${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
+  document.getElementById('ai-question-box').innerHTML = `<div style="background:#FFF6D6;border:1px solid #E8C870;border-radius:6px;padding:10px 12px;margin-bottom:8px;font-size:14px;color:#1A1A1A;line-height:1.6;">${(typeof bankIsEs === 'function' && bankIsEs()) ? '¿Ya revisó tu mamá tu hoja?' : NOTEBOOK_CONFIRM_Q}</div>`;
   lastQuestion = NOTEBOOK_CONFIRM_Q;
   mcShowNotebook(); // Yes / Not yet buttons (mic-free)
   const keyed = keyShow();
-  safeReadAloud(keyed ? text + ' ' + LESSON_END_REMINDER : text);
+  safeReadAloud(keyed && keyReminder() ? text + ' ' + LESSON_END_REMINDER : text);
 }
 function enableAnswerButtons(){
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','btn-next','mic-btn'].forEach(id=>{
@@ -3625,6 +3633,7 @@ function handleNotebookReply(answer){
     else saveSession(curStudent, curSubject.id, getSession(curStudent, curSubject.id));
     msg = 'Wonderful! Thank you for showing your notebook to your mother. You worked very hard today — well done!';
     if(curSubject && curSubject.isMath) msg += ' ' + MATH_END_REMINDER;
+    else if(typeof bankIsEs === 'function' && bankIsEs()){ keyShow(); msg = '¡Muy bien! Gracias por mostrarle tu hoja a tu mamá. ' + keyWrapUp(); }
     else if(keyShow()) msg += ' ' + keyWrapUp() + ' ' + LESSON_END_REMINDER;
     document.getElementById('fb-area').innerHTML = `<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7">✅ ${msg}</div>`;
     document.getElementById('ai-question-box').innerHTML = `<div style="font-size:13px;color:#1A1A1A;line-height:1.8;">📓 Notebook checked by mother ✓${needsTeacherKey() ? '<br>🔬 Experiment confirmed by teacher ✓' : ''}</div>`;
@@ -3633,7 +3642,7 @@ function handleNotebookReply(answer){
     safeReadAloud(msg);
   } else {
     msg = `That's okay! Finish writing your 3 examples, then show your notebook to your mother so she can check it. ${NOTEBOOK_CONFIRM_Q} Tell me yes when she has.`;
-    if(typeof bankState !== 'undefined' && bankState.active) msg = bankNotYetText() + ' ' + NOTEBOOK_CONFIRM_Q;
+    if(typeof bankState !== 'undefined' && bankState.active) msg = bankNotYetText() + ' ' + (bankIsEs() ? '¿Ya revisó tu mamá tu hoja?' : NOTEBOOK_CONFIRM_Q);
     showNotebookMessage(msg);
     enableAnswerButtons();
   }
@@ -3766,7 +3775,7 @@ function mcRender(){
   box.innerHTML = '';
   const label = document.createElement('div');
   label.className = 'mc-label';
-  label.textContent = '✋ Tap your answer (no microphone needed)';
+  label.textContent = (typeof bankIsEs === 'function' && bankIsEs()) ? '✋ Toca tu respuesta (no necesitas micrófono)' : '✋ Tap your answer (no microphone needed)';
   box.appendChild(label);
   mcState.options.forEach(function(opt){
     const b = document.createElement('button');
@@ -3791,7 +3800,8 @@ function mcRenderRetry(question){
 }
 function mcShowNotebook(){
   mcGen++;
-  mcState = { key:'notebook', question:NOTEBOOK_CONFIRM_Q, options:['Yes — my mother checked it','Not yet'], correct:'Yes — my mother checked it', wrong:[], fixed:true };
+  const opts = (typeof bankIsEs === 'function' && bankIsEs()) ? ['Sí, mi mamá ya la revisó','Todavía no'] : ['Yes — my mother checked it','Not yet'];
+  mcState = { key:'notebook', question:NOTEBOOK_CONFIRM_Q, options:opts, correct:opts[0], wrong:[], fixed:true };
   mcRender();
 }
 function mcPick(opt, btn){
@@ -4733,7 +4743,7 @@ function toggleMic() {
   if (!recognition) {
     if (!initMic()) return;
   }
-  const isSpanish = curSubject && curSubject.id && curSubject.id.includes('spanish');
+  const isSpanish = curSubject && curSubject.id && (curSubject.id.includes('spanish') || (typeof bankIsEs === 'function' && bankIsEs()));
   recognition.lang = isSpanish ? 'es-MX' : 'en-US';
 
   if (isListening) {

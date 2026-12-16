@@ -11,6 +11,10 @@
 // ══════════════════════════════════════════════
 let bankState = { active:false, bank:null, lesson:null, i:0 };
 
+// Spanish banks (Bible History, Dec 16 2026): bank.lang = 'es'
+function bankIsEs(){ return !!(bankState.active && bankState.bank && bankState.bank.lang === 'es'); }
+function bankT(en, es){ return bankIsEs() ? es : en; }
+
 function bankReset(){ bankState = { active:false, bank:null, lesson:null, i:0 }; }
 
 // lastLesson format: "Aquinas Fable 2 — Title (in progress|completed)".
@@ -66,12 +70,12 @@ function bankWord(key, fallback){
 }
 function bankLessonText(){
   const b = bankState.bank, l = bankState.lesson;
-  const parts = ['Hello, ' + (b.student || bankInitials()) + ' Today: ' + bankUnit() + ' ' + l.n + ', ' + l.title + '.'];
+  const parts = [bankT('Hello, ', 'Hola, ') + (b.student || bankInitials()) + bankT(' Today: ', ' Hoy: ') + bankUnit() + ' ' + l.n + ', ' + l.title + '.'];
   (b.sections || BANK_SECTIONS).forEach(function(s){
     if(l[s[1]]) parts.push((s[0] ? s[0] + ': ' : '') + l[s[1]]);
   });
   // Maps (Dec 7 2026): the tutor says where each place in the lesson is (maps.js); the map shows under the lesson
-  if(typeof mapSpokenText === 'function' && typeof mapSubjectOk === 'function' && mapSubjectOk(curSubject)){
+  if(!bankIsEs() && typeof mapSpokenText === 'function' && typeof mapSubjectOk === 'function' && mapSubjectOk(curSubject)){
     const mt = mapSpokenText(bankMapSource(), b.student === 'L.J.' ? 2 : 3);
     if(mt) parts.push(mt);
     // Dec 11 2026: the country's language, money, government, leader and a compass tip (countries.js)
@@ -94,11 +98,11 @@ function bankNotYetText(){
 function bankShowQuestion(){
   const qs = bankState.lesson.questions;
   const q = qs[bankState.i];
-  const label = 'Question ' + (bankState.i + 1) + ' of ' + qs.length + ' (' + q.part + ')';
+  const label = bankT('Question ', 'Pregunta ') + (bankState.i + 1) + bankT(' of ', ' de ') + qs.length + ' (' + q.part + ')';
   const box = document.getElementById('ai-question-box');
   // TEACH BEFORE ASKING: show the concept this question needs; read it aloud only the first time in a row
   const prev = bankState.i > 0 ? qs[bankState.i - 1].concept : '';
-  const learn = q.concept ? '<div style="background:#FFF6D6;border:1px solid #E8C870;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13px;color:#1A1A1A;line-height:1.7;font-family:\'Lato\',sans-serif;"><strong>📘 Learn first</strong><br>' + bankEsc(q.concept) + '</div>' : '';
+  const learn = q.concept ? '<div style="background:#FFF6D6;border:1px solid #E8C870;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13px;color:#1A1A1A;line-height:1.7;font-family:\'Lato\',sans-serif;"><strong>📘 ' + bankT('Learn first', 'Aprende primero') + '</strong><br>' + bankEsc(q.concept) + '</div>' : '';
   box.innerHTML = learn + '<div style="background:rgba(60,120,240,0.12);border:1px solid rgba(80,140,240,0.25);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13px;color:#1A1A1A;line-height:1.7;font-family:\'Lato\',sans-serif;"><strong>' + bankEsc(label) + '</strong><br>' + bankEsc(q.q) + '</div>';
   lastQuestion = q.q;
   const panel = document.querySelector('.tutor-right');
@@ -110,8 +114,8 @@ function bankShowQuestion(){
   // Young students: say "blank" for the gap and read the choices in the order shown
   let spokenQ = q.q;
   if(bankState.bank.sayBlank) spokenQ = spokenQ.replace(/_{2,}/g, 'blank');
-  if(bankState.bank.readOptions) spokenQ += ' Your choices are: ' + mcState.options.map(function(o){ return o.replace(/\.$/,''); }).join('. Or: ') + '.';
-  return ((q.concept && q.concept !== prev) ? 'Learn first. ' + q.concept + ' ' : '') + label + '. ' + spokenQ;
+  if(bankState.bank.readOptions) spokenQ += bankT(' Your choices are: ', ' Tus opciones son: ') + mcState.options.map(function(o){ return o.replace(/\.$/,''); }).join(bankT('. Or: ', '. O: ')) + '.';
+  return ((q.concept && q.concept !== prev) ? bankT('Learn first. ', 'Aprende primero. ') + q.concept + ' ' : '') + label + '. ' + spokenQ;
 }
 
 // After the last question: the written work, checked by the mother.
@@ -120,7 +124,7 @@ function bankWritingText(){
   return (l.writingConcept ? 'Learn first. ' + l.writingConcept + ' ' : '')
     + bankWord('writingStart', 'Now open your workbook, ' + bankUnit() + ' {n}:') + ' ' + l.writing
     + (l.memorize ? ' Then memorize this: ' + l.memorize : '')
-    + ' ' + bankWord('checkLine', 'Show your workbook to your mother so she can correct it.') + ' ' + NOTEBOOK_CONFIRM_Q;
+    + ' ' + bankWord('checkLine', 'Show your workbook to your mother so she can correct it.') + ' ' + bankT(NOTEBOOK_CONFIRM_Q, '¿Ya revisó tu mamá tu hoja?');
 }
 // Subjects with noWriting (History of Christendom, Nov 27 2026): teach and multiple choice only.
 // The lesson is completed right after the last question: answer key, no mother check.
@@ -217,8 +221,9 @@ function bankNext(){
   // FIX (Dec 16 2026): Next cannot skip a question. A correct answer moves on by itself.
   if(notebookStage === 0 && bankState.lesson.questions[bankState.i]){
     mcRender();
-    bankFeedback('Answer this question first. If you do not know it, press Reteach.', false);
-    safeReadAloud('Answer this question first. If you do not know it, press Reteach.');
+    const first = bankT('Answer this question first. If you do not know it, press Reteach.', 'Primero contesta esta pregunta. Si no la sabes, presiona Reteach.');
+    bankFeedback(first, false);
+    safeReadAloud(first);
     return;
   }
   stopMicSilently();
@@ -238,7 +243,7 @@ function bankHint(){
   const q = bankState.lesson.questions[bankState.i];
   if(notebookStage === 2 && bankState.bank.noWriting){ bankFeedback('✅ This lesson is finished. Well done!', true); return; }
   const hint = (notebookStage === 0 && q) ? q.hint : bankWord('writingHint', 'Look back at today’s lesson, then answer in your own words.');
-  document.getElementById('fb-area').innerHTML = '<div class="feedback" style="background:#0D2040;color:#A8D0FF"><strong>Hint ' + sessionHints + ':</strong> ' + bankEsc(hint) + '</div>';
+  document.getElementById('fb-area').innerHTML = '<div class="feedback" style="background:#0D2040;color:#A8D0FF"><strong>' + bankT('Hint ', 'Pista ') + sessionHints + ':</strong> ' + bankEsc(hint) + '</div>';
   safeReadAloud(hint);
 }
 
@@ -274,7 +279,7 @@ MANUAL ANSWER (for you only): "${q.options[0]}"
 TEACHER'S RETEACH NOTE: "${q.reteach}"
 
 The note may contain the answer: do not repeat that part.
-In 3 to 6 short plain sentences suited to this student, teach the idea needed to answer the question: define any hard word, point to where it is in the lesson, and give one concrete example. Do not state the manual answer. Do not ask them to try first. Do not ask any question. No markdown. Stay within Traditional Catholic classical content.` }] })
+${bankIsEs() ? 'Write in simple Latin American Spanish, addressing the student as tú.\n' : ''}In 3 to 6 short plain sentences suited to this student, teach the idea needed to answer the question: define any hard word, point to where it is in the lesson, and give one concrete example. Do not state the manual answer. Do not ask them to try first. Do not ask any question. No markdown. Stay within Traditional Catholic classical content.` }] })
     }, 30000);
     const data = await res.json();
     if(data.error) throw new Error(data.error.message);
@@ -284,8 +289,9 @@ In 3 to 6 short plain sentences suited to this student, teach the idea needed to
   if(myReteach !== bankReteachGen || myAnswer !== answerGeneration || mySubject !== subjectGen
      || sessionEndedByTimer || !bankState.active || bankState.lesson.questions[bankState.i] !== q || notebookStage !== 0) return;
   if(!text) text = (q.concept ? q.concept + ' ' : '') + (bankTries(q) >= 3 ? q.reteach : (q.hint || ''));
-  bankFeedback('<strong>📖 Let me explain it another way:</strong><br><br>' + bankEsc(text) + '<br><br>Now try the same question.', false);
-  safeReadAloud(text + ' Now try the same question.');
+  const again = bankT('Now try the same question.', 'Ahora intenta la misma pregunta.');
+  bankFeedback('<strong>📖 ' + bankT('Let me explain it another way:', 'Te lo explico de otra manera:') + '</strong><br><br>' + bankEsc(text) + '<br><br>' + again, false);
+  safeReadAloud(text + ' ' + again);
 }
 
 async function bankRespond(answer, mcInfo, myGen){
@@ -331,24 +337,24 @@ Then 1–2 warm sentences to the student in plain text. If PARTIAL or WRONG, do 
       if(myGen !== answerGeneration || sessionEndedByTimer) return;
       enableAnswerButtons();
       mcRender();
-      bankFeedback('Connection error. You can tap an answer below — tapped answers work without the AI.', false);
+      bankFeedback(bankT('Connection error. You can tap an answer below — tapped answers work without the AI.', 'No hay conexión. Puedes tocar una respuesta abajo: eso funciona sin la IA.'), false);
       return;
     }
   }
   enableAnswerButtons();
   if(verdict === 'DISCUSS'){
-    const reply = comment + ' Now, back to our question.';
+    const reply = comment + bankT(' Now, back to our question.', ' Ahora volvamos a nuestra pregunta.');
     mcRender();
     bankFeedback('💬 ' + bankEsc(reply), true);
     safeReadAloud(reply);
     return;
   }
   if(verdict === 'CORRECT'){
-    const praise = 'Correct! ' + (comment || 'The answer is: ' + q.options[0].replace(/\.$/,'') + '.');
+    const praise = bankT('Correct! ', '¡Correcto! ') + (comment || bankT('The answer is: ', 'La respuesta es: ') + q.options[0].replace(/\.$/,'') + '.');
     bankFeedback('✅ ' + bankEsc(praise), true);
     bankAdvance(praise);
   } else {
-    const msg = (verdict === 'PARTIAL' ? 'Almost. ' : 'Not quite. ') + (comment ? comment + ' ' : '') + (bankTries(q, 1) >= 3 ? q.reteach : (q.hint ? 'Hint: ' + q.hint : '')) + ' Try the same question again, or press Reteach.';
+    const msg = (verdict === 'PARTIAL' ? bankT('Almost. ', 'Casi. ') : bankT('Not quite. ', 'Todavía no. ')) + (comment ? comment + ' ' : '') + (bankTries(q, 1) >= 3 ? q.reteach : (q.hint ? bankT('Hint: ', 'Pista: ') + q.hint : '')) + bankT(' Try the same question again, or press Reteach.', ' Intenta otra vez la misma pregunta, o presiona Reteach.');
     mcRender();
     bankFeedback(bankEsc(msg), false);
     safeReadAloud(msg);

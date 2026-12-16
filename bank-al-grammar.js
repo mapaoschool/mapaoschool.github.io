@@ -6721,7 +6721,3463 @@ window.LESSON_BANKS['AL-grammar'] = {
    "hint": "Look at Mr. and Rev.",
    "reteach": "A period is placed after it, and it generally begins with a capital letter."
   }
- ]
+ ],
+ "11": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is the subject of a proposition?",
+  "options": [
+   "That of which something is affirmed",
+   "That which is affirmed of the other part",
+   "The word that joins two parts",
+   "The last word of a sentence"
+  ],
+  "hint": "Ask: what are we saying something about?",
+  "reteach": "That of which something is affirmed."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is the predicate?",
+  "options": [
+   "That which is affirmed of the subject",
+   "That of which something is affirmed",
+   "The word that joins two words",
+   "The first word of a sentence"
+  ],
+  "hint": "Ask: what are we saying about it?",
+  "reteach": "That which is affirmed of the subject."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is the copula?",
+  "options": [
+   "A word or group of words that joins a predicate to a subject and makes an assertion",
+   "A word that names the person speaking",
+   "A word that describes a noun",
+   "A mark placed at the end of a sentence"
+  ],
+  "hint": "Look at \"is\" in Chalk is white.",
+  "reteach": "A word or group of words that joins a predicate to a subject and makes an assertion."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What does the word copula mean?",
+  "options": [
+   "A link",
+   "A name",
+   "A sound",
+   "A mark"
+  ],
+  "hint": "It joins two parts, like in a chain.",
+  "reteach": "A link."
+ }
+],
+ "12": [
+ {
+  "part": "Workbook Q1",
+  "q": "What are quality-words?",
+  "options": [
+   "Words which express qualities",
+   "Words which name places",
+   "Words which ask questions",
+   "Words which join sentences"
+  ],
+  "hint": "Think of kind, tall, heavy.",
+  "reteach": "Words which express qualities."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Can they be used as predicates? Give an example.",
+  "options": [
+   "Yes: in Man is mortal, mortal is the predicate",
+   "No: only a name can be a predicate",
+   "Yes: in Man is mortal, man is the predicate",
+   "No: only the word is can be a predicate"
+  ],
+  "hint": "Think of Man is mortal.",
+  "reteach": "Yes: in Man is mortal, mortal is the predicate."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Give an example of a noun used as a predicate.",
+  "options": [
+   "Horses are animals",
+   "Horses are swift",
+   "Horses run",
+   "Swift horses"
+  ],
+  "hint": "Which predicate names the kind or class?",
+  "reteach": "Horses are animals."
+ }
+],
+ "13": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is an element?",
+  "options": [
+   "One of the distinct parts of a sentence",
+   "One of the letters of a word",
+   "One of the marks of punctuation",
+   "One of the pages of a book"
+  ],
+  "hint": "A sentence is built from these.",
+  "reteach": "One of the distinct parts of a sentence."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What are the principal elements?",
+  "options": [
+   "The subject and the predicate",
+   "The copula and the period",
+   "The noun and the capital letter",
+   "The first word and the last word"
+  ],
+  "hint": "No sentence can be formed without them.",
+  "reteach": "The subject and the predicate."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What are subordinate elements?",
+  "options": [
+   "All the other distinct parts of a sentence",
+   "The subject and the predicate",
+   "Only the marks of punctuation",
+   "Only the copula"
+  ],
+  "hint": "Think of what is left after the two principal ones.",
+  "reteach": "All the other distinct parts of a sentence."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is analysis?",
+  "options": [
+   "The separation of a sentence into its elements",
+   "The joining of two sentences",
+   "The spelling of a long word",
+   "The copying of a sentence"
+  ],
+  "hint": "It is like taking the sentence apart.",
+  "reteach": "The separation of a sentence into its elements."
+ }
+],
+ "14": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a verb?",
+  "options": [
+   "A word which expresses action, being, or state",
+   "A word which is the name of a thing",
+   "A word which describes a noun",
+   "A word which joins two words"
+  ],
+  "hint": "Think of George writes.",
+  "reteach": "A word which expresses action, being, or state."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What does it usually express?",
+  "options": [
+   "Action, being, or state",
+   "Color, size, or shape",
+   "Person, place, or thing",
+   "Time, price, or number"
+  ],
+  "hint": "I run, I am, I sleep.",
+  "reteach": "Action, being, or state."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Give the directions for writing sentences.",
+  "options": [
+   "Capital first; spell correctly; period or interrogation point at the end; never divide a syllable at the end of a line",
+   "Capital on every word; spell correctly; comma at the end; divide any syllable you like",
+   "Small letter first; spell by sound; period after every word; never start a new line",
+   "No capital; spell quickly; no end mark; divide every syllable"
+  ],
+  "hint": "Think of the beginning, the words, the end and the line.",
+  "reteach": "Capital first; spell correctly; period or interrogation point at the end; never divide a syllable at the end of a line."
+ }
+],
+ "15": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is an objective element?",
+  "options": [
+   "A word or group of words which completes the meaning of a verb",
+   "A word which describes a noun",
+   "A word which joins two sentences",
+   "A mark which ends a sentence"
+  ],
+  "hint": "In Joseph built a table, look at table.",
+  "reteach": "A word or group of words which completes the meaning of a verb."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is a transitive verb?",
+  "options": [
+   "A verb which requires an object to complete its meaning",
+   "A verb which needs no object",
+   "A verb which only joins predicate and subject",
+   "A verb which has no subject"
+  ],
+  "hint": "Columbus discovered what?",
+  "reteach": "A verb which requires an object to complete its meaning."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is an intransitive verb?",
+  "options": [
+   "A verb which does not require an object to complete its meaning",
+   "A verb which always requires an object",
+   "A verb which is only a name",
+   "A verb which describes a noun"
+  ],
+  "hint": "Horses run. Is anything missing?",
+  "reteach": "A verb which does not require an object to complete its meaning."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is a copulative verb?",
+  "options": [
+   "A verb used to join a predicate to a subject and make an assertion",
+   "A verb which requires an object",
+   "A verb which gives a command only",
+   "A verb which names a place"
+  ],
+  "hint": "Remember what copula means.",
+  "reteach": "A verb used to join a predicate to a subject and make an assertion."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "Is the object of a transitive verb always expressed?",
+  "options": [
+   "No, it is not always expressed",
+   "Yes, it must always be written",
+   "Yes, and it is always the subject",
+   "No, because it never has one"
+  ],
+  "hint": "Think of The children read.",
+  "reteach": "No, it is not always expressed."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "Give a sentence in which it is not expressed.",
+  "options": [
+   "The children read",
+   "Joseph built a table",
+   "The boy kicked the ball",
+   "The monk copied the book"
+  ],
+  "hint": "In which one do we not see what?",
+  "reteach": "The children read."
+ }
+],
+ "16": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is an adjective?",
+  "options": [
+   "A word used to describe or define a noun",
+   "A word used instead of a noun",
+   "A word which expresses action",
+   "A word which joins clauses"
+  ],
+  "hint": "Think of a red rose.",
+  "reteach": "A word used to describe or define a noun."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is a descriptive adjective?",
+  "options": [
+   "One which describes a noun by expressing some quality belonging to it",
+   "One which only points out a noun",
+   "One which takes the place of a noun",
+   "One which shows an action"
+  ],
+  "hint": "Good, white: what do they tell?",
+  "reteach": "One which describes a noun by expressing some quality belonging to it."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is a definitive adjective?",
+  "options": [
+   "One which limits or defines a noun without expressing any of its qualities",
+   "One which tells the color of a noun",
+   "One which expresses action",
+   "One which shows strong feeling"
+  ],
+  "hint": "This, few: do they tell a quality?",
+  "reteach": "One which limits or defines a noun without expressing any of its qualities."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What adjectives should commence with capitals?",
+  "options": [
+   "Most adjectives derived from proper nouns",
+   "All adjectives of color",
+   "Every adjective of one syllable",
+   "Only number-words"
+  ],
+  "hint": "American, French: where do they come from?",
+  "reteach": "Most adjectives derived from proper nouns."
+ }
+],
+ "17": [
+ {
+  "part": "Workbook Q1",
+  "q": "What words are called articles?",
+  "options": [
+   "A, an, and the",
+   "And, but, and or",
+   "In, on, and under",
+   "He, she, and it"
+  ],
+  "hint": "They are very small words before nouns.",
+  "reteach": "A, an, and the."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Which is the definite article?",
+  "options": [
+   "The",
+   "A",
+   "An",
+   "And"
+  ],
+  "hint": "Which one points out one in particular?",
+  "reteach": "The."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Which is the indefinite article?",
+  "options": [
+   "A or an",
+   "The",
+   "This",
+   "That"
+  ],
+  "hint": "Which one speaks in a general way?",
+  "reteach": "A or an."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "When is a used?",
+  "options": [
+   "When the next word begins with a consonant sound",
+   "When the next word begins with a vowel sound",
+   "Only before names of persons",
+   "Only before plural words"
+  ],
+  "hint": "Say: a cart.",
+  "reteach": "When the next word begins with a consonant sound."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "When is an used?",
+  "options": [
+   "When the next word begins with a vowel sound",
+   "When the next word begins with a consonant sound",
+   "Only before proper nouns",
+   "Only before verbs"
+  ],
+  "hint": "Say: an apple, an hour.",
+  "reteach": "When the next word begins with a vowel sound."
+ }
+],
+ "18": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a participle?",
+  "options": [
+   "A word derived from a verb, partaking of the properties of a verb and of an adjective or a noun",
+   "A word which joins two clauses",
+   "A word which is only a name",
+   "A mark placed after a verb"
+  ],
+  "hint": "Think of the praying monk.",
+  "reteach": "A word derived from a verb, partaking of the properties of a verb and of an adjective or a noun."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is the present participle?",
+  "options": [
+   "One which denotes the continuance of action, being, or state",
+   "One which denotes the completion of action",
+   "One which names a person",
+   "One which asks a question"
+  ],
+  "hint": "Loving: is it finished or going on?",
+  "reteach": "One which denotes the continuance of action, being, or state."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "How does it end?",
+  "options": [
+   "In ing",
+   "In ed",
+   "In ly",
+   "In ness"
+  ],
+  "hint": "Sing, singing.",
+  "reteach": "In ing."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is the perfect participle?",
+  "options": [
+   "One which denotes the completion of action, being, or state",
+   "One which denotes continuance",
+   "One which gives a command",
+   "One which points out a noun"
+  ],
+  "hint": "Loved: is it going on or finished?",
+  "reteach": "One which denotes the completion of action, being, or state."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "How does it usually end?",
+  "options": [
+   "In d or ed, but frequently in n, en, or t",
+   "Always in ing",
+   "Always in ly",
+   "Always in s or es"
+  ],
+  "hint": "Think of loved, written.",
+  "reteach": "In d or ed, but frequently in n, en, or t."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What is the compound participle?",
+  "options": [
+   "One which denotes completion at or before the time of the principal verb",
+   "One which denotes action not yet begun",
+   "One which joins two nouns",
+   "One which describes a color"
+  ],
+  "hint": "Having learned the lesson, he recited it.",
+  "reteach": "One which denotes completion at or before the time of the principal verb."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "How is it formed?",
+  "options": [
+   "By placing having or having been before the participle",
+   "By adding ly to the verb",
+   "By placing the before the verb",
+   "By doubling the last letter"
+  ],
+  "hint": "Look at the first word: having written.",
+  "reteach": "By placing having or having been before the participle."
+ }
+],
+ "19": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a pronoun?",
+  "options": [
+   "A word used instead of a noun",
+   "A word used to describe a noun",
+   "A word which expresses action",
+   "A word which shows feeling"
+  ],
+  "hint": "Mary prayed. She prayed.",
+  "reteach": "A word used instead of a noun."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is an adjective element?",
+  "options": [
+   "A word or group of words which modifies a noun",
+   "A word or group of words which modifies a verb",
+   "A word which joins two sentences",
+   "A mark at the end of a sentence"
+  ],
+  "hint": "It does the work of an adjective.",
+  "reteach": "A word or group of words which modifies a noun."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Can nouns be used as adjective elements?",
+  "options": [
+   "Yes, as a possessive or as an appositive",
+   "No, never",
+   "Yes, but only as interjections",
+   "Only at the end of a question"
+  ],
+  "hint": "Think of John's hat.",
+  "reteach": "Yes, as a possessive or as an appositive."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is a possessive?",
+  "options": [
+   "A noun or pronoun which modifies a noun different in meaning from itself and denotes ownership",
+   "A noun which shows strong feeling",
+   "A verb which needs an object",
+   "A word which joins clauses"
+  ],
+  "hint": "John's hat: whose is it?",
+  "reteach": "A noun or pronoun which modifies a noun different in meaning from itself and denotes ownership."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "Give the directions for writing possessives.",
+  "options": [
+   "One: add 's. More than one ending in s: apostrophe alone. More than one not ending in s: usually 's",
+   "Never use an apostrophe; only add s",
+   "Always put the apostrophe before the first letter",
+   "Use a comma instead of an apostrophe"
+  ],
+  "hint": "John's, ladies', men's.",
+  "reteach": "One: add 's. More than one ending in s: apostrophe alone. More than one not ending in s: usually 's."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What is an appositive?",
+  "options": [
+   "A word or group of words which modifies a noun or pronoun by denoting the same object",
+   "A word which means the opposite",
+   "A verb placed before the subject",
+   "A mark placed after a question"
+  ],
+  "hint": "Mr. Jones the mason: how many men?",
+  "reteach": "A word or group of words which modifies a noun or pronoun by denoting the same object."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "Give the rule for writing appositives.",
+  "options": [
+   "It is usually set off by a comma, unless it is unmodified or modified only by the",
+   "It is always written in capital letters",
+   "It is always followed by a question mark",
+   "It never takes a comma"
+  ],
+  "hint": "Compare: Mr. Tod the mason.",
+  "reteach": "It is usually set off by a comma, unless it is unmodified or modified only by the."
+ }
+],
+ "20": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a pronoun?",
+  "options": [
+   "A word used instead of a noun",
+   "A word used to describe a noun",
+   "A word which joins words",
+   "A word which expresses action"
+  ],
+  "hint": "It stands in for a name.",
+  "reteach": "A word used instead of a noun."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is a personal pronoun?",
+  "options": [
+   "One which represents a noun and shows by its form whether it is of the first, second, or third person",
+   "One which only asks questions",
+   "One which only names places",
+   "One which describes a quality"
+  ],
+  "hint": "I, you, he: what changes?",
+  "reteach": "One which represents a noun and shows by its form whether it is of the first, second, or third person."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Name some of the personal pronouns.",
+  "options": [
+   "I, thou, he, she, it, we, you, they",
+   "And, but, or, nor",
+   "In, on, under, over",
+   "Oh, alas, hark, hush"
+  ],
+  "hint": "Look for words that stand for people.",
+  "reteach": "I, thou, he, she, it, we, you, they."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is the first person?",
+  "options": [
+   "It denotes the speaker",
+   "It denotes the person addressed",
+   "It denotes the person spoken of",
+   "It denotes the oldest person"
+  ],
+  "hint": "I.",
+  "reteach": "It denotes the speaker."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What is the second person?",
+  "options": [
+   "It denotes the person addressed",
+   "It denotes the speaker",
+   "It denotes the person spoken of",
+   "It denotes a place"
+  ],
+  "hint": "You.",
+  "reteach": "It denotes the person addressed."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What is the third person?",
+  "options": [
+   "It denotes the person or object spoken of",
+   "It denotes the speaker",
+   "It denotes the person addressed",
+   "It denotes only animals"
+  ],
+  "hint": "He, she, it.",
+  "reteach": "It denotes the person or object spoken of."
+ }
+],
+ "21": [
+ {
+  "part": "Workbook Q1",
+  "q": "What are possessive pronouns?",
+  "options": [
+   "Words used to represent both the possessor and the thing possessed",
+   "Words used to ask questions",
+   "Words used to join clauses",
+   "Words used to describe actions"
+  ],
+  "hint": "That book is his: two things in one word.",
+  "reteach": "Words used to represent both the possessor and the thing possessed."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Name some of them.",
+  "options": [
+   "Mine, thine, his, hers, ours, yours, theirs",
+   "Who, which, what, that",
+   "And, but, or, for",
+   "This, that, these, those"
+  ],
+  "hint": "This house is ours.",
+  "reteach": "Mine, thine, his, hers, ours, yours, theirs."
+ }
+],
+ "22": [
+ {
+  "part": "Workbook Q1",
+  "q": "What are clauses?",
+  "options": [
+   "Propositions that form parts of a sentence",
+   "Single letters that form a word",
+   "Marks that end a sentence",
+   "Names that begin with capitals"
+  ],
+  "hint": "A man who is rich owns that house.",
+  "reteach": "Propositions that form parts of a sentence."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is a relative pronoun?",
+  "options": [
+   "A word which represents a preceding word or expression and joins to it a modifying clause",
+   "A word which shows strong feeling",
+   "A word which only names a relative of the family",
+   "A word which modifies a verb"
+  ],
+  "hint": "The man who prayed left.",
+  "reteach": "A word which represents a preceding word or expression and joins to it a modifying clause."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Name the pronouns in this class.",
+  "options": [
+   "Who, which, what, and that",
+   "I, thou, he, and she",
+   "Mine, yours, his, and hers",
+   "Each, every, either, and neither"
+  ],
+  "hint": "The bread that we ate.",
+  "reteach": "Who, which, what, and that."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What suffixes are sometimes added to relative pronouns?",
+  "options": [
+   "Ever, so, and soever",
+   "Ing, ed, and en",
+   "Er and est",
+   "Ly and ness"
+  ],
+  "hint": "Whoever.",
+  "reteach": "Ever, so, and soever."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What is an antecedent?",
+  "options": [
+   "The word or expression represented by a relative pronoun",
+   "The answer to a question",
+   "The last word of a sentence",
+   "A word which shows feeling"
+  ],
+  "hint": "Ante means before.",
+  "reteach": "The word or expression represented by a relative pronoun."
+ }
+],
+ "23": [
+ {
+  "part": "Workbook Q1",
+  "q": "Define a relative clause.",
+  "options": [
+   "A clause introduced by a relative pronoun",
+   "A clause introduced by an interjection",
+   "A sentence with no verb",
+   "A word which modifies an adverb"
+  ],
+  "hint": "The boy who sings.",
+  "reteach": "A clause introduced by a relative pronoun."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is an interrogative pronoun?",
+  "options": [
+   "A pronoun used in asking a question",
+   "A pronoun used in giving a command",
+   "A pronoun which shows ownership",
+   "A pronoun which shows feeling"
+  ],
+  "hint": "Interrogate means to ask.",
+  "reteach": "A pronoun used in asking a question."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What words are used as interrogative pronouns?",
+  "options": [
+   "Who, whose, whom, which, and what",
+   "And, but, or, nor, and for",
+   "I, you, he, she, and it",
+   "This, that, these, those, and both"
+  ],
+  "hint": "Who is knocking?",
+  "reteach": "Who, whose, whom, which, and what."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "Which of these are sometimes used as interrogative adjectives?",
+  "options": [
+   "Which and what, when placed before nouns",
+   "Who and whom, always",
+   "Whose and whom, after verbs",
+   "None of them"
+  ],
+  "hint": "Which road shall I take?",
+  "reteach": "Which and what, when placed before nouns."
+ }
+],
+ "24": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is an adverb?",
+  "options": [
+   "A word used to modify a verb, an adjective, a participle, or an adverb",
+   "A word used instead of a noun",
+   "A word used to describe only a noun",
+   "A word used to show strong feeling"
+  ],
+  "hint": "She sang sweetly.",
+  "reteach": "A word used to modify a verb, an adjective, a participle, or an adverb."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What do adverbs usually denote?",
+  "options": [
+   "How, how much, where, or when",
+   "The name of a person or thing",
+   "Who owns something",
+   "The gender of a noun"
+  ],
+  "hint": "Sweetly, very, there.",
+  "reteach": "How, how much, where, or when."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is an adverbial element?",
+  "options": [
+   "A word or group of words used to modify a verb, an adjective, a participle, or an adverb",
+   "A word or group of words used to modify only a noun",
+   "A word used instead of a name",
+   "A mark at the end of a sentence"
+  ],
+  "hint": "It does the work of an adverb.",
+  "reteach": "A word or group of words used to modify a verb, an adjective, a participle, or an adverb."
+ }
+],
+ "25": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is an adverbial clause?",
+  "options": [
+   "A clause used as an adverbial element",
+   "A clause used as a name",
+   "A clause which only describes a noun",
+   "A clause with no verb"
+  ],
+  "hint": "We left when the bell rang.",
+  "reteach": "A clause used as an adverbial element."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "With what words do adverbial clauses begin?",
+  "options": [
+   "When, where, while, because, if, and many others",
+   "A, an, and the",
+   "I, thou, he, she, and it",
+   "Oh, alas, and hark"
+  ],
+  "hint": "I stayed because it rained.",
+  "reteach": "When, where, while, because, if, and many others."
+ }
+],
+ "26": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a preposition?",
+  "options": [
+   "A word used to show the relation between its object and some other word",
+   "A word used instead of a noun",
+   "A word used to show feeling",
+   "A word used to describe a noun"
+  ],
+  "hint": "The cat is under the table.",
+  "reteach": "A word used to show the relation between its object and some other word."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is the object of a preposition?",
+  "options": [
+   "The noun which follows the preposition",
+   "The verb which follows the subject",
+   "The first word of the sentence",
+   "The mark at the end"
+  ],
+  "hint": "Under the table: under what?",
+  "reteach": "The noun which follows the preposition."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Name the principal prepositions.",
+  "options": [
+   "At, by, for, from, in, into, of, on, over, through, to, under, with",
+   "Who, which, what, that, whoever",
+   "And, but, or, nor, if, unless",
+   "Very, quite, soon, now, there"
+  ],
+  "hint": "On, under, over.",
+  "reteach": "At, by, for, from, in, into, of, on, over, through, to, under, with."
+ }
+],
+ "27": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a phrase?",
+  "options": [
+   "A group of words consisting of a preposition and its object",
+   "A group of words with a subject and a predicate",
+   "A single word which shows feeling",
+   "Two sentences joined together"
+  ],
+  "hint": "In the tree.",
+  "reteach": "A group of words consisting of a preposition and its object."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is an infinitive?",
+  "options": [
+   "A form of the verb used to express action without affirming it",
+   "A form of the noun used to show ownership",
+   "A verb which always makes a full sentence",
+   "A word which compares two things"
+  ],
+  "hint": "To play, to love.",
+  "reteach": "A form of the verb used to express action without affirming it."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Give the rule for the placing of modifying words, phrases, and clauses.",
+  "options": [
+   "Place them as near the modified words as possible",
+   "Always place them at the end of the sentence",
+   "Always place them before the capital letter",
+   "Place them as far from the modified words as possible"
+  ],
+  "hint": "Think of funny misplaced phrases.",
+  "reteach": "Place them as near the modified words as possible."
+ }
+],
+ "28": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a conjunction?",
+  "options": [
+   "A word used to connect words, phrases, clauses, and members",
+   "A word used instead of a noun",
+   "A word used to modify a verb",
+   "A word used to show feeling"
+  ],
+  "hint": "Peter and Paul prayed.",
+  "reteach": "A word used to connect words, phrases, clauses, and members."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is the difference between a conjunction and a preposition?",
+  "options": [
+   "A conjunction merely connects; a preposition expresses a relation",
+   "A conjunction names; a preposition describes",
+   "A conjunction asks; a preposition answers",
+   "There is no difference"
+  ],
+  "hint": "Compare and with through.",
+  "reteach": "A conjunction merely connects; a preposition expresses a relation."
+ }
+],
+ "29": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a compound element?",
+  "options": [
+   "Two or more similar parts of the same proposition connected by conjunctions",
+   "One word with two syllables",
+   "Two sentences with no words in common",
+   "A noun with an article"
+  ],
+  "hint": "Dogs and cats play.",
+  "reteach": "Two or more similar parts of the same proposition connected by conjunctions."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Give directions for writing a compound element consisting of more than two parts.",
+  "options": [
+   "A comma after each part except the last, and the conjunction between the last two only",
+   "A period after each part",
+   "No commas and no conjunction",
+   "A colon between the last two parts"
+  ],
+  "hint": "Bread, cheese, and fruit.",
+  "reteach": "A comma after each part except the last, and the conjunction between the last two only."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Give directions for writing a compound element of two parts only.",
+  "options": [
+   "Connect them by a conjunction, or omit the conjunction and use a comma in its stead",
+   "Separate them with a period",
+   "Put a semicolon before and after them",
+   "Write them as one word"
+  ],
+  "hint": "Peter and Paul.",
+  "reteach": "Connect them by a conjunction, or omit the conjunction and use a comma in its stead."
+ }
+],
+ "30": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a simple sentence?",
+  "options": [
+   "A sentence which consists of a single proposition",
+   "A sentence which has only one word",
+   "A sentence which has two members",
+   "A sentence which has no verb"
+  ],
+  "hint": "The lion roared.",
+  "reteach": "A sentence which consists of a single proposition."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "How may several sentences be combined so as to form a single sentence?",
+  "options": [
+   "By using the part common to all of them but once",
+   "By writing the common part every time",
+   "By removing all the nouns",
+   "By putting a question mark between them"
+  ],
+  "hint": "Tom ran. Sam ran.",
+  "reteach": "By using the part common to all of them but once."
+ }
+],
+ "31": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a compound sentence?",
+  "options": [
+   "Two or more connected sentences, each of which makes complete sense standing alone",
+   "A sentence with one proposition only",
+   "A sentence with a clause which cannot stand alone",
+   "A group of words with no verb"
+  ],
+  "hint": "The sun rose, and the birds sang.",
+  "reteach": "Two or more connected sentences, each of which makes complete sense standing alone."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What are its members?",
+  "options": [
+   "The sentences of which it is composed",
+   "The letters of its first word",
+   "Its marks of punctuation",
+   "Its adjectives"
+  ],
+  "hint": "They are its big parts.",
+  "reteach": "The sentences of which it is composed."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "How can a compound sentence containing common parts be changed to a simple sentence?",
+  "options": [
+   "By uniting the parts not common and using the common parts but once",
+   "By repeating the common parts twice",
+   "By leaving out both subjects",
+   "By changing it into a question"
+  ],
+  "hint": "Tom ran, and Sam ran.",
+  "reteach": "By uniting the parts not common and using the common parts but once."
+ }
+],
+ "32": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a complex sentence?",
+  "options": [
+   "One in which some element contains a subject and a predicate",
+   "One which has only one word in each element",
+   "One made of interjections",
+   "One which has no subject"
+  ],
+  "hint": "When it rained, we stayed in.",
+  "reteach": "One in which some element contains a subject and a predicate."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is a principal clause?",
+  "options": [
+   "One which makes complete sense when separated from the rest of the sentence",
+   "One which makes no sense when separated",
+   "One which begins with because",
+   "One which has no verb"
+  ],
+  "hint": "We stayed in.",
+  "reteach": "One which makes complete sense when separated from the rest of the sentence."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is a subordinate clause?",
+  "options": [
+   "One which does not make complete sense when separated from the rest of the sentence",
+   "One which makes complete sense alone",
+   "One which is always first",
+   "One which is a single noun"
+  ],
+  "hint": "When it rained...",
+  "reteach": "One which does not make complete sense when separated from the rest of the sentence."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "Into what five classes may clauses be divided?",
+  "options": [
+   "Subject, predicate, objective, adjective, and adverbial",
+   "Time, place, cause, manner, and degree",
+   "Masculine, feminine, common, neuter, and plural",
+   "Indicative, past, future, active, and passive"
+  ],
+  "hint": "They are named after the elements of a sentence.",
+  "reteach": "Subject, predicate, objective, adjective, and adverbial."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "How may complex sentences be reduced?",
+  "options": [
+   "By using single words or phrases instead of subordinate propositions",
+   "By adding more clauses",
+   "By removing the subject",
+   "By changing every noun to a pronoun"
+  ],
+  "hint": "A man who is wealthy = a wealthy man.",
+  "reteach": "By using single words or phrases instead of subordinate propositions."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "How may simple sentences be enlarged?",
+  "options": [
+   "By using subordinate propositions instead of single words or phrases",
+   "By removing all the modifiers",
+   "By writing them in capitals",
+   "By taking out the verb"
+  ],
+  "hint": "At sunrise = when the sun rose.",
+  "reteach": "By using subordinate propositions instead of single words or phrases."
+ }
+],
+ "33": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is an interjection?",
+  "options": [
+   "A word used to denote some sudden or strong emotion",
+   "A word used to connect clauses",
+   "A word used instead of a noun",
+   "A word used to modify a verb"
+  ],
+  "hint": "Alas! Hurrah!",
+  "reteach": "A word used to denote some sudden or strong emotion."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What should usually be placed after an interjection?",
+  "options": [
+   "An exclamation point",
+   "An apostrophe",
+   "A semicolon",
+   "A hyphen"
+  ],
+  "hint": "Hurrah...",
+  "reteach": "An exclamation point."
+ }
+],
+ "34": [
+ {
+  "part": "Workbook Q1",
+  "q": "What belong to nouns?",
+  "options": [
+   "Gender, person, number, and case",
+   "Voice, mode, and tense",
+   "Color, size, and price",
+   "Rhyme and meter"
+  ],
+  "hint": "They are called the properties of the noun.",
+  "reteach": "Gender, person, number, and case."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is gender?",
+  "options": [
+   "A distinction of nouns or pronouns with regard to sex",
+   "A distinction of verbs with regard to time",
+   "A distinction of nouns with regard to size",
+   "A distinction of words with regard to spelling"
+  ],
+  "hint": "King, queen.",
+  "reteach": "A distinction of nouns or pronouns with regard to sex."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "How many genders are there?",
+  "options": [
+   "Four: masculine, feminine, common, and neuter",
+   "Two: singular and plural",
+   "Three: first, second, and third",
+   "Five: time, place, cause, manner, and degree"
+  ],
+  "hint": "Do not forget parent and stone.",
+  "reteach": "Four: masculine, feminine, common, and neuter."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is the masculine gender?",
+  "options": [
+   "It denotes males",
+   "It denotes females",
+   "It denotes either males or females",
+   "It denotes neither"
+  ],
+  "hint": "Boy.",
+  "reteach": "It denotes males."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What is the feminine gender?",
+  "options": [
+   "It denotes females",
+   "It denotes males",
+   "It denotes either males or females",
+   "It denotes neither"
+  ],
+  "hint": "Girl.",
+  "reteach": "It denotes females."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What is the common gender?",
+  "options": [
+   "It denotes either males or females",
+   "It denotes only males",
+   "It denotes only females",
+   "It denotes neither males nor females"
+  ],
+  "hint": "Parent.",
+  "reteach": "It denotes either males or females."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "What is the neuter gender?",
+  "options": [
+   "It denotes neither males nor females",
+   "It denotes only males",
+   "It denotes only females",
+   "It denotes either males or females"
+  ],
+  "hint": "House.",
+  "reteach": "It denotes neither males nor females."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "How many ways are there of distinguishing the masculine and feminine genders? Give them.",
+  "options": [
+   "Three: different words, different terminations, and joining a distinguishing word",
+   "One: by adding s",
+   "Two: by capitals and by commas",
+   "Four: by tense, mode, voice, and case"
+  ],
+  "hint": "Father and mother, actor and actress, he-bear and she-bear.",
+  "reteach": "Three: different words, different terminations, and joining a distinguishing word."
+ }
+],
+ "35": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is person?",
+  "options": [
+   "The property of a noun or pronoun which distinguishes the speaker, the person spoken to, and the person or object spoken of",
+   "The property of a noun which distinguishes one from more than one",
+   "The property of a verb which shows time",
+   "The property of an adjective which shows degree"
+  ],
+  "hint": "Think of I, you, he.",
+  "reteach": "The property of a noun or pronoun which distinguishes the speaker, the person spoken to, and the person or object spoken of."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "How many persons are there? Define them.",
+  "options": [
+   "Three: first, the speaker; second, the person addressed; third, the person or object spoken of",
+   "Two: singular and plural",
+   "Four: masculine, feminine, common, and neuter",
+   "Three: past, present, and future"
+  ],
+  "hint": "I, you, he.",
+  "reteach": "Three: first, the speaker; second, the person addressed; third, the person or object spoken of."
+ }
+],
+ "36": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is number?",
+  "options": [
+   "The property of a noun or pronoun which distinguishes one from more than one",
+   "The property of a noun which shows ownership",
+   "The property of a verb which shows time",
+   "The count of letters in a word"
+  ],
+  "hint": "Cat, cats.",
+  "reteach": "The property of a noun or pronoun which distinguishes one from more than one."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "How many numbers are there?",
+  "options": [
+   "Two: singular and plural",
+   "Three: first, second, and third",
+   "Four: nominative, possessive, objective, and absolute",
+   "Six"
+  ],
+  "hint": "One cat, two cats.",
+  "reteach": "Two: singular and plural."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is the singular number?",
+  "options": [
+   "It denotes but one object",
+   "It denotes more than one object",
+   "It denotes no object",
+   "It denotes the speaker"
+  ],
+  "hint": "Book.",
+  "reteach": "It denotes but one object."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is the plural number?",
+  "options": [
+   "It denotes more than one object",
+   "It denotes but one object",
+   "It denotes an action",
+   "It denotes the person addressed"
+  ],
+  "hint": "Books.",
+  "reteach": "It denotes more than one object."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "Repeat the rules for the formation of the plural.",
+  "options": [
+   "Add s or es; y after a consonant becomes ies; some f or fe become ves; some are irregular or alike in both numbers",
+   "Always add s and nothing else",
+   "Always double the last letter",
+   "Always add ing to the singular"
+  ],
+  "hint": "Think of book, box, city, knife, ox, sheep.",
+  "reteach": "Add s or es; y after a consonant becomes ies; some f or fe become ves; some are irregular or alike in both numbers."
+ }
+],
+ "37": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is case?",
+  "options": [
+   "The relation of a noun or a pronoun to other words",
+   "The size of the first letter",
+   "The time of an action",
+   "The degree of a quality"
+  ],
+  "hint": "Peter threw the ball: what is each noun doing?",
+  "reteach": "The relation of a noun or a pronoun to other words."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "How many cases are there?",
+  "options": [
+   "Four: nominative, possessive, objective, and absolute",
+   "Two: singular and plural",
+   "Three: first, second, and third",
+   "Five: time, place, cause, manner, and degree"
+  ],
+  "hint": "Harvey adds one for direct address.",
+  "reteach": "Four: nominative, possessive, objective, and absolute."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is the nominative case?",
+  "options": [
+   "The use of a noun or pronoun as the subject or the predicate of a proposition",
+   "The use of a noun to denote ownership",
+   "The use of a noun as the object of a preposition",
+   "The use of a noun to show feeling only"
+  ],
+  "hint": "Boys skate.",
+  "reteach": "The use of a noun or pronoun as the subject or the predicate of a proposition."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is the possessive case?",
+  "options": [
+   "The use of a noun or pronoun to denote ownership, authorship, origin, or kind",
+   "The use of a noun as the subject",
+   "The use of a noun in direct address",
+   "The use of a noun as the object of a verb"
+  ],
+  "hint": "John's hat.",
+  "reteach": "The use of a noun or pronoun to denote ownership, authorship, origin, or kind."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What is the objective case?",
+  "options": [
+   "The use of a noun or pronoun as the object of a transitive verb in the active voice, or of a preposition",
+   "The use of a noun as the subject",
+   "The use of a noun to denote ownership",
+   "The use of a noun independent of any word"
+  ],
+  "hint": "Peter threw the ball.",
+  "reteach": "The use of a noun or pronoun as the object of a transitive verb in the active voice, or of a preposition."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What is the absolute case?",
+  "options": [
+   "The use of a noun or pronoun independent of any governing word",
+   "The use of a noun as the object of a preposition",
+   "The use of a noun to denote ownership",
+   "The use of a noun as the subject of a verb"
+  ],
+  "hint": "Soldiers, attention!",
+  "reteach": "The use of a noun or pronoun independent of any governing word."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "How is the possessive case singular formed?",
+  "options": [
+   "The letter s follows the apostrophe, with the apostrophe alone after a few words",
+   "By adding es with no apostrophe",
+   "By placing the before the noun",
+   "By putting a comma before s"
+  ],
+  "hint": "John's; for Jesus' sake.",
+  "reteach": "The letter s follows the apostrophe, with the apostrophe alone after a few words."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "How is the possessive case plural formed?",
+  "options": [
+   "Apostrophe alone if the plural ends with s; usually 's if it does not",
+   "Always by adding ss",
+   "Always with no apostrophe",
+   "Always with a hyphen"
+  ],
+  "hint": "Ladies', men's.",
+  "reteach": "Apostrophe alone if the plural ends with s; usually 's if it does not."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "In how many ways may a noun be in the absolute case? Give examples.",
+  "options": [
+   "Five: direct address, exclamation, pleonasm, with a participle, and by position",
+   "One: as the subject",
+   "Two: as singular and as plural",
+   "Three: as first, second, and third person"
+  ],
+  "hint": "James, bring me a book. The sun being risen.",
+  "reteach": "Five: direct address, exclamation, pleonasm, with a participle, and by position."
+ },
+ {
+  "part": "Workbook Q10",
+  "q": "What is declension?",
+  "options": [
+   "The variation of a noun to denote number and case",
+   "The variation of a verb to denote time",
+   "The variation of an adjective to denote degree",
+   "The separation of a sentence into elements"
+  ],
+  "hint": "Boy, boy's, boys, boys'.",
+  "reteach": "The variation of a noun to denote number and case."
+ },
+ {
+  "part": "Workbook Q11",
+  "q": "Decline boy, girl, farmer.",
+  "options": [
+   "boy, boy's, boy; girl, girl's, girl; farmer, farmer's, farmer (plurals boys, girls, farmers)",
+   "boy, boyer, boyest; girl, girler, girlest; farmer, farmered",
+   "I boy, you girl, he farmer",
+   "boy, boyed, boying; girl, girled, girling"
+  ],
+  "hint": "Nominative, possessive, objective.",
+  "reteach": "boy, boy's, boy; girl, girl's, girl; farmer, farmer's, farmer (plurals boys, girls, farmers)."
+ }
+],
+ "38": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a pronoun?",
+  "options": [
+   "A word used instead of a noun",
+   "A word used to modify a verb",
+   "A word used to connect clauses",
+   "A word used to show relation"
+  ],
+  "hint": "He, she, it.",
+  "reteach": "A word used instead of a noun."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is a personal pronoun?",
+  "options": [
+   "One which represents a noun and shows by its form whether it is of the first, second, or third person",
+   "One which only joins clauses",
+   "One which only asks questions",
+   "One which compares qualities"
+  ],
+  "hint": "I, you, he.",
+  "reteach": "One which represents a noun and shows by its form whether it is of the first, second, or third person."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What are the simple personal pronouns?",
+  "options": [
+   "I, thou, he, she, and it, with their declined forms",
+   "Myself, yourself, and themselves only",
+   "Who, which, what, and that",
+   "Each, every, either, and neither"
+  ],
+  "hint": "The shortest ones, without self.",
+  "reteach": "I, thou, he, she, and it, with their declined forms."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What are the compound personal pronouns?",
+  "options": [
+   "Those formed by adding self or selves to some form of the simple personals",
+   "Those formed by adding ing",
+   "Those formed by joining two verbs",
+   "Those formed by adding an apostrophe"
+  ],
+  "hint": "Myself, themselves.",
+  "reteach": "Those formed by adding self or selves to some form of the simple personals."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What does you represent?",
+  "options": [
+   "Both singular and plural nouns",
+   "Only singular nouns",
+   "Only plural nouns",
+   "Only things without life"
+  ],
+  "hint": "You, John. You, boys.",
+  "reteach": "Both singular and plural nouns."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "How is we used?",
+  "options": [
+   "In place of I, in editorials, royal proclamations, etc.",
+   "In place of it, for animals",
+   "Only in questions",
+   "In place of thou, in prayers"
+  ],
+  "hint": "A king writes: We command.",
+  "reteach": "In place of I, in editorials, royal proclamations, etc."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "How is it sometimes used?",
+  "options": [
+   "Without reference to any particular antecedent, as in It thunders",
+   "Only for persons who are present",
+   "Only as a conjunction",
+   "Only to show ownership of many"
+  ],
+  "hint": "It thunders: what thunders?",
+  "reteach": "Without reference to any particular antecedent, as in It thunders."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "Give examples of the use of these pronouns.",
+  "options": [
+   "I write. You read. They study.",
+   "Run fast. Very good.",
+   "In the house. On the hill.",
+   "Alas! Hurrah!"
+  ],
+  "hint": "Look for pronouns as subjects.",
+  "reteach": "I write. You read. They study."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "When pronouns of different persons are used, how should they be arranged?",
+  "options": [
+   "The second before the third, and the third before the first: you, he, and I",
+   "The first before all the others: I, you, and he",
+   "In alphabetical order: he, I, and you",
+   "The third before the second: he, you, and I"
+  ],
+  "hint": "Courtesy puts yourself last.",
+  "reteach": "The second before the third, and the third before the first: you, he, and I."
+ },
+ {
+  "part": "Workbook Q10",
+  "q": "Decline the personal pronouns.",
+  "options": [
+   "I, my or mine, me; thou, thy or thine, thee; he, his, him; she, her, her; it, its, it",
+   "I, me, myselfer; he, her, its",
+   "I, am, was; he, is, was; they, are, were",
+   "Me, meer, meest; him, himmer, himmest"
+  ],
+  "hint": "Nominative, possessive, objective.",
+  "reteach": "I, my or mine, me; thou, thy or thine, thee; he, his, him; she, her, her; it, its, it."
+ },
+ {
+  "part": "Workbook Q11",
+  "q": "Repeat the order of parsing personal pronouns.",
+  "options": [
+   "Pronoun and why; personal and why; antecedent; gender, person, number; decline it; case and why",
+   "Verb and why; tense; mode; voice",
+   "Adjective and why; compare it; what it modifies",
+   "Case first and nothing else"
+  ],
+  "hint": "Begin by saying what part of speech it is.",
+  "reteach": "Pronoun and why; personal and why; antecedent; gender, person, number; decline it; case and why."
+ }
+],
+ "39": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a possessive pronoun?",
+  "options": [
+   "A word used to represent both the possessor and the thing possessed",
+   "A word used to ask who owns something",
+   "A word used to join an owner to a verb",
+   "A word used to describe a color"
+  ],
+  "hint": "That book is his.",
+  "reteach": "A word used to represent both the possessor and the thing possessed."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Name the possessive pronouns.",
+  "options": [
+   "Mine, thine, his, hers, ours, yours, theirs",
+   "I, thou, he, she, it",
+   "Who, whose, whom, which, what",
+   "This, that, these, those"
+  ],
+  "hint": "They stand alone, without the noun.",
+  "reteach": "Mine, thine, his, hers, ours, yours, theirs."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "How is emphatic distinction denoted?",
+  "options": [
+   "By using own: my own, his own, our own",
+   "By using an exclamation point only",
+   "By writing the word twice",
+   "By adding est"
+  ],
+  "hint": "This hat is my ___.",
+  "reteach": "By using own: my own, his own, our own."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "Repeat the order of parsing possessive pronouns.",
+  "options": [
+   "Pronoun and why; possessive and why; antecedent; gender, person and why; case and why",
+   "Verb and why; tense; mode",
+   "Preposition and why; what relation it shows",
+   "Conjunction and why; what it connects"
+  ],
+  "hint": "Begin by saying what part of speech it is.",
+  "reteach": "Pronoun and why; possessive and why; antecedent; gender, person and why; case and why."
+ }
+],
+ "40": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a relative pronoun?",
+  "options": [
+   "A word which represents a preceding word or expression and joins to it a modifying clause",
+   "A word which shows strong emotion",
+   "A word which shows the relation of its object to another word",
+   "A word which compares qualities"
+  ],
+  "hint": "The man that findeth wisdom.",
+  "reteach": "A word which represents a preceding word or expression and joins to it a modifying clause."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What are the simple relatives?",
+  "options": [
+   "Who, which, what, and that",
+   "Whoever, whichever, and whatever",
+   "I, thou, he, and she",
+   "Each, every, either, and neither"
+  ],
+  "hint": "The short ones, without ever.",
+  "reteach": "Who, which, what, and that."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What are the compound relatives?",
+  "options": [
+   "Whoever, whoso, whosoever, whichever, whichsoever, whatever, and whatsoever",
+   "Myself, yourself, and themselves",
+   "And, but, or, and nor",
+   "Mine, yours, and theirs"
+  ],
+  "hint": "They have suffixes.",
+  "reteach": "Whoever, whoso, whosoever, whichever, whichsoever, whatever, and whatsoever."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What are double relatives?",
+  "options": [
+   "Relatives which comprise in themselves both antecedent and relative",
+   "Relatives which are written twice",
+   "Relatives which have two plurals",
+   "Relatives which only ask questions"
+  ],
+  "hint": "I remember what you said.",
+  "reteach": "Relatives which comprise in themselves both antecedent and relative."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "To what is what equivalent?",
+  "options": [
+   "That which",
+   "He who",
+   "Any person who",
+   "There where"
+  ],
+  "hint": "I got what I desired.",
+  "reteach": "That which."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "To what is whatever equivalent? Whoever? Whichever?",
+  "options": [
+   "Whatever = that which; whoever = he who; whichever = any which",
+   "All three = that where",
+   "Whatever = he who; whoever = that which; whichever = there",
+   "All three = mine"
+  ],
+  "hint": "Whoever speaks of a person.",
+  "reteach": "Whatever = that which; whoever = he who; whichever = any which."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "To what are whoso and whosoever equivalent?",
+  "options": [
+   "He who",
+   "That which",
+   "Any which",
+   "There where"
+  ],
+  "hint": "They speak of a person.",
+  "reteach": "He who."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "Decline who and which.",
+  "options": [
+   "who, whose, whom; which, whose, which",
+   "who, whoer, whoest; which, whicher, whichest",
+   "who, what, where; which, when, why",
+   "who, whos, whoed; which, whiches, whiched"
+  ],
+  "hint": "Nominative, possessive, objective.",
+  "reteach": "who, whose, whom; which, whose, which."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "Repeat the order of parsing a relative pronoun.",
+  "options": [
+   "Pronoun and why; relative and why; antecedent; gender, person, number; decline it; case and rule",
+   "Verb; tense; mode; voice",
+   "Adverb; compare it; what it modifies",
+   "Interjection and rule"
+  ],
+  "hint": "Begin by saying what part of speech it is.",
+  "reteach": "Pronoun and why; relative and why; antecedent; gender, person, number; decline it; case and rule."
+ }
+],
+ "41": [
+ {
+  "part": "Workbook Q1",
+  "q": "What are the interrogative pronouns?",
+  "options": [
+   "Who, which, and what, when used in asking questions",
+   "Mine, thine, and theirs",
+   "This, that, and those",
+   "Myself, himself, and herself"
+  ],
+  "hint": "Who spoke?",
+  "reteach": "Who, which, and what, when used in asking questions."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is the subsequent of an interrogative?",
+  "options": [
+   "That part of the answer which it represents",
+   "The word which comes before the question",
+   "The question mark",
+   "The verb of the question"
+  ],
+  "hint": "Who built the ark? Noah.",
+  "reteach": "That part of the answer which it represents."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "With what must an interrogative agree in gender, person, and number?",
+  "options": [
+   "With its subsequent",
+   "With its verb's tense",
+   "With the first adjective",
+   "With the preposition"
+  ],
+  "hint": "It is found in the answer.",
+  "reteach": "With its subsequent."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "Repeat the order of parsing an interrogative.",
+  "options": [
+   "Pronoun and why; interrogative and why; subsequent if expressed; gender, person, number; decline it; case and rule",
+   "Verb; tense; mode; voice",
+   "Conjunction; what it connects",
+   "Adjective; compare it; degree"
+  ],
+  "hint": "Begin by saying what part of speech it is.",
+  "reteach": "Pronoun and why; interrogative and why; subsequent if expressed; gender, person, number; decline it; case and rule."
+ }
+],
+ "42": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is false syntax?",
+  "options": [
+   "Any violation of the laws of good usage in words or in the construction of sentences",
+   "Any sentence which is very long",
+   "Any word taken from Latin",
+   "Any sentence with a question mark"
+  ],
+  "hint": "I and he went skating.",
+  "reteach": "Any violation of the laws of good usage in words or in the construction of sentences."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Repeat the cautions.",
+  "options": [
+   "Do not omit the subject; do not use who as an object; second person before third and third before first; do not repeat the subject with a pronoun; do not mix kinds of pronouns",
+   "Always begin with I; always repeat the subject; always use who",
+   "Never use pronouns; never use questions",
+   "Always put the verb first; never use capitals"
+  ],
+  "hint": "Think of Mr. Sellogg he has bought our farm.",
+  "reteach": "Do not omit the subject; do not use who as an object; second person before third and third before first; do not repeat the subject with a pronoun; do not mix kinds of pronouns."
+ }
+],
+ "43": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is comparison?",
+  "options": [
+   "A variation of the adjective to express different degrees of quality",
+   "A variation of the verb to express time",
+   "A variation of the noun to express ownership",
+   "A joining of two sentences"
+  ],
+  "hint": "Rich, richer, richest.",
+  "reteach": "A variation of the adjective to express different degrees of quality."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "How many degrees of comparison are there?",
+  "options": [
+   "Three: positive, comparative, and superlative",
+   "Two: singular and plural",
+   "Four: nominative, possessive, objective, and absolute",
+   "Six"
+  ],
+  "hint": "Rich, richer, richest.",
+  "reteach": "Three: positive, comparative, and superlative."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What does the positive degree express?",
+  "options": [
+   "The simple quality, or an equal degree of the quality",
+   "The highest degree of the quality",
+   "A higher degree in one of two objects",
+   "The number of objects"
+  ],
+  "hint": "Rich.",
+  "reteach": "The simple quality, or an equal degree of the quality."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What does the comparative express?",
+  "options": [
+   "A higher or lower degree of the quality in one of two objects",
+   "The simple quality",
+   "The highest degree among more than two objects",
+   "Ownership"
+  ],
+  "hint": "Richer.",
+  "reteach": "A higher or lower degree of the quality in one of two objects."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What does the superlative express?",
+  "options": [
+   "The highest or lowest degree of the quality in one of more than two objects",
+   "The simple quality",
+   "A higher degree in one of two objects",
+   "An equal degree only"
+  ],
+  "hint": "Richest.",
+  "reteach": "The highest or lowest degree of the quality in one of more than two objects."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "How are the comparative and superlative degrees formed?",
+  "options": [
+   "Short adjectives add r or er, st or est; longer ones take more or less, most or least",
+   "All adjectives add ing and ed",
+   "All adjectives add ly",
+   "All adjectives add s and es"
+  ],
+  "hint": "Tall, taller; beautiful, more beautiful.",
+  "reteach": "Short adjectives add r or er, st or est; longer ones take more or less, most or least."
+ }
+],
+ "44": [
+ {
+  "part": "Workbook Q1",
+  "q": "Define pronominal adjectives.",
+  "options": [
+   "Definitives, most of which may, without the article, represent a noun understood",
+   "Adjectives which tell a color",
+   "Adjectives made from verbs",
+   "Adjectives which show strong feeling"
+  ],
+  "hint": "Some are left.",
+  "reteach": "Definitives, most of which may, without the article, represent a noun understood."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Name the principal demonstratives.",
+  "options": [
+   "This, that, these, those, former, latter, both, same, yon, yonder",
+   "Each, every, either, neither",
+   "All, any, few, many, several",
+   "Two, second, twofold"
+  ],
+  "hint": "They point out.",
+  "reteach": "This, that, these, those, former, latter, both, same, yon, yonder."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Name the distributives.",
+  "options": [
+   "Each, every, either, neither",
+   "This, that, these, those",
+   "Some, several, sundry, divers",
+   "First, second, third"
+  ],
+  "hint": "They take objects one by one.",
+  "reteach": "Each, every, either, neither."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "Name the indefinites.",
+  "options": [
+   "All, any, another, few, many, much, none, one, other, several, some, etc.",
+   "This, that, these, those",
+   "Each, every, either, neither",
+   "Two, four, a thousand"
+  ],
+  "hint": "They do not point to a definite one.",
+  "reteach": "All, any, another, few, many, much, none, one, other, several, some, etc."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What phrases may be regarded as pronominals?",
+  "options": [
+   "Such a, many a, what a, but a, only a",
+   "In vain, on high",
+   "As if, as though",
+   "Hand in hand, no more"
+  ],
+  "hint": "Many a time.",
+  "reteach": "Such a, many a, what a, but a, only a."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What pronominals can be compared?",
+  "options": [
+   "Some, as few, fewer, fewest; much, more, most",
+   "None of them at all",
+   "Only this and that",
+   "Only each and every"
+  ],
+  "hint": "Few...",
+  "reteach": "Some, as few, fewer, fewest; much, more, most."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "What are numeral adjectives?",
+  "options": [
+   "Definitives which denote number and order definitely",
+   "Adjectives which tell a quality",
+   "Adjectives which point out without number",
+   "Adverbs of degree"
+  ],
+  "hint": "Two, fourth, fourfold.",
+  "reteach": "Definitives which denote number and order definitely."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "Name and define the three classes of numeral adjectives.",
+  "options": [
+   "Cardinals tell how many; ordinals tell the position; multiplicatives tell how many fold",
+   "Positive, comparative, and superlative",
+   "Demonstratives, distributives, and indefinites",
+   "Masculine, feminine, and neuter"
+  ],
+  "hint": "Three, third, threefold.",
+  "reteach": "Cardinals tell how many; ordinals tell the position; multiplicatives tell how many fold."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "Repeat the order of parsing an adjective.",
+  "options": [
+   "Adjective and why; descriptive or definitive; compare it; degree; what it modifies and rule",
+   "Verb; voice; mode; tense",
+   "Pronoun; antecedent; decline it",
+   "Preposition; relation; rule"
+  ],
+  "hint": "Begin by saying what part of speech it is.",
+  "reteach": "Adjective and why; descriptive or definitive; compare it; degree; what it modifies and rule."
+ }
+],
+ "45": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is an adjective?",
+  "options": [
+   "A word used to describe or define a noun",
+   "A word used to modify a verb",
+   "A word used instead of a noun",
+   "A word used to connect clauses"
+  ],
+  "hint": "A red rose.",
+  "reteach": "A word used to describe or define a noun."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is a descriptive adjective?",
+  "options": [
+   "One which describes a noun by expressing some quality belonging to it",
+   "One which only denotes number",
+   "One which only points out",
+   "One which takes the place of a noun"
+  ],
+  "hint": "Good, white.",
+  "reteach": "One which describes a noun by expressing some quality belonging to it."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is comparison?",
+  "options": [
+   "A variation of the adjective to express different degrees of quality",
+   "A variation of the noun to denote case",
+   "A variation of the verb to denote voice",
+   "The joining of two adjectives"
+  ],
+  "hint": "Rich, richer, richest.",
+  "reteach": "A variation of the adjective to express different degrees of quality."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is a definitive adjective?",
+  "options": [
+   "One which limits or defines a noun without expressing any of its qualities",
+   "One which expresses a quality",
+   "One which expresses action",
+   "One which shows feeling"
+  ],
+  "hint": "This, few.",
+  "reteach": "One which limits or defines a noun without expressing any of its qualities."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What are pronominal adjectives?",
+  "options": [
+   "Definitives, most of which may, without the article, represent a noun understood",
+   "Adjectives made from proper nouns",
+   "Adjectives which tell color",
+   "Adjectives which cannot be written alone"
+  ],
+  "hint": "Several came.",
+  "reteach": "Definitives, most of which may, without the article, represent a noun understood."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What are numeral adjectives?",
+  "options": [
+   "Definitives which denote number and order definitely",
+   "Adjectives which express quality",
+   "Words which ask how much",
+   "Words which show ownership"
+  ],
+  "hint": "Two, second.",
+  "reteach": "Definitives which denote number and order definitely."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "What are cardinals?",
+  "options": [
+   "Numerals which denote the number of objects",
+   "Numerals which mark the position in a series",
+   "Numerals which denote how many fold",
+   "Words which point out"
+  ],
+  "hint": "Two, four.",
+  "reteach": "Numerals which denote the number of objects."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "What are ordinals?",
+  "options": [
+   "Numerals which mark the position of an object in a series",
+   "Numerals which denote the number of objects",
+   "Numerals which denote how many fold",
+   "Words which compare"
+  ],
+  "hint": "Second, fourth.",
+  "reteach": "Numerals which mark the position of an object in a series."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "What are multiplicatives?",
+  "options": [
+   "Numerals which denote how many fold",
+   "Numerals which mark the position in a series",
+   "Numerals which only count",
+   "Words which divide a sentence"
+  ],
+  "hint": "Twofold.",
+  "reteach": "Numerals which denote how many fold."
+ },
+ {
+  "part": "Workbook Q10",
+  "q": "Repeat the cautions on page 102.",
+  "options": [
+   "No double comparatives; omit the article before a title; ordinals before cardinals; plural adjectives with plural nouns, singular with singular",
+   "Always double the comparative; always put an article before a title",
+   "Put cardinals first; mix singular and plural",
+   "Never compare adjectives; never use numbers"
+  ],
+  "hint": "Think of the four first houses.",
+  "reteach": "No double comparatives; omit the article before a title; ordinals before cardinals; plural adjectives with plural nouns, singular with singular."
+ }
+],
+ "46": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a verb?",
+  "options": [
+   "A word which expresses action, being, or state",
+   "A word which is a name",
+   "A word which describes a noun",
+   "A word which shows relation"
+  ],
+  "hint": "George writes.",
+  "reteach": "A word which expresses action, being, or state."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is a transitive verb?",
+  "options": [
+   "One which requires an object to complete its meaning",
+   "One which needs no object",
+   "One which only joins predicate and subject",
+   "One which lacks principal parts"
+  ],
+  "hint": "Columbus discovered America.",
+  "reteach": "One which requires an object to complete its meaning."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is an intransitive verb?",
+  "options": [
+   "One which does not require an object to complete its meaning",
+   "One which requires an object",
+   "One which is always passive",
+   "One which has no subject"
+  ],
+  "hint": "Horses run.",
+  "reteach": "One which does not require an object to complete its meaning."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is a copulative verb?",
+  "options": [
+   "One used to join a predicate to a subject and make an assertion",
+   "One which requires an object",
+   "One which gives commands only",
+   "One which asks questions only"
+  ],
+  "hint": "Lambs are playful.",
+  "reteach": "One used to join a predicate to a subject and make an assertion."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What is a participle?",
+  "options": [
+   "A word derived from a verb, partaking of the properties of a verb and of an adjective or a noun",
+   "A word which connects clauses",
+   "A word which shows emotion",
+   "A word used instead of a noun"
+  ],
+  "hint": "The praying monk.",
+  "reteach": "A word derived from a verb, partaking of the properties of a verb and of an adjective or a noun."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What is the present participle? How does it always end?",
+  "options": [
+   "It denotes continuance, and it ends in ing",
+   "It denotes completion, and it ends in ed",
+   "It denotes ownership, and it ends in s",
+   "It denotes degree, and it ends in est"
+  ],
+  "hint": "Loving.",
+  "reteach": "It denotes continuance, and it ends in ing."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "What is the perfect participle? How does it usually end?",
+  "options": [
+   "It denotes completion, and it usually ends in d or ed, frequently in n, en, or t",
+   "It denotes continuance, and it ends in ing",
+   "It denotes manner, and it ends in ly",
+   "It denotes number, and it ends in s"
+  ],
+  "hint": "Loved, written.",
+  "reteach": "It denotes completion, and it usually ends in d or ed, frequently in n, en, or t."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "What is the compound participle? How is it formed?",
+  "options": [
+   "It denotes completion at or before the time of the principal verb, formed with having or having been",
+   "It denotes future action, formed with shall",
+   "It denotes a command, formed with let",
+   "It denotes doubt, formed with if"
+  ],
+  "hint": "Having learned.",
+  "reteach": "It denotes completion at or before the time of the principal verb, formed with having or having been."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "What belong to verbs?",
+  "options": [
+   "Voice, mode, tense, number, and person",
+   "Gender, person, number, and case",
+   "Positive, comparative, and superlative",
+   "Subject, copula, and comma"
+  ],
+  "hint": "Do not confuse them with the properties of the noun.",
+  "reteach": "Voice, mode, tense, number, and person."
+ },
+ {
+  "part": "Workbook Q10",
+  "q": "What is voice?",
+  "options": [
+   "The form of the transitive verb which shows whether the subject acts or is acted upon",
+   "The form of the verb which shows time",
+   "The form of the noun which shows number",
+   "The loudness of the reader"
+  ],
+  "hint": "The boy wrote. The letter was written.",
+  "reteach": "The form of the transitive verb which shows whether the subject acts or is acted upon."
+ },
+ {
+  "part": "Workbook Q11",
+  "q": "How many voices have transitive verbs?",
+  "options": [
+   "Two: active and passive",
+   "Three: past, present, and future",
+   "Five",
+   "Six"
+  ],
+  "hint": "One acts, one receives.",
+  "reteach": "Two: active and passive."
+ },
+ {
+  "part": "Workbook Q12",
+  "q": "What is the active voice?",
+  "options": [
+   "It represents the subject as acting upon an object",
+   "It represents the subject as being acted upon",
+   "It represents the action as doubtful",
+   "It represents a command"
+  ],
+  "hint": "The boy wrote a letter.",
+  "reteach": "It represents the subject as acting upon an object."
+ },
+ {
+  "part": "Workbook Q13",
+  "q": "What is the passive voice?",
+  "options": [
+   "It represents the subject as being acted upon",
+   "It represents the subject as acting upon an object",
+   "It represents the action as future",
+   "It represents ownership"
+  ],
+  "hint": "The letter was written.",
+  "reteach": "It represents the subject as being acted upon."
+ },
+ {
+  "part": "Workbook Q14",
+  "q": "How is the passive voice formed?",
+  "options": [
+   "By prefixing some form of the verb to be to the perfect participle of a transitive verb",
+   "By adding ing to the noun",
+   "By putting do before the verb",
+   "By removing the subject and the verb"
+  ],
+  "hint": "Was written.",
+  "reteach": "By prefixing some form of the verb to be to the perfect participle of a transitive verb."
+ },
+ {
+  "part": "Workbook Q15",
+  "q": "How is a verb in the active voice changed into the passive? Give examples.",
+  "options": [
+   "The direct object becomes the subject: The mouse was caught by the cat",
+   "The subject becomes an adverb: The cat catchingly",
+   "The verb becomes a noun: The catch",
+   "Nothing changes: The cat caught the mouse"
+  ],
+  "hint": "Start with The mouse.",
+  "reteach": "The direct object becomes the subject: The mouse was caught by the cat."
+ }
+],
+ "47": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is mode?",
+  "options": [
+   "The manner in which the action, being, or state is expressed",
+   "The time of an action",
+   "The person who speaks",
+   "The number of the subject"
+  ],
+  "hint": "Fire burns. Go.",
+  "reteach": "The manner in which the action, being, or state is expressed."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "How many modes are there? Name them.",
+  "options": [
+   "Five: indicative, subjunctive, potential, imperative, and infinitive",
+   "Two: active and passive",
+   "Three: positive, comparative, and superlative",
+   "Six: present, past, future and their perfects"
+  ],
+  "hint": "Do not mix them with the tenses.",
+  "reteach": "Five: indicative, subjunctive, potential, imperative, and infinitive."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is the indicative mode?",
+  "options": [
+   "It asserts a thing as a fact, or as actually existing",
+   "It asserts a thing as doubtful",
+   "It expresses a command",
+   "It expresses action without affirming it"
+  ],
+  "hint": "Fire burns.",
+  "reteach": "It asserts a thing as a fact, or as actually existing."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is the subjunctive mode?",
+  "options": [
+   "It asserts a thing as doubtful, as a supposition, or denies the fact supposed",
+   "It asserts a thing as a plain fact",
+   "It expresses permission only",
+   "It names an object"
+  ],
+  "hint": "If this be true.",
+  "reteach": "It asserts a thing as doubtful, as a supposition, or denies the fact supposed."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What is the potential mode?",
+  "options": [
+   "It asserts the power, necessity, liberty, duty, or liability of acting or being",
+   "It asserts a plain fact only",
+   "It gives a command",
+   "It joins two clauses"
+  ],
+  "hint": "He can talk.",
+  "reteach": "It asserts the power, necessity, liberty, duty, or liability of acting or being."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What are the signs of the potential mode?",
+  "options": [
+   "May, can, must, might, could, would, and should",
+   "To and for",
+   "If and unless",
+   "Shall have and will have"
+  ],
+  "hint": "He can swim.",
+  "reteach": "May, can, must, might, could, would, and should."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "What is the imperative mode?",
+  "options": [
+   "It expresses a command, an exhortation, an entreaty, or a permission",
+   "It expresses a doubt",
+   "It states a fact",
+   "It names a quality"
+  ],
+  "hint": "Go.",
+  "reteach": "It expresses a command, an exhortation, an entreaty, or a permission."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "What is the infinitive mode?",
+  "options": [
+   "It expresses the action, being, or state without affirming it",
+   "It affirms a fact",
+   "It gives a command",
+   "It asks a question"
+  ],
+  "hint": "To go.",
+  "reteach": "It expresses the action, being, or state without affirming it."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "What is the sign of the infinitive mode?",
+  "options": [
+   "To",
+   "May",
+   "If",
+   "Had"
+  ],
+  "hint": "To run.",
+  "reteach": "To."
+ },
+ {
+  "part": "Workbook Q10",
+  "q": "What modes are used in asking questions?",
+  "options": [
+   "The indicative and the potential",
+   "The imperative and the infinitive",
+   "The subjunctive only",
+   "The infinitive only"
+  ],
+  "hint": "Is he honest? May I go home?",
+  "reteach": "The indicative and the potential."
+ }
+],
+ "48": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is tense?",
+  "options": [
+   "It denotes the time of an action or event",
+   "It denotes the manner of an action",
+   "It denotes who owns a thing",
+   "It denotes the degree of a quality"
+  ],
+  "hint": "I write, I wrote.",
+  "reteach": "It denotes the time of an action or event."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "How many tenses are there?",
+  "options": [
+   "Six: present, present perfect, past, past perfect, future, and future perfect",
+   "Three: first, second, and third",
+   "Five: indicative, subjunctive, potential, imperative, and infinitive",
+   "Two: active and passive"
+  ],
+  "hint": "Each of the three times has a perfect.",
+  "reteach": "Six: present, present perfect, past, past perfect, future, and future perfect."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is the present tense?",
+  "options": [
+   "It denotes present time",
+   "It denotes past time",
+   "It denotes future time",
+   "It denotes an act finished in time fully past"
+  ],
+  "hint": "I write.",
+  "reteach": "It denotes present time."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is the present perfect?",
+  "options": [
+   "It represents an action as past, but connected with present time",
+   "It represents an action which has not begun",
+   "It represents an action finished in time fully past",
+   "It represents a command"
+  ],
+  "hint": "I have written.",
+  "reteach": "It represents an action as past, but connected with present time."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What is the past?",
+  "options": [
+   "It denotes past time",
+   "It denotes present time",
+   "It denotes future time",
+   "It denotes doubt"
+  ],
+  "hint": "I wrote.",
+  "reteach": "It denotes past time."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What is the past perfect?",
+  "options": [
+   "It represents an act as completed in time fully past",
+   "It represents an act going on now",
+   "It represents an act to be finished in the future",
+   "It represents an act as possible"
+  ],
+  "hint": "I had written.",
+  "reteach": "It represents an act as completed in time fully past."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "What is the future?",
+  "options": [
+   "It denotes future time",
+   "It denotes past time",
+   "It denotes present time",
+   "It denotes a finished act"
+  ],
+  "hint": "I shall write.",
+  "reteach": "It denotes future time."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "What is the future perfect?",
+  "options": [
+   "It represents an act as finished at or before a certain future time",
+   "It represents an act as finished in time fully past",
+   "It represents an act going on now",
+   "It represents an act as doubtful"
+  ],
+  "hint": "I shall have written.",
+  "reteach": "It represents an act as finished at or before a certain future time."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "Give the signs of the tenses.",
+  "options": [
+   "Simple form; ed; shall or will; have or has; had; shall have or will have",
+   "May, can, must, might, could, would, should",
+   "Er and est; more and most",
+   "A, an, and the"
+  ],
+  "hint": "Walk, walked, will walk.",
+  "reteach": "Simple form; ed; shall or will; have or has; had; shall have or will have."
+ }
+],
+ "49": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is meant by the person and number of a verb?",
+  "options": [
+   "The changes which verbs undergo to mark their agreement with their subjects",
+   "The number of letters in a verb",
+   "The persons who say the verb aloud",
+   "The time when the action happens"
+  ],
+  "hint": "I walk, she walks.",
+  "reteach": "The changes which verbs undergo to mark their agreement with their subjects."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "With what must a verb agree in person and number?",
+  "options": [
+   "With its subject",
+   "With its object",
+   "With the preposition",
+   "With the interjection"
+  ],
+  "hint": "The boys are here.",
+  "reteach": "With its subject."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What are auxiliary verbs?",
+  "options": [
+   "Verbs used in the conjugation of other verbs: do, be, have, shall, will, may, can, must",
+   "Verbs which have no principal parts",
+   "Verbs which always take two objects",
+   "Verbs which only give commands"
+  ],
+  "hint": "They help other verbs.",
+  "reteach": "Verbs used in the conjugation of other verbs: do, be, have, shall, will, may, can, must."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "Which of them are sometimes used as principal verbs?",
+  "options": [
+   "Do, be, have, and will",
+   "Shall, may, and must",
+   "Can and must only",
+   "None of them"
+  ],
+  "hint": "He has money.",
+  "reteach": "Do, be, have, and will."
+ }
+],
+ "50": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is conjugation?",
+  "options": [
+   "The correct expression, in regular order, of a verb's modes, tenses, voices, persons, and numbers",
+   "The joining of two sentences by a conjunction",
+   "The comparison of an adjective",
+   "The declension of a noun"
+  ],
+  "hint": "I love, I have loved, I loved.",
+  "reteach": "The correct expression, in regular order, of a verb's modes, tenses, voices, persons, and numbers."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What are the principal parts of a verb?",
+  "options": [
+   "The present indicative, the past indicative, and the perfect participle",
+   "The subject, the copula, and the predicate",
+   "Gender, person, and case",
+   "The comma, the period, and the dash"
+  ],
+  "hint": "Go, went, gone.",
+  "reteach": "The present indicative, the past indicative, and the perfect participle."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is the synopsis of a verb?",
+  "options": [
+   "Its variations in form through voices, modes, and tenses, in a single person and number",
+   "The story in which the verb is found",
+   "The list of its objects",
+   "The meaning of the verb in Latin"
+  ],
+  "hint": "One person, all the tenses.",
+  "reteach": "Its variations in form through voices, modes, and tenses, in a single person and number."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "Give the synopsis of to be (indicative).",
+  "options": [
+   "I am, I have been, I was, I had been, I shall be, I shall have been",
+   "I be, I bed, I being, I bee, I been, I ben",
+   "You are, he is, we were, they be",
+   "To be, not to be, being, been"
+  ],
+  "hint": "Present, present perfect, past, past perfect, future, future perfect.",
+  "reteach": "I am, I have been, I was, I had been, I shall be, I shall have been."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "Give the synopsis of to love, active voice (indicative).",
+  "options": [
+   "I love, I have loved, I loved, I had loved, I shall love, I shall have loved",
+   "I am loved, I was loved, I shall be loved",
+   "To love, loving, loved",
+   "Love, lover, lovely, loveliest"
+  ],
+  "hint": "In the active voice, I do the loving.",
+  "reteach": "I love, I have loved, I loved, I had loved, I shall love, I shall have loved."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "Give the synopsis of to love, passive voice (indicative).",
+  "options": [
+   "I am loved, I have been loved, I was loved, I had been loved, I shall be loved, I shall have been loved",
+   "I love, I have loved, I loved, I had loved, I shall love",
+   "I am loving, I was loving, I shall be loving",
+   "Do I love? Did I love? Shall I love?"
+  ],
+  "hint": "In the passive voice, the love is received.",
+  "reteach": "I am loved, I have been loved, I was loved, I had been loved, I shall be loved, I shall have been loved."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "How is the passive voice formed?",
+  "options": [
+   "By prefixing the forms of the verb to be to the perfect participle",
+   "By adding ing to the present",
+   "By putting do before the verb",
+   "By placing the verb before the subject"
+  ],
+  "hint": "I am loved.",
+  "reteach": "By prefixing the forms of the verb to be to the perfect participle."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "What are the coordinate forms of conjugation?",
+  "options": [
+   "The progressive, the emphatic, and the interrogative",
+   "The positive, the comparative, and the superlative",
+   "The masculine, the feminine, and the neuter",
+   "The first, the second, and the third"
+  ],
+  "hint": "I am loving, I do love, Do I love?",
+  "reteach": "The progressive, the emphatic, and the interrogative."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "What is the progressive form?",
+  "options": [
+   "It denotes action, being, or state in progress",
+   "It denotes an act with emphasis",
+   "It is used in asking questions",
+   "It denotes ownership"
+  ],
+  "hint": "He was writing.",
+  "reteach": "It denotes action, being, or state in progress."
+ },
+ {
+  "part": "Workbook Q10",
+  "q": "What is the emphatic form?",
+  "options": [
+   "It represents an act with emphasis",
+   "It denotes action in progress",
+   "It is used in asking questions",
+   "It denotes a doubt"
+  ],
+  "hint": "I do write.",
+  "reteach": "It represents an act with emphasis."
+ },
+ {
+  "part": "Workbook Q11",
+  "q": "What is the interrogative form?",
+  "options": [
+   "The form used in asking questions",
+   "The form used in giving commands",
+   "The form used for emphasis",
+   "The form used for action in progress"
+  ],
+  "hint": "Did he write?",
+  "reteach": "The form used in asking questions."
+ },
+ {
+  "part": "Workbook Q12",
+  "q": "Give the synopsis of each form (indicative).",
+  "options": [
+   "I am loving, I was loving...; I do love, I did love; Do I love? Did I love?",
+   "Love, lover, lovely; loved, loving, lovable",
+   "He loves, she loves, it loves",
+   "To love, to have loved, to be loved"
+  ],
+  "hint": "Progressive, emphatic, interrogative.",
+  "reteach": "I am loving, I was loving...; I do love, I did love; Do I love? Did I love"
+ }
+],
+ "51": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a regular verb?",
+  "options": [
+   "One which forms its past and perfect participle by adding d or ed to the present",
+   "One which changes completely in the past",
+   "One which lacks principal parts",
+   "One which has more than one past form"
+  ],
+  "hint": "Love, loved, loved.",
+  "reteach": "One which forms its past and perfect participle by adding d or ed to the present."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is an irregular verb?",
+  "options": [
+   "One which does not form its past and perfect participle by adding d or ed",
+   "One which always adds ed",
+   "One which has no subject",
+   "One which is used only in questions"
+  ],
+  "hint": "Go, went, gone.",
+  "reteach": "One which does not form its past and perfect participle by adding d or ed."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is a defective verb?",
+  "options": [
+   "One which wants some of the principal parts",
+   "One which has more than one past form",
+   "One which is spelled wrongly",
+   "One which takes two objects"
+  ],
+  "hint": "Defective means something is missing.",
+  "reteach": "One which wants some of the principal parts."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "Which are the defective verbs?",
+  "options": [
+   "Beware, ought, quoth, quod, wit, wot, wis, weet, wist, wote",
+   "Go, see, do, sing, throw",
+   "Love, count, walk, pray",
+   "Be, have, love, write"
+  ],
+  "hint": "Ought is one of them.",
+  "reteach": "Beware, ought, quoth, quod, wit, wot, wis, weet, wist, wote."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What are redundant verbs?",
+  "options": [
+   "Those which have more than one form for their past tense or perfect participle",
+   "Those which have no past tense",
+   "Those which are never used",
+   "Those which always add ed"
+  ],
+  "hint": "Redundant means more than needed.",
+  "reteach": "Those which have more than one form for their past tense or perfect participle."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "Give examples.",
+  "options": [
+   "Cleave: clove or clave; cleft, cloven, or cleaved",
+   "Walk: walked, walked",
+   "Go: went, gone",
+   "Ought: ought"
+  ],
+  "hint": "Which one has several past forms?",
+  "reteach": "Cleave: clove or clave; cleft, cloven, or cleaved."
+ }
+],
+ "52": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is an adverb?",
+  "options": [
+   "A word used to modify a verb, an adjective, a participle, or an adverb",
+   "A word used instead of a noun",
+   "A word used to connect clauses only",
+   "A word used to define a noun"
+  ],
+  "hint": "He rode quite fast.",
+  "reteach": "A word used to modify a verb, an adjective, a participle, or an adverb."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "How many classes of adverbs?",
+  "options": [
+   "Five: time, place, cause, manner, and degree",
+   "Two: active and passive",
+   "Three: positive, comparative, and superlative",
+   "Four: masculine, feminine, common, and neuter"
+  ],
+  "hint": "When, where, why, how, how much.",
+  "reteach": "Five: time, place, cause, manner, and degree."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What are adverbs of time?",
+  "options": [
+   "Those which answer: When? How long? How often?",
+   "Those which answer: Where?",
+   "Those which answer: Why?",
+   "Those which answer: How much?"
+  ],
+  "hint": "Now, always, never.",
+  "reteach": "Those which answer: When? How long? How often"
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What are adverbs of place?",
+  "options": [
+   "Those which answer: Where? Whither? Whence?",
+   "Those which answer: When?",
+   "Those which answer: How?",
+   "Those which answer: Why?"
+  ],
+  "hint": "Here, there, far.",
+  "reteach": "Those which answer: Where? Whither? Whence"
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What are adverbs of cause?",
+  "options": [
+   "Those which answer: Why? Wherefore?",
+   "Those which answer: How often?",
+   "Those which answer: Where?",
+   "Those which answer: How much?"
+  ],
+  "hint": "Therefore.",
+  "reteach": "Those which answer: Why? Wherefore"
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "What are adverbs of manner?",
+  "options": [
+   "Those which answer: How?",
+   "Those which answer: When?",
+   "Those which answer: Whence?",
+   "Those which answer: Why?"
+  ],
+  "hint": "Well, sweetly, easily.",
+  "reteach": "Those which answer: How"
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "What are adverbs of degree?",
+  "options": [
+   "Those which answer: How much? How little?",
+   "Those which answer: Where?",
+   "Those which answer: How long?",
+   "Those which answer: Who?"
+  ],
+  "hint": "Almost, very, too.",
+  "reteach": "Those which answer: How much? How little"
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "What is an adverbial phrase?",
+  "options": [
+   "A combination of words used and parsed as a single adverb",
+   "A single word which names a place",
+   "A clause with a subject used as a noun",
+   "A verb with two objects"
+  ],
+  "hint": "In general, hand in hand.",
+  "reteach": "A combination of words used and parsed as a single adverb."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "What are conjunctive adverbs?",
+  "options": [
+   "Those which connect two propositions, one of which is used as an adverbial element",
+   "Those which connect two nouns only",
+   "Those which show strong feeling",
+   "Those which point out a noun"
+  ],
+  "hint": "I shall see you when I return.",
+  "reteach": "Those which connect two propositions, one of which is used as an adverbial element."
+ },
+ {
+  "part": "Workbook Q10",
+  "q": "Are adverbs ever compared?",
+  "options": [
+   "Yes, many adverbs admit of comparison",
+   "No, never",
+   "Only adverbs of place",
+   "Only when they begin a sentence"
+  ],
+  "hint": "Soon, sooner.",
+  "reteach": "Yes, many adverbs admit of comparison."
+ },
+ {
+  "part": "Workbook Q11",
+  "q": "How are three adverbs compared?",
+  "options": [
+   "By adding er and est: fast, faster, fastest",
+   "By adding ing and ed",
+   "By adding s and es",
+   "By adding ness"
+  ],
+  "hint": "Fast, often, soon.",
+  "reteach": "By adding er and est: fast, faster, fastest."
+ },
+ {
+  "part": "Workbook Q12",
+  "q": "How are adverbs ending in ly usually compared?",
+  "options": [
+   "By prefixing more and most, less and least",
+   "By adding ing",
+   "By doubling the y",
+   "By removing the ly"
+  ],
+  "hint": "Wisely.",
+  "reteach": "By prefixing more and most, less and least."
+ },
+ {
+  "part": "Workbook Q13",
+  "q": "How are other adverbs compared?",
+  "options": [
+   "Some are compared irregularly: well, better, best; little, less, least",
+   "All add ness",
+   "All take an apostrophe",
+   "None can be compared"
+  ],
+  "hint": "Well...",
+  "reteach": "Some are compared irregularly: well, better, best; little, less, least."
+ },
+ {
+  "part": "Workbook Q14",
+  "q": "Repeat the order of parsing an adverb.",
+  "options": [
+   "Adverb and why; compare it; tell what it modifies and give the rule",
+   "Noun; gender; number; case",
+   "Verb; voice; mode; tense",
+   "Conjunction; what it connects"
+  ],
+  "hint": "Begin by saying what part of speech it is.",
+  "reteach": "Adverb and why; compare it; tell what it modifies and give the rule."
+ }
+],
+ "53": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a preposition?",
+  "options": [
+   "A word used to show the relation between its object and some other word",
+   "A word used to modify a verb",
+   "A word used instead of a noun",
+   "A word used to show emotion"
+  ],
+  "hint": "On, under, over.",
+  "reteach": "A word used to show the relation between its object and some other word."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Do the relations between objects of thought always need expression?",
+  "options": [
+   "No, sometimes they are so obvious that they need no expression",
+   "Yes, a preposition must always be written",
+   "Yes, but only in questions",
+   "No, prepositions are never needed"
+  ],
+  "hint": "He left yesterday.",
+  "reteach": "No, sometimes they are so obvious that they need no expression."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "When do they not need expression?",
+  "options": [
+   "When nouns of time, distance, measure, direction, or value follow verbs or adjectives",
+   "When the subject is a pronoun",
+   "When the sentence is a question",
+   "When the verb is passive and there is no noun"
+  ],
+  "hint": "He lives south of this town.",
+  "reteach": "When nouns of time, distance, measure, direction, or value follow verbs or adjectives."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What words are in the objective case without a governing word?",
+  "options": [
+   "Such nouns of time, distance, measure, direction, or value",
+   "All subjects of sentences",
+   "All interjections",
+   "All adjectives"
+  ],
+  "hint": "Yesterday, in He left yesterday.",
+  "reteach": "Such nouns of time, distance, measure, direction, or value."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What is a complex preposition?",
+  "options": [
+   "Two prepositions used together",
+   "A preposition with a very long spelling",
+   "A preposition used as a verb",
+   "A preposition at the end of a book"
+  ],
+  "hint": "From over the sea.",
+  "reteach": "Two prepositions used together."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "Can the words in all phrases be separated?",
+  "options": [
+   "No, some phrases need not be separated in parsing",
+   "Yes, every phrase must be separated",
+   "Yes, but only in poetry",
+   "No, no phrase can ever be separated"
+  ],
+  "hint": "In vain, on high.",
+  "reteach": "No, some phrases need not be separated in parsing."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "How should such combinations be parsed?",
+  "options": [
+   "As single words",
+   "As two sentences",
+   "As interjections",
+   "As pronouns"
+  ],
+  "hint": "In general.",
+  "reteach": "As single words."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "Repeat the order of parsing a preposition.",
+  "options": [
+   "Preposition and why; what relation it shows; rule",
+   "Verb; voice; mode; tense",
+   "Adjective; compare it; degree",
+   "Pronoun; antecedent; decline it"
+  ],
+  "hint": "Begin by saying what part of speech it is.",
+  "reteach": "Preposition and why; what relation it shows; rule."
+ }
+],
+ "54": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is a conjunction?",
+  "options": [
+   "A word used to connect words, phrases, clauses, and members",
+   "A word used to show the relation of its object",
+   "A word used to modify a verb",
+   "A word used instead of a noun"
+  ],
+  "hint": "And, but, or.",
+  "reteach": "A word used to connect words, phrases, clauses, and members."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Into how many classes are conjunctions divided?",
+  "options": [
+   "Two general classes: coordinate and subordinate",
+   "Five: time, place, cause, manner, and degree",
+   "Three: first, second, and third",
+   "Four: masculine, feminine, common, and neuter"
+  ],
+  "hint": "Same rank or different rank.",
+  "reteach": "Two general classes: coordinate and subordinate."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What are coordinate conjunctions?",
+  "options": [
+   "Those which join elements of the same rank or name",
+   "Those which join elements of different rank",
+   "Those which show emotion",
+   "Those which show ownership"
+  ],
+  "hint": "And, but, or, nor, for.",
+  "reteach": "Those which join elements of the same rank or name."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What are subordinate conjunctions?",
+  "options": [
+   "Those which join elements of different rank or name",
+   "Those which join elements of the same rank",
+   "Those which are used only in questions",
+   "Those which modify adjectives"
+  ],
+  "hint": "If, unless, though.",
+  "reteach": "Those which join elements of different rank or name."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "What are correlative conjunctions?",
+  "options": [
+   "Conjunctions used in pairs, one referring or answering to the other",
+   "Conjunctions used only alone",
+   "Conjunctions which show feeling",
+   "Conjunctions which replace a noun"
+  ],
+  "hint": "Either... or.",
+  "reteach": "Conjunctions used in pairs, one referring or answering to the other."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "How should as if, not only, etc., be parsed?",
+  "options": [
+   "As single conjunctions or conjunctive adverbs",
+   "As two nouns",
+   "As interjections",
+   "As prepositions with objects"
+  ],
+  "hint": "Take the words together.",
+  "reteach": "As single conjunctions or conjunctive adverbs."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "Repeat the order of parsing a conjunction.",
+  "options": [
+   "Conjunction and why; coordinate or subordinate and why; what it connects and rule",
+   "Noun; gender; person; number; case",
+   "Verb; voice; mode; tense",
+   "Adverb; compare it; what it modifies"
+  ],
+  "hint": "Begin by saying what part of speech it is.",
+  "reteach": "Conjunction and why; coordinate or subordinate and why; what it connects and rule."
+ }
+],
+ "55": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is an interjection?",
+  "options": [
+   "An expression of emotion only",
+   "An expression of ownership",
+   "A word which connects clauses",
+   "A word which modifies a verb"
+  ],
+  "hint": "Alas!",
+  "reteach": "An expression of emotion only."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Why is it called an interjection?",
+  "options": [
+   "Because it is thrown in between connected parts of discourse",
+   "Because it always ends a book",
+   "Because it asks a question",
+   "Because it joins two nouns"
+  ],
+  "hint": "Inter means between.",
+  "reteach": "Because it is thrown in between connected parts of discourse."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Repeat the order of parsing an interjection.",
+  "options": [
+   "Interjection and why; rule: it has no dependence upon other words",
+   "Interjection; compare it; degree",
+   "Interjection; antecedent; decline it",
+   "Interjection; voice; tense"
+  ],
+  "hint": "It does not depend on other words.",
+  "reteach": "Interjection and why; rule: it has no dependence upon other words."
+ }
+],
+ "56": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is ellipsis?",
+  "options": [
+   "The omission of one or more words of a sentence",
+   "The repetition of one word many times",
+   "The joining of two sentences",
+   "The comparison of two adjectives"
+  ],
+  "hint": "Come. Who should come?",
+  "reteach": "The omission of one or more words of a sentence."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "When are words said to be understood?",
+  "options": [
+   "When they are omitted",
+   "When they are written twice",
+   "When they are spelled correctly",
+   "When they begin with a capital"
+  ],
+  "hint": "Come [thou].",
+  "reteach": "When they are omitted."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What parts of a sentence may be omitted?",
+  "options": [
+   "All but the most important part",
+   "Nothing at all",
+   "Only the commas",
+   "Only the capital letters"
+  ],
+  "hint": "Nouns, verbs, articles, even whole clauses.",
+  "reteach": "All but the most important part."
+ }
+],
+ "57": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is the grammatical subject of a proposition?",
+  "options": [
+   "The unmodified subject",
+   "The subject with all its modifiers",
+   "The verb with its object",
+   "The first adjective"
+  ],
+  "hint": "A great storm is raging: one word.",
+  "reteach": "The unmodified subject."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "What is the complex or logical subject?",
+  "options": [
+   "The grammatical subject taken with all its modifiers",
+   "The unmodified subject",
+   "The predicate alone",
+   "The interjection"
+  ],
+  "hint": "A great storm.",
+  "reteach": "The grammatical subject taken with all its modifiers."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "What is the grammatical predicate?",
+  "options": [
+   "The unmodified predicate",
+   "The predicate with all its modifiers",
+   "The subject alone",
+   "The preposition"
+  ],
+  "hint": "The storm rages furiously: one word.",
+  "reteach": "The unmodified predicate."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What is the complex or logical predicate?",
+  "options": [
+   "The grammatical predicate taken with all its modifiers",
+   "The unmodified predicate",
+   "The subject with its article",
+   "The conjunction"
+  ],
+  "hint": "Rages furiously.",
+  "reteach": "The grammatical predicate taken with all its modifiers."
+ }
+],
+ "58": [
+ {
+  "part": "Workbook Q1",
+  "q": "What is punctuation?",
+  "options": [
+   "The art of dividing written discourse into sentences and parts of sentences by points and marks",
+   "The art of spelling long words",
+   "The art of writing with a beautiful hand",
+   "The art of reading aloud quickly"
+  ],
+  "hint": "Think of periods and commas.",
+  "reteach": "The art of dividing written discourse into sentences and parts of sentences by points and marks."
+ },
+ {
+  "part": "Workbook Q2",
+  "q": "Define the principal marks used in punctuation.",
+  "options": [
+   "Comma, semicolon, colon, period, interrogation point, exclamation point, dash, curves, brackets",
+   "Noun, verb, adjective, adverb",
+   "Subject, predicate, copula",
+   "Singular, plural, common, proper"
+  ],
+  "hint": "They are marks, not words.",
+  "reteach": "Comma, semicolon, colon, period, interrogation point, exclamation point, dash, curves, brackets."
+ },
+ {
+  "part": "Workbook Q3",
+  "q": "Repeat the rules for their use.",
+  "options": [
+   "Comma for slight separation; period at the end of a statement or command; interrogation point after a question; exclamation point after strong emotion",
+   "A comma at the end of every sentence and a period after every word",
+   "A question mark after every command",
+   "No marks are needed if the writing is neat"
+  ],
+  "hint": "What goes after a question?",
+  "reteach": "Comma for slight separation; period at the end of a statement or command; interrogation point after a question; exclamation point after strong emotion."
+ },
+ {
+  "part": "Workbook Q4",
+  "q": "What does the apostrophe denote?",
+  "options": [
+   "The omission of letters, or the possessive case",
+   "The end of a question",
+   "A new paragraph",
+   "Strong emotion"
+  ],
+  "hint": "Don't; John's.",
+  "reteach": "The omission of letters, or the possessive case."
+ },
+ {
+  "part": "Workbook Q5",
+  "q": "For what purposes is the hyphen used?",
+  "options": [
+   "To join parts of compound words, to divide words into syllables, and after a syllable at the end of a line",
+   "To end a question",
+   "To show ownership",
+   "To show the exact words of another"
+  ],
+  "hint": "Man-servant.",
+  "reteach": "To join parts of compound words, to divide words into syllables, and after a syllable at the end of a line."
+ },
+ {
+  "part": "Workbook Q6",
+  "q": "For what purpose are the quotation marks used?",
+  "options": [
+   "To show that a passage is taken verbatim from some author",
+   "To show ownership",
+   "To show that a word is misspelled",
+   "To end a sentence"
+  ],
+  "hint": "The exact words.",
+  "reteach": "To show that a passage is taken verbatim from some author."
+ },
+ {
+  "part": "Workbook Q7",
+  "q": "For what are the index and asterism used?",
+  "options": [
+   "To point out a passage to which special attention is called",
+   "To mark a long vowel",
+   "To join compound words",
+   "To show a letter is missing"
+  ],
+  "hint": "The index is a little pointing hand.",
+  "reteach": "To point out a passage to which special attention is called."
+ },
+ {
+  "part": "Workbook Q8",
+  "q": "For what are the asterisk, etc., used?",
+  "options": [
+   "To refer to notes in the margin or at the bottom of the page",
+   "To end an exclamation",
+   "To show possession",
+   "To divide syllables"
+  ],
+  "hint": "Think of a footnote.",
+  "reteach": "To refer to notes in the margin or at the bottom of the page."
+ },
+ {
+  "part": "Workbook Q9",
+  "q": "What does the brace connect?",
+  "options": [
+   "A number of words with a common term",
+   "Two letters of one syllable",
+   "A question with its answer mark",
+   "Only two numbers"
+  ],
+  "hint": "It groups several words.",
+  "reteach": "A number of words with a common term."
+ },
+ {
+  "part": "Workbook Q10",
+  "q": "What does the paragraph denote? The section?",
+  "options": [
+   "The paragraph, the beginning of a new subject; the section, a division of a treatise",
+   "The paragraph, a question; the section, a command",
+   "Both denote ownership",
+   "Both denote a long vowel"
+  ],
+  "hint": "New subject, and division.",
+  "reteach": "The paragraph, the beginning of a new subject; the section, a division of a treatise."
+ },
+ {
+  "part": "Workbook Q11",
+  "q": "For what purpose is the caret used?",
+  "options": [
+   "To show that something has been omitted",
+   "To show that something is repeated",
+   "To show strong emotion",
+   "To show a quotation"
+  ],
+  "hint": "You use it when you forgot a word.",
+  "reteach": "To show that something has been omitted."
+ },
+ {
+  "part": "Workbook Q12",
+  "q": "What does the tilde denote? The cedilla?",
+  "options": [
+   "The tilde gives n the sound of y after it; the cedilla gives c the sound of s",
+   "The tilde makes n silent; the cedilla makes c sound like k",
+   "Both show possession",
+   "Both end a sentence"
+  ],
+  "hint": "Canyon; facade.",
+  "reteach": "The tilde gives n the sound of y after it; the cedilla gives c the sound of s."
+ },
+ {
+  "part": "Workbook Q13",
+  "q": "What does the macron denote? The breve? The dieresis?",
+  "options": [
+   "Macron, a long sound; breve, a short sound; dieresis, two vowels in two syllables",
+   "Macron, a question; breve, a command; dieresis, a pause",
+   "All three denote ownership",
+   "All three denote a quotation"
+  ],
+  "hint": "Long, short, separate.",
+  "reteach": "Macron, a long sound; breve, a short sound; dieresis, two vowels in two syllables."
+ },
+ {
+  "part": "Workbook Q14",
+  "q": "What do the acute, grave, and circumflex accents denote?",
+  "options": [
+   "Acute, a sharp sound; grave, a depressed sound; circumflex, a broad sound",
+   "Acute, ownership; grave, number; circumflex, gender",
+   "All three end a sentence",
+   "All three join compound words"
+  ],
+  "hint": "They are about sound.",
+  "reteach": "Acute, a sharp sound; grave, a depressed sound; circumflex, a broad sound."
+ },
+ {
+  "part": "Workbook Q15",
+  "q": "What do these denote in most reading books?",
+  "options": [
+   "Acute, the rising inflection; grave, the falling inflection; circumflex, a union of both",
+   "Acute, a new paragraph; grave, a footnote; circumflex, a quotation",
+   "Acute, a comma; grave, a period; circumflex, a colon",
+   "Nothing at all"
+  ],
+  "hint": "Think of the voice going up or down.",
+  "reteach": "Acute, the rising inflection; grave, the falling inflection; circumflex, a union of both."
+ }
+]
 };
   var keep = /^(Practice|Apply|Parse|Think)$/;
   window.LESSON_BANKS['AL-grammar'].lessons.forEach(function(l){
