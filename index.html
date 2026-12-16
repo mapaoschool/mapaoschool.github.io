@@ -3338,7 +3338,8 @@ async function reteachConcept(){
   const fbArea = document.getElementById('fb-area');
   fbArea.innerHTML = `<div class="feedback" style="background:#2A0A08;color:#FF9090"><span class="spinner"></span> Preparing a different explanation...</div>`;
 
-  const lessonText = (currentLessonText || document.getElementById('ai-response').textContent).substring(0, 1000);
+  // FIX (Dec 16 2026): Reteach must teach even before the student answers — send the question itself
+  const lessonText = (currentLessonText || document.getElementById('ai-response').textContent).substring(0, 6000);
   const studentAnswer = document.getElementById('mic-transcript').textContent || document.getElementById('student-answer-text').textContent || 'no answer given';
   const gradeCtx = {AL:'Grade 9–12 — mature, analytical, use Thomistic vocabulary',FA:'Grade 1–4 — simple language, warm, concrete examples',FC:'Grade 1–4 — simple language, warm, concrete examples',LJ:'Kindergarten with Grade 3 logic — very short sentences, playful, use objects and comparisons'};
 
@@ -3347,8 +3348,8 @@ async function reteachConcept(){
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        model:'claude-sonnet-4-6', max_tokens:300,
-        messages:[{role:'user',content:`A student (${gradeCtx[curStudent]}) said "${studentAnswer}" when asked about this lesson:\n\n"${lessonText}"\n\nRule 15 applies: the student does not know the answer. Do ALL of the following in one response:\n1. Acknowledge kindly (1 sentence, do NOT say "I").\n2. Explain the concept in a COMPLETELY DIFFERENT way — use an analogy, story, or vivid example appropriate for the grade level. Be specific and clear (3–5 sentences).\n3. Ask the EXACT SAME question again.\n\nDo not give away the answer directly. Stay within Catholic classical content. Subject: ${curSubject.name}.`}]
+        model:'claude-sonnet-4-6', max_tokens:500,
+        messages:[{role:'user',content:`A student (${gradeCtx[curStudent]}) asked to be retaught. This is the lesson:\n\n"${lessonText}"\n\nTHE QUESTION THE STUDENT IS STUCK ON: "${lastQuestion || 'the last question in the lesson above'}"\nThe student's latest words (may be empty or belong to an earlier question): "${studentAnswer}"\nThe student does NOT need to have attempted an answer: teach the idea needed to answer that question now. Never ask them to answer or try first before you explain.\n\nRule 15 applies: the student does not know the answer. Do ALL of the following in one response:\n1. Acknowledge kindly (1 sentence, do NOT say "I").\n2. Explain the concept in a COMPLETELY DIFFERENT way — use an analogy, story, or vivid example appropriate for the grade level. Be specific and clear (3–5 sentences).\n3. Ask the EXACT SAME question again.\n\nDo not give away the answer directly. Stay within Catholic classical content. Subject: ${curSubject.name}.`}]
       })
     });
     const data = await res.json();
@@ -3356,6 +3357,7 @@ async function reteachConcept(){
     const text = data.content?.find(b=>b.type==='text')?.text || "That's okay! Let's think about this differently.";
     const cleanText = stripDirectiveTags(text);
     fbArea.innerHTML = `<div class="feedback" style="background:#2A0A08;color:#FFBBB0;border:1px solid #8B3A30"><strong>📖 Let me explain it another way:</strong><br><br>${cleanText}</div>`;
+    fbArea.scrollIntoView({block:'nearest'});
     safeReadAloud(cleanText);
   } catch(e){
     if(myGen !== subjectGen || sessionEndedByTimer) return;

@@ -235,14 +235,45 @@ function bankHint(){
   safeReadAloud(hint);
 }
 
-function bankReteach(){
+// FIX (Dec 16 2026): Reteach teaches even before the student answers. The AI explains the idea behind
+// the question; without a connection, the manual's concept and reteach note are shown.
+let bankReteachGen = 0;
+async function bankReteach(){
   const q = bankState.lesson.questions[bankState.i];
-  if(!q) return;
+  if(!q || notebookStage !== 0) return;
   stopMicSilently();
+  stopRead();
   enableAnswerButtons();
   mcRender();
-  bankFeedback('<strong>📖 Let me explain it another way:</strong><br><br>' + bankEsc(q.reteach) + '<br><br>Try the same question again.', false);
-  safeReadAloud(q.reteach + ' Try the same question again.');
+  const myReteach = ++bankReteachGen, myAnswer = answerGeneration, mySubject = subjectGen;
+  bankFeedback('<span class="spinner"></span> Preparing a different explanation...', false);
+  let text = '';
+  try{
+    const res = await fetchWithTimeout(MC_WORKER_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ model:'claude-sonnet-4-6', max_tokens:500, messages:[{role:'user',content:
+`You are teaching ${bankState.bank.grader || BANK_GRADERS[curStudent] || 'a student'}, who does not know the answer to the question below and pressed Reteach, possibly before trying to answer.
+
+LESSON:
+"${currentLessonText.substring(0,6000)}"
+${q.concept ? '\nCONCEPT TAUGHT: ' + q.concept : ''}
+QUESTION: "${q.q}"
+MANUAL ANSWER (for you only): "${q.options[0]}"
+TEACHER'S RETEACH NOTE: "${q.reteach}"
+
+In 3 to 6 short plain sentences suited to this student, teach the idea needed to answer the question: define any hard word, point to where it is in the lesson, and give one concrete example. Do not state the manual answer. Do not ask them to try first. Do not ask any question. No markdown. Stay within Traditional Catholic classical content.` }] })
+    }, 30000);
+    const data = await res.json();
+    if(data.error) throw new Error(data.error.message);
+    text = stripDirectiveTags((data.content.find(function(b){ return b.type === 'text'; }) || {}).text || '').trim();
+  }catch(e){}
+  // the student answered, moved on, left the subject or pressed Reteach again meanwhile
+  if(myReteach !== bankReteachGen || myAnswer !== answerGeneration || mySubject !== subjectGen
+     || sessionEndedByTimer || !bankState.active || bankState.lesson.questions[bankState.i] !== q || notebookStage !== 0) return;
+  if(!text) text = (q.concept ? q.concept + ' ' : '') + q.reteach;
+  bankFeedback('<strong>📖 Let me explain it another way:</strong><br><br>' + bankEsc(text) + '<br><br>Now try the same question.', false);
+  safeReadAloud(text + ' Now try the same question.');
 }
 
 async function bankRespond(answer, mcInfo, myGen){
