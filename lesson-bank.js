@@ -91,6 +91,7 @@ function bankMapSource(){
   return [l.title].concat((b.sections || BANK_SECTIONS).map(function(s){ return l[s[1]] || ''; })).join('. ');
 }
 function bankNotYetText(){
+  if(!workbookOn()) return "That's okay! Finish today's activity, then show it to your teacher.";
   return bankWord('notYet', "That's okay! Finish your writing, then show your workbook to your mother so she can check it.");
 }
 
@@ -98,7 +99,7 @@ function bankNotYetText(){
 function bankShowQuestion(){
   const qs = bankState.lesson.questions;
   const q = qs[bankState.i];
-  const label = bankT('Question ', 'Pregunta ') + (bankState.i + 1) + bankT(' of ', ' de ') + qs.length + ' (' + q.part + ')';
+  const label = bankT('Question ', 'Pregunta ') + (bankState.i + 1) + bankT(' of ', ' de ') + qs.length + (!workbookOn() && /^Workbook/i.test(q.part) ? '' : ' (' + q.part + ')');
   const box = document.getElementById('ai-question-box');
   // TEACH BEFORE ASKING: show the concept this question needs; read it aloud only the first time in a row
   const prev = bankState.i > 0 ? qs[bankState.i - 1].concept : '';
@@ -121,6 +122,8 @@ function bankShowQuestion(){
 // After the last question: the written work, checked by the mother.
 function bankWritingText(){
   const l = bankState.lesson;
+  // Before Feb 1, 2027 only Science 2 gets here (experiment + teacher key), without the workbook
+  if(!workbookOn()) return "Now do today's activity: " + l.writing + ' Show it to your teacher.';
   return (l.writingConcept ? 'Learn first. ' + l.writingConcept + ' ' : '')
     + bankWord('writingStart', 'Now open your workbook, ' + bankUnit() + ' {n}:') + ' ' + l.writing
     + (l.memorize ? ' Then memorize this: ' + l.memorize : '')
@@ -143,7 +146,7 @@ function bankFinish(prefix){
   safeReadAloud(keyReminder() ? msg + ' ' + keyReminder() : msg);
 }
 function bankStartWriting(prefix){
-  if(bankState.bank.noWriting){ bankFinish(prefix); return; }
+  if(bankState.bank.noWriting || (!workbookOn() && !needsTeacherKey())){ bankFinish(prefix); return; }
   notebookStage = 1;
   mcClear();
   bankSavePos();
@@ -188,7 +191,7 @@ async function bankBegin(){
     if(/\S/.test(part)) return '<span class="hl-word" id="hw' + (wordIdx++) + '">' + bankEsc(part) + '</span>';
     return part.replace(/\n/g,'<br>');
   }).join('');
-  document.getElementById('ai-cite').textContent = 'Source: ' + pick.bank.cite + ', ' + bankUnit() + ' ' + l.n;
+  document.getElementById('ai-cite').textContent = 'Source: ' + (!workbookOn() && /workbook/i.test(pick.bank.cite) ? curSubject.name : pick.bank.cite) + ', ' + bankUnit() + ' ' + l.n;
   document.getElementById('fb-area').innerHTML = '';
   document.getElementById('book-page-btn-wrap').style.display = 'none';
   document.getElementById('diag-banner').style.display = 'none';

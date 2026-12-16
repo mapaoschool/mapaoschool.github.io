@@ -222,6 +222,113 @@ var COMPASS_TIPS = [
   'Keep a compass away from phones, magnets and metal, because they pull the needle.'
 ];
 
+// GOVERNMENT EXPLAINED (Dec 16 2026, Maria): what each system means, how it works and how people vote.
+// GOV is keyed by the government text in COUNTRIES; ELECT is keyed by the country code.
+var GOV = {
+"Republic led by a president":["A republic has no king. A president is the head of the country and also leads the government.","The president chooses ministers and carries out the laws, a congress or parliament makes the laws, and judges decide how the laws apply.","The head of the country is called the president. There is no king."],
+"Federal republic led by a president":["Federal means the country is made of states or provinces that have their own governments. Republic means there is no king.","The president leads the national government, a congress makes national laws, and each state decides many local matters itself.","There is a president, and many smaller states that work together. There is no king."],
+"Parliamentary republic":["A republic has no king, and in a parliamentary one the elected parliament is the center of power.","A prime minister who has the support of parliament runs the government. The president is mostly head of state: he or she represents the country and signs laws.","People choose helpers to make the rules. A prime minister leads them. There is no king."],
+"Federal parliamentary republic":["Federal means states or regions have their own governments. Parliamentary means the government depends on the support of the parliament.","A prime minister or chancellor runs the government, a president mostly represents the country, and the regions decide many local matters.","The country has many parts. People choose helpers to make the rules. There is no king."],
+"Islamic parliamentary republic":["A parliamentary republic in which Islam is the official religion and laws are not supposed to go against it.","A prime minister with the support of parliament runs the government, and there is a president. The army has had very great influence.","There is a prime minister and a president. The rules follow the Muslim religion."],
+"Republic with a president and a parliament":["A mixed system: the people elect a president with real powers, and there is also a prime minister who depends on parliament.","The president usually leads in foreign affairs and defense, and the prime minister and ministers run the daily government.","There is a president and also a prime minister. They share the work."],
+"Constitutional monarchy with a parliament":["There is a king or queen, but a constitution (the basic law) limits what he or she can do.","The monarch is head of state and mostly performs ceremonies. Elected members of parliament make the laws, and the prime minister runs the government.","There is a king or a queen, but people choose the helpers who make the rules."],
+"Constitutional monarchy (an emperor, with a parliament)":["There is an emperor, but the constitution gives him no power to govern.","The emperor is a symbol of the nation. Parliament makes the laws and the prime minister runs the government.","There is an emperor, but people choose the helpers who make the rules."],
+"Monarchy (a king, with a parliament)":["A king rules and keeps much real power, even though there is a parliament.","The king can name or dismiss the government and decides the most important matters. The parliament debates and passes laws within those limits.","There is a king, and he decides many things."],
+"Absolute monarchy (the king holds all power)":["Absolute means without limits from a parliament or from elections.","The king and his family make the laws, choose the ministers and name the judges.","There is a king, and he decides everything."],
+"Elective absolute monarchy ruled by the Pope":["It is a monarchy because one person holds all power, and elective because that person is elected instead of inheriting it.","The Pope has full legislative, executive and judicial power. He governs with the help of the Roman Curia and of officials he appoints.","The Pope is in charge. The cardinals choose him."],
+"Federal republic led by a council of seven":["Federal means the country is made of cantons with their own governments. Instead of one strong president, seven people govern together.","The seven Federal Councillors each lead a ministry and decide as a group. One of them is president for one year. Citizens can also vote directly on laws.","Seven people lead the country together."],
+"Islamic republic ruled by religious leaders":["It has a president and a parliament, but Muslim religious authorities stand above them.","The Supreme Leader has the last word on the army, the courts and major policy. A Guardian Council can block laws and can forbid people from running for office.","A religious leader is in charge, above the president."],
+"Communist one-party state":["Only the Communist Party is allowed to govern. Communism as a system denies private property and has persecuted the Church. The Church has condemned it, for example Pope Pius XI in Divini Redemptoris (1937).","The Party chooses the leaders, controls the courts, the army and the press, and the assembly approves what the Party has decided.","One group decides everything, and people are not free to choose others."],
+"Communist one-party state; a dictatorship ruled by one family":["Only the communist ruling party is allowed, and power has passed from grandfather to father to son. The Church has condemned communism.","The leader controls the party, the army, the courts and the press. People have no real freedom to disagree.","One man decides everything, and people are not free."],
+"Officially a republic; in practice a dictatorship":["On paper it has a constitution and elections. In reality the rulers do not allow themselves to be replaced.","The rulers control the assembly, the courts and the police, jail or exile opponents, and have closed Catholic institutions and persecuted clergy.","The people in charge do not let others win."],
+"Officially a federal republic; in practice an authoritarian government":["On paper it is a republic with elections and states or regions. Authoritarian means that in reality the government holds power without fair limits.","The executive controls the courts, much of the press and who is allowed to compete against it.","There are votes, but they are not fair."],
+"Republic under a transitional government":["Transitional means temporary: the old government fell and a new permanent system is still being built.","An interim president and the ministers govern until a permanent constitution and full elections are in place.","The country is building a new government."],
+"Republic in crisis, without a president now":["It is a republic on paper, but its normal institutions have broken down.","A temporary government tries to govern and to organize elections, while armed gangs control large areas.","The country has big problems and no president right now."],
+"Divided country with rival governments":["More than one group claims to be the government of the same country.","One government sits in Tripoli in the west and another is based in the east, each with its own armed supporters.","Two groups both say they are in charge."],
+"Palestinian Authority, with limited self-rule; its statehood is disputed":["It governs only some matters in some areas. Countries disagree on whether it is a full state.","A president and a prime minister run the Authority in parts of the West Bank, Israel controls much of the territory, and Gaza has not been under the Authority's control.","It can decide only some things."],
+"Republic led by a president (the north is separately controlled)":["A republic with a president who leads the government. The north has been occupied by Turkish forces since 1974.","The president chooses the ministers and a parliament makes the laws.","There is a president. One part of the island is separate."]
+};
+var ELECT = {
+eg:"People elect the president for 6 years. Elections are tightly controlled and real opponents are kept out.",
+iq:"People elect the parliament about every 4 years. The parliament elects the president, who then asks the largest bloc's candidate to form a government as prime minister.",
+sy:"There has not yet been a free national election. The transitional parliament was chosen partly by local electoral committees and partly by the president.",
+tr:"People elect the president for 5 years by direct vote (a second round if nobody passes 50%) and elect the parliament by proportional representation.",
+il:"People vote for a party list, usually at least every 4 years, to fill the 120 seats of the Knesset. The leader who can gather a majority becomes prime minister. The Knesset elects the president.",
+ps:"The president and the legislature are meant to be elected, but the last presidential election was in 2005 and the last legislative one in 2006.",
+jo:"People elect the lower house of parliament every 4 years. The king appoints the upper house and the prime minister. The crown is inherited.",
+lb:"People elect the parliament every 4 years, with seats divided between Christians and Muslims. Parliament elects the president, who by custom is a Maronite Catholic. The prime minister is by custom a Sunni Muslim.",
+ir:"People vote for the president and the parliament every 4 years, but the Guardian Council decides who may run. An assembly of clerics chooses the Supreme Leader.",
+sa:"There are no national elections. The crown passes within the royal family.",
+gr:"People elect the parliament every 4 years. The leader with its support is prime minister. Parliament elects the president for 5 years.",
+cy:"People elect the president for 5 years (two rounds if needed) and elect the parliament separately.",
+mt:"People elect the parliament with a ranked ballot (single transferable vote): they number the candidates 1, 2, 3 in order of preference. Parliament elects the president.",
+it:"People elect both houses of parliament, normally every 5 years. Parliament with regional delegates elects the president for 7 years, and the president names the prime minister.",
+va:"When a Pope dies or resigns, the cardinals under 80 meet in a conclave and vote in secret until one man has two thirds of the votes. He is Pope for life. White smoke announces it.",
+fr:"People elect the president for 5 years in two rounds: if nobody passes 50%, the top two face each other. They also elect the National Assembly, and the president names the prime minister.",
+gb:"The country is divided into districts. In each one the candidate with the most votes becomes a member of the House of Commons. The leader who can command a majority becomes prime minister. The crown is inherited.",
+ie:"People elect the president for 7 years and the parliament about every 5, both with a ranked ballot. Parliament chooses the Taoiseach (prime minister).",
+es:"People elect the parliament about every 4 years by party lists. The lower house then votes to approve a prime minister. The crown is inherited.",
+pt:"People elect the president for 5 years (two rounds if needed) and the parliament about every 4. The president names the prime minister according to the election results.",
+de:"Each voter has two votes: one for a local candidate and one for a party. The parliament (Bundestag) elects the chancellor. A special Federal Convention elects the president for 5 years.",
+at:"People elect the president for 6 years and the parliament for 5, by proportional representation. The president appoints the chancellor.",
+ch:"People elect the parliament every 4 years, and the parliament elects the seven councillors. Citizens also vote several times a year on laws and constitutional changes.",
+nl:"People vote by party lists for the 150-seat lower house. Parties then negotiate a coalition, which forms the government. The crown is inherited.",
+be:"Voting is compulsory. People elect the parliament every 5 years by party lists, and parties negotiate a coalition, which can take many months. The crown is inherited.",
+dk:"People elect the parliament (Folketing) at least every 4 years by proportional representation. The party leaders decide who can govern. The crown is inherited.",
+no:"People elect the parliament (Storting) every 4 years by proportional representation. It cannot be dissolved early. The crown is inherited.",
+se:"People elect the parliament (Riksdag) every 4 years by proportional representation, and the parliament votes on the prime minister. The crown is inherited.",
+is:"People elect the president directly for 4 years and the parliament (Althing) by proportional representation. The government needs parliament's support.",
+pl:"People elect the president for 5 years (two rounds if needed) and the parliament every 4. The prime minister needs the confidence of the lower house, the Sejm.",
+hu:"People elect the parliament every 4 years, partly in local districts and partly by party lists. Parliament elects the prime minister and the president.",
+ru:"There are votes for president (6 years) and parliament, but real opponents are banned, jailed or worse, and the results are not free or fair.",
+ua:"In normal times people elect the president and the parliament for 5 years. Elections have been suspended under martial law since the Russian invasion of 2022.",
+tn:"People elect the president for 5 years. Since 2021 the president has concentrated power and opponents have been jailed.",
+ly:"A national presidential election planned for December 2021 never took place.",
+dz:"People elect the president for 5 years and the lower house of parliament. The army and the ruling establishment have great influence on the result.",
+ma:"People elect the lower house every 5 years, and the king names the prime minister from the party that won the most seats. The crown is inherited.",
+et:"People elect the parliament every 5 years, and it chooses the prime minister and the president. The ruling party dominates the elections.",
+za:"People elect the National Assembly every 5 years, and the Assembly elects the president from among its members.",
+in:"People elect the lower house (Lok Sabha) every 5 years, one winner per district. The leader with a majority is prime minister. Members of the national and state legislatures elect the president.",
+pk:"People elect the National Assembly, normally every 5 years, and it elects the prime minister. Legislators elect the president. The army interferes heavily.",
+cn:"There are no free national elections. Delegates approved by the Party name the president, and the Party's Central Committee chooses the Party leader.",
+jp:"People elect both houses of the parliament (the Diet), and the Diet chooses the prime minister. The throne is inherited.",
+kp:"Ballots have candidates chosen in advance by the regime, and there is no real choice. Leadership has passed from father to son.",
+kr:"People elect the president for a single 5-year term (the most votes wins, no second round) and elect the National Assembly every 4 years.",
+vn:"People vote every 5 years for a National Assembly from candidates screened by the Party. The Assembly elects the president and prime minister the Party has chosen.",
+ph:"People elect the president for a single 6-year term and elect the vice president separately. They also elect both houses of Congress.",
+au:"Voting is compulsory. People number the candidates in order of preference, and parliament is elected about every 3 years. The leader with a majority in the House is prime minister.",
+ca:"Canada is divided into ridings. In each riding the candidate with the most votes becomes a Member of Parliament. The leader who has the confidence of the House of Commons is prime minister. Senators are appointed, and the Governor General represents the King.",
+us:"People vote every 4 years, but the president is chosen by the Electoral College: each state has electors, and a candidate needs 270 of 538. People elect Congress directly. A president may be elected twice at most.",
+mx:"People elect the president for a single 6-year term, the most votes wins. They also elect Congress and, since 2025, federal judges.",
+cu:"Only the Communist Party is legal. Voters get one approved candidate per seat, and the National Assembly names the president the Party has chosen.",
+do:"People elect the president for 4 years (second round if nobody passes 50%) and elect both houses of Congress.",
+ht:"People are supposed to elect the president and parliament, but there has been no national election since 2016.",
+gt:"People elect the president for one 4-year term, in two rounds if nobody passes 50%, and elect the Congress. A president can never be reelected.",
+hn:"People elect the president for 4 years in a single round (the most votes wins) and elect the Congress.",
+sv:"People elect the president and the Legislative Assembly. A constitutional change in 2025 allowed unlimited reelection, set 6-year terms and removed the second round, which critics say ends real limits on power.",
+ni:"Elections are held, but opposition candidates have been jailed, exiled or banned, and the ruling couple controls the result.",
+cr:"People elect the president for 4 years (second round if nobody reaches 40%) and elect the Legislative Assembly.",
+pa:"People elect the president for 5 years in a single round (the most votes wins) and elect the National Assembly.",
+co:"People elect the president for one 4-year term, in two rounds if nobody passes 50%, and elect both houses of Congress.",
+ve:"Elections are held but are not fair. In 2024 the government claimed victory without publishing the detailed results, while the opposition's tally sheets showed that its candidate had won.",
+ec:"People elect the president for 4 years, in two rounds unless one candidate wins clearly in the first, and elect the National Assembly. Voting is compulsory for most adults.",
+pe:"People elect the president for 5 years, in two rounds if nobody passes 50%, and elect the Congress. Voting is compulsory.",
+bo:"People elect the president for 5 years. A candidate wins in the first round with over 50%, or with 40% and a 10-point lead. They also elect both houses of the legislature.",
+br:"Voting is compulsory for most adults and is done on electronic machines. People elect the president for 4 years, in two rounds if nobody passes 50%, and elect both houses of Congress.",
+py:"People elect the president for a single 5-year term (the most votes wins, one round) and elect both houses of Congress.",
+cl:"People elect the president for 4 years, with no immediate reelection, in two rounds if nobody passes 50%, and elect both houses of Congress.",
+ar:"People elect the president for 4 years. A candidate wins in the first round with 45%, or with 40% and a 10-point lead; otherwise there is a second round. They also elect Congress.",
+uy:"Voting is compulsory. People elect the president for 5 years, in two rounds if nobody passes 50%, with no immediate reelection, and elect the parliament."
+};
+function govLines(c, student){
+  var g = GOV[c.gov], e = ELECT[c.code];
+  if(!g) return [];
+  if(/^L\.?J\.?$/.test(student || '')) return [['', g[2]]];
+  var out = [['What it means: ', g[0]], ['How it works: ', g[1]]];
+  if(e) out.push(['Elections: ', e]);
+  return out;
+}
+
 // Said aloud inside prepared lessons, after "Where in the world?"
 function countrySpokenText(text, student, n){
   var list = countriesFor(window.mapFind(text, 6));
@@ -230,7 +337,7 @@ function countrySpokenText(text, student, n){
   var tip = 'Compass lesson: ' + COMPASS_TIPS[(n || 0) % COMPASS_TIPS.length];
   var then = window.thenSpoken ? window.thenSpoken(c, student) : '';
   if(student === 'L.J.') return c.name + ' today. The people speak ' + c.language + '. The money is the ' + c.money + '. Look at its flag below.' + then + ' ' + tip;
-  return c.name + ' today. Capital: ' + c.capital + '. Language: ' + c.language + '. Money: ' + c.money + '. Type of government: ' + c.gov + '. Leader: ' + c.leader.replace(/ · /g, '. ') + '. Look at the flag and the maps below.' + then + ' ' + tip;
+  return c.name + ' today. Capital: ' + c.capital + '. Language: ' + c.language + '. Money: ' + c.money + '. Type of government: ' + c.gov + '. ' + govLines(c, student).map(function(l){ return l[0] + l[1]; }).join(' ') + ' Leader: ' + c.leader.replace(/ · /g, '. ') + '. Look at the flag and the maps below.' + then + ' ' + tip;
 }
 
 function say(text){ if(typeof window.safeReadAloud === 'function') window.safeReadAloud(text); }
@@ -385,6 +492,14 @@ function countryRender(){
     var d = el('div', '', FONT + 'font-size:14px;line-height:1.5;margin-top:6px;color:#2b2118;', card);
     el('strong', r[0] + ': ', '', d); d.appendChild(document.createTextNode(r[1]));
   });
+  var gl = govLines(c, student);
+  if(gl.length){
+    var gb = el('div', '', 'background:#f6ecd6;border:1px solid #b59f78;border-radius:8px;padding:10px;margin-top:10px;' + FONT + 'font-size:14px;line-height:1.55;color:#2b2118;', card);
+    el('div', '🏛️ How is ' + the(c.name) + ' governed?', 'font-weight:700;color:#5a3d1e;margin-bottom:4px;', gb);
+    gl.forEach(function(l){ var p = el('div', '', 'margin-top:5px;', gb); if(l[0]) el('strong', l[0], '', p); p.appendChild(document.createTextNode(l[1])); });
+    var rb = btn('🔊 Read this to me', gb, function(){ say(gl.map(function(l){ return l[0] + l[1]; }).join(' ')); });
+    rb.style.marginTop = '8px';
+  }
   el('div', 'Leaders checked ' + CHECKED + '.', FONT + 'font-size:11px;margin-top:4px;color:#6b5f45;', card);
   if(window.thenRender) window.thenRender(card, c, el, moneyPicture); // back then (history-then.js)
   if(m){

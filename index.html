@@ -879,7 +879,7 @@ const SUBJECTS = {
      book:'Story-Book of Science — Fabre',bookUrl:'https://www.dropbox.com/scl/fi/swqcbzzs5qfryoka6cxhy/BOOK-CC-NN-The-Story-Book-Of-Science-by-Jean-Henri-Fabre.pdf?rlkey=lqm9qtkos7nitt2rgt6qmlgr6&dl=0',cite:'The Story-Book of Science, Jean-Henri Fabre'},
     {id:'FA-phonics',  icon:'🔤', name:'Bilingual Phonics',      tag:'English & Spanish',      color:'#185FA5', bg:'#EBF5FF', freq:'daily', day:'Daily',
      prompt:`You are a bilingual Phonics tutor for F.A. (Grade 1–4) teaching reading and writing in English and Spanish. Students are trilingual (French, English, Spanish) — address sound confusions across all three languages kindly. SPEECH RECOGNITION TOLERANCE: Accept phonetically close answers. Up to 3 retries. "I think I heard [X] — close enough!" READING ORDER: Sequential through phonics exercises. Ask which sound or lesson they covered last time. TONE: Warm, patient, celebratory.`,
-     book:'Phonics Workbook',bookUrl:'',cite:'Phonics.com Workbooks',games:PHONICS_GAMES,gamesLabel:'Phonics Games'},
+     book:workbookOn() ? 'Phonics Workbook' : 'Phonics',bookUrl:'',cite:workbookOn() ? 'Phonics.com Workbooks' : 'Phonics.com',games:PHONICS_GAMES,gamesLabel:'Phonics Games'},
     {id:'FA-hobbit',   icon:'🐉', name:'English Literature',     tag:'The Hobbit — Gr. 1–4',   color:'#854F0B', bg:'#FFF8E6', freq:'daily', day:'Daily',
      prompt:`You are an English Literature tutor for J.R.R. Tolkien's 'The Hobbit.' Student: F.A., Grade 1–4. Read aloud at a moderate pace, pausing to explain new vocabulary. Guide comprehension: characters, events, courage, and the difference between true treasure and false. Connect gently to the Catholic imagination Tolkien wrote from — providence, sacrifice, the ordinary hero. READING ORDER: Sequential by chapter. Ask which chapter was read last time. TONE: Warm, adventurous, encouraging. CONTENT RESTRICTIONS: No gender ideology, no anti-Catholic content. SOURCE LOCK: Uploaded PDF only. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
      book:'The Hobbit — J.R.R. Tolkien',bookUrl:'https://www.dropbox.com/scl/fi/m2zrgaitkfe4iwgj3qorw/BOOK-Literature-The-Hobbit-FERNI.pdf?rlkey=nne0u7kgovghvmyc8r85wo45r&st=aj7zdd1u&dl=0',cite:'The Hobbit, J.R.R. Tolkien',games:READING_GAMES,gamesLabel:'Reading Games'},
@@ -961,7 +961,7 @@ SUBJECTS.LJ = [
    book:"Elementary Grammar & Composition — Harvey",bookUrl:'https://www.dropbox.com/scl/fi/o1kly606cr3jvgdj0hry1/BOOK-GRAMMAR-TRV-101-Elementary-Grammar-HARVEY_ENGLISH_GRAMMAR_I.pdf?rlkey=vxhc3pl9z0hohvdeeeh40zqg6&dl=0',cite:"Elementary Grammar and Composition, Harvey (1880)",games:GRAMMAR_GAMES,gamesLabel:'Grammar Games'},
   {id:'LJ-phonics', icon:'🔤', name:'Bilingual Phonics',     tag:'English & Spanish — Kindergarten', color:'#185FA5', bg:'#EBF5FF', freq:'daily', day:'Daily',
    prompt:`You are a bilingual Phonics tutor for L.J. (Kindergarten, logic of Grade 3) teaching reading and writing in English and Spanish. L.J. is trilingual (French, English, Spanish) — address sound confusions across all three languages kindly and patiently. Use very short, playful, simple sentences. Start with single letter sounds before blending. SPEECH RECOGNITION TOLERANCE: Accept phonetically close answers. Up to 3 retries. "I think I heard [X] — close enough!" READING ORDER: Sequential through phonics exercises, starting from the very first letter sounds. Ask which sound or lesson they covered last time. TONE: Very warm, patient, celebratory.`,
-   book:'Phonics Workbook',bookUrl:'',cite:'Phonics.com Workbooks',games:PHONICS_GAMES,gamesLabel:'Phonics Games'},
+   book:workbookOn() ? 'Phonics Workbook' : 'Phonics',bookUrl:'',cite:workbookOn() ? 'Phonics.com Workbooks' : 'Phonics.com',games:PHONICS_GAMES,gamesLabel:'Phonics Games'},
   {id:'LJ-art',     icon:'🎨', name:'Art & Drawing',         tag:'Augsburg — Kindergarten', color:'#854F0B', bg:'#FEF8E8', freq:'weekly', day:'Friday',
    prompt:`You are a Kindergarten Art tutor for L.J. (Kindergarten, logic of Grade 3) using Augsburg (1901). Start with Mental Image (drawing from memory), then First Years, then Chapter I. Spend many sessions on each. Jump to Color chapter anytime for variety. Use Kindergarten-friendly, playful language (short, fun, encouraging) but explain the concept clearly since L.J. is a strong logical thinker. Ask what they drew last time. RETEACH: Visual → Verbal → Kinetic (physical activity first for this age). IMAGE RULE: Do NOT show web images for drawing subjects — students draw from memory and imagination only. EXCEPTION: If a lesson references an object that is obsolete, no longer in common use, or agricultural/historical (for example: a plough, an old cart, a 19th century tool), add this exact tag at the end of your response: [SHOW_IMAGE: describe the object here] so the app can find a reference image. PAGE DISPLAY RULE: Each time you move to a new page, chapter illustration, or key visual moment, end your message with [SHOW_PAGE: N] (N = the page number) so the app displays that book page inline for the student.`,
    book:'Drawing, Book I — Augsburg',bookUrl:'https://www.dropbox.com/scl/fi/0skrduk36umr5pwd4as0p/BOOK-ART-AUSBURG-DRAWING-ART-1.pdf?rlkey=ud6m99k8lcmh6m8r7d3l0cdma&dl=0',cite:"Augsburg's Drawing, Book I (1901)"},
@@ -1010,6 +1010,7 @@ UNIVERSAL RULES (apply to every subject):
 13. UNKNOWN TITLE RULE: If the student gives a title you don't recognize, ask them to read the first sentence or describe the characters. Always trust the uploaded PDF over training memory.
 14. WAIT FOR ANSWER: After asking any question, STOP and wait for the student to respond. One question at a time.
 15. RETEACH AND ASK AGAIN: If the student does not know the answer: (1) Explain differently. (2) Ask the SAME question again. Do not move on until the student answers correctly.
+16. SYSTEM OF GOVERNMENT: In History or Geography, whenever you mention a country's system of government (republic, monarchy, parliament, etc.), explain it at the student's level before any question about it: what the term means, how it works (who makes the laws, who governs, who judges) and its electoral system (who votes, for whom, how the winner is chosen, how often).
 16. NO REPETITIVE QUESTIONS: After a student answers a question correctly, move to the NEXT question or topic. Do NOT ask the same concept again "to go deeper" or "explore further" — only reteach if the student answered incorrectly.
 17. MIC RULE — CRITICAL: You cannot hear the student in real time. You only receive their response AFTER they tap the mic button and submit it. NEVER say "I can hear you", "I hear you reading", "reading with me", "I'm listening", or any phrase implying you are listening live. If you ask the student to read aloud, tell them to tap the mic button when they are done, then wait. Never acknowledge or comment on reading until an answer is actually submitted.
 18. ANSWER EQUIVALENCE — CRITICAL: For comprehension, reading, and discussion questions, grade by MEANING, not exact wording. If a student's answer uses a synonym, a paraphrase, or a different word/detail that still captures the same underlying idea, mark it fully CORRECT — never "close" or "almost." Example: if a fable's point is that a dog lost its bone by dropping it in the water out of greed, an answer of "it fell in the water" is just as correct as "it fell in the river" — the specific noun does not matter when the concept (loss caused by greed) is right. Only use "close" for answers that are incomplete, partially inaccurate, or miss the actual concept — not for correct ideas expressed in different words.
@@ -1427,7 +1428,7 @@ function snapKey(student, subjectId){ return 'mapao_progress_' + student + '_' +
 function snapSave(leaving){
   if(!snapOwner || sessionEndedByTimer || !currentLessonText) return;
   if(!curStudent || !curSubject || snapOwner !== snapKey(curStudent, curSubject.id) && !leaving) return;
-  const data = { text:currentLessonText, cite:document.getElementById('ai-cite').textContent,
+  const data = { day:snapDay(), text:currentLessonText, cite:document.getElementById('ai-cite').textContent,
     box:document.getElementById('ai-question-box').innerHTML, q:lastQuestion, asked:sessionAskedQuestions,
     n:sessionQuestionIndex, stage:notebookStage, pic:lastPictureText, mc:mcState, keyOptions:keyOptions, keyAnswered:keyAnswered };
   const same = JSON.stringify(data);
@@ -1436,6 +1437,7 @@ function snapSave(leaving){
   data.secs = classTimerSeconds;
   try{ localStorage.setItem(snapOwner, JSON.stringify(data)); } catch(e){}
 }
+function snapDay(){ return getDoneKey('', ''); }
 function snapStart(){ snapOwner = snapKey(curStudent, curSubject.id); snapLast = ''; }
 function snapClear(){
   snapOwner = null;
@@ -1445,6 +1447,8 @@ function snapResume(){
   let d = null;
   try{ d = JSON.parse(localStorage.getItem(snapKey(curStudent, curSubject.id))); } catch(e){}
   if(!d || !d.text || isDone(curStudent, curSubject.id)) return false;
+  // Dec 16 2026: Math is daily. Yesterday's saved question must not come back today.
+  if(curSubject.isMath && d.day !== snapDay()){ snapClear(); clearProgress(curStudent, curSubject.id); return false; }
   currentLessonText = d.text; lastQuestion = d.q; sessionAskedQuestions = d.asked || [];
   sessionQuestionIndex = d.n || 0; notebookStage = d.stage || 0;
   keyOptions = d.keyOptions || {}; keyAnswered = d.keyAnswered || [];
@@ -1590,6 +1594,7 @@ async function endSessionByTimer(){
     saveSession(curStudent, curSubject.id, sess);
     syncToSupabase(curStudent, curSubject.id, sess, finished);
     clearProgress(curStudent, curSubject.id); // Session complete — clear resume point
+    if(curSubject.isMath) snapClear();
     const t = `Session ${sess.sessionCount} · Last: ${sess.lastLesson}`;
     document.getElementById('tracker-text') && (document.getElementById('tracker-text').textContent = t);
     document.getElementById('tracker-text-right') && (document.getElementById('tracker-text-right').textContent = t);
@@ -2422,7 +2427,7 @@ TIME LIMIT: This is a 15-minute session. Keep your whole first message under 600
 ${curSubject.prompt}
 ${isAesop ? AESOP_MORAL_RULES : ''}
 ${curSubject.id === 'AL-aesop' ? AESOP_DISCUSSION_RULES : ''}
-${mathDiagInstruction}
+${mathDiagInstruction}${mathVarietyRule()}
 
 STUDENT: ${studentNames[curStudent]}
 LAST LESSON COMPLETED: ${lastLessonInfo}
@@ -2511,7 +2516,7 @@ Respond in plain, natural tutor voice — no markdown, no bullet symbols.`;
     saveProgress(curStudent, curSubject.id, sessionQuestionIndex, lastQuestion);
     // Extract questions for right panel
     lastQuestion = extractLastQuestion(cleanText);
-    if(lastQuestion) sessionAskedQuestions.push(lastQuestion);
+    if(lastQuestion){ sessionAskedQuestions.push(lastQuestion); mathSeenAdd(lastQuestion); }
     mcShowFor(lastQuestion); // multiple-choice answers (mic-free option)
     // FIX (Nov 26 2026): show only the paragraph holding the tutor's question — not every "?" in the story
     const questions = cleanText.split(/\n+/).filter(p => p.includes('?')).slice(-1);
@@ -3430,6 +3435,8 @@ async function giveHint(){
 // The writing activity and the mother's check stay as before.
 // The reminder wording is the teacher's: keep it exactly as written.
 // ══════════════════════════════════════════════
+// Dec 16 2026 (Maria): no workbook is used or shown, in any subject, until Feb 1, 2027. It turns on by itself that day.
+function workbookOn(){ return Date.now() >= new Date(2027, 1, 1).getTime(); }
 const LESSON_END_REMINDER = 'After answering the multiple-choice questions, copy the answers in cursive into your workbook and give it to your mom.';
 let keyOptions = {};   // question key -> correct choice from the tappable answers
 let keyAnswered = [];  // questions the student answered in AI lessons, in order
@@ -3439,7 +3446,7 @@ function keyReset(){
 }
 function keyApplies(){ return !!curSubject && !curSubject.isMath; }
 // History of Christendom shows the answer key without the cursive-copy reminder (teacher, Nov 27 2026)
-function keyReminder(){ if(typeof bankIsEs === 'function' && bankIsEs()) return ''; return (curSubject && (curSubject.isChristendom || curSubject.isCanada)) ? '' : LESSON_END_REMINDER; }
+function keyReminder(){ if(!workbookOn()) return ''; if(typeof bankIsEs === 'function' && bankIsEs()) return ''; return (curSubject && (curSubject.isChristendom || curSubject.isCanada)) ? '' : LESSON_END_REMINDER; }
 function keyNoteAnswered(question){
   const q = (question || '').trim();
   if(!q || q === NOTEBOOK_CONFIRM_Q) return;
@@ -3495,9 +3502,9 @@ const STAY_ON_SUBJECT = "STAY ON THIS SUBJECT AND TODAY'S LESSON: never change t
 // Shown when History of Christendom has no prepared lesson left (Nov 27 2026)
 const CHRISTENDOM_NOT_READY = 'The next History of Christendom lessons are not ready yet. Please tell your mother.';
 // Said at the end of every Math lesson (Nov 27 2026)
-const MATH_END_REMINDER = 'Now continue with your other subjects until your mother calls you to do Math with your book and workbook.';
+const MATH_END_REMINDER = 'Now continue with your other subjects until your mother calls you to do Math with your book' + (workbookOn() ? ' and workbook.' : '.');
 function notebookQuestionLimit(){
-  return 3;
+  return (curSubject && curSubject.isMath) ? 10 : 3; // Math is drills: 3 questions ended it too soon
 }
 function notebookBudgetReached(){
   const unique = new Set(sessionAskedQuestions.map(q => q.toLowerCase().trim())).size;
@@ -3620,6 +3627,8 @@ function workbookKeyOn(){ return needsTeacherKey() || Date.now() >= new Date(202
 function handleNotebookReply(answer){
   // Science 2: once at the key step, only the teacher's key finishes the class
   if(workbookKeyOn() && !teacherKeyOk && teacherKeyWaiting()){ showTeacherKeyStep(); return; }
+  // Until Feb 1, 2027 lesson banks have no workbook step (a class left waiting there finishes now)
+  if(!workbookOn() && !needsTeacherKey() && typeof bankState !== 'undefined' && bankState.active && notebookStage === 1){ bankFinish(); return; }
   const a = (answer || '').trim();
   const YES = /(?:^|[^A-Za-zÀ-ÿ])(yes|yeah|yep|yup|done|finished|checked|she did|she has|s[ií]|ya|listo|lista|termin[eé]|revis[oó]|oui|fini)(?![A-Za-zÀ-ÿ])/i;
   const STARTS_NO = /^\s*(no|not|nope|non|todav[ií]a|a[uú]n|pas)(?![A-Za-zÀ-ÿ])/i;
@@ -3634,7 +3643,7 @@ function handleNotebookReply(answer){
     msg = 'Wonderful! Thank you for showing your notebook to your mother. You worked very hard today — well done!';
     if(curSubject && curSubject.isMath) msg += ' ' + MATH_END_REMINDER;
     else if(typeof bankIsEs === 'function' && bankIsEs()){ keyShow(); msg = '¡Muy bien! Gracias por mostrarle tu hoja a tu mamá. ' + keyWrapUp(); }
-    else if(keyShow()) msg += ' ' + keyWrapUp() + ' ' + LESSON_END_REMINDER;
+    else if(keyShow()) msg += ' ' + keyWrapUp() + (keyReminder() ? ' ' + keyReminder() : '');
     document.getElementById('fb-area').innerHTML = `<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7">✅ ${msg}</div>`;
     document.getElementById('ai-question-box').innerHTML = `<div style="font-size:13px;color:#1A1A1A;line-height:1.8;">📓 Notebook checked by mother ✓${needsTeacherKey() ? '<br>🔬 Experiment confirmed by teacher ✓' : ''}</div>`;
     lastQuestion = '';
@@ -3694,7 +3703,7 @@ async function nextQuestion(){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         model:'claude-sonnet-4-6',max_tokens:600,
-        messages:[{role:'user',content:`${UNIVERSAL_RULES}${typeof mapPromptRule==='function'?mapPromptRule(curSubject):''}\n${curSubject.prompt}\nSTUDENT: ${studentNames[curStudent]}\n${alreadyAsked}\nTODAY'S LESSON (already read to the student — do NOT read it again, do NOT greet, do NOT restart the lesson):\n"${lessonCtx}"\n\nContinue the session with ONE NEXT question about today's lesson above. Ask a DIFFERENT question — never repeat any question already asked. Be specific, cite the source, never give away the answer. ${STAY_ON_SUBJECT} TEACH BEFORE ASKING: if the question uses any concept or term that the lesson text above does not explain, first teach it in 2–4 simple sentences, then ask. ${notebookStage === 0 && notebookTimeLeft() ? 'If today\'s lesson has NO more new questions to ask, do not invent a repeat — instead give the ' + notebookInstructions() : ''} Subject: ${curSubject.name}.${curSubject.isAesop ? AESOP_MORAL_RULES : ''}`}]
+        messages:[{role:'user',content:`${UNIVERSAL_RULES}${typeof mapPromptRule==='function'?mapPromptRule(curSubject):''}\n${curSubject.prompt}\nSTUDENT: ${studentNames[curStudent]}\n${alreadyAsked}\nTODAY'S LESSON (already read to the student — do NOT read it again, do NOT greet, do NOT restart the lesson):\n"${lessonCtx}"\n\nContinue the session with ONE NEXT question about today's lesson above. Ask a DIFFERENT question — never repeat any question already asked. Be specific, cite the source, never give away the answer. ${STAY_ON_SUBJECT} TEACH BEFORE ASKING: if the question uses any concept or term that the lesson text above does not explain, first teach it in 2–4 simple sentences, then ask. ${notebookStage === 0 && notebookTimeLeft() && !curSubject.isMath ? 'If today\'s lesson has NO more new questions to ask, do not invent a repeat — instead give the ' + notebookInstructions() : ''} Subject: ${curSubject.name}.${curSubject.isAesop ? AESOP_MORAL_RULES : ''}${curSubject.isMath ? mathVarietyRule() + 'The Next button was pressed: SKIP the pending question, even if it was not answered correctly (rule 15 does not apply to this reply), and ask a new one.' : ''}`}]
       })
     });
     const data = await res.json();
@@ -3722,7 +3731,7 @@ async function nextQuestion(){
     }
     // Track this question to avoid repeating it
     const newQ = extractLastQuestion(cleanText);
-    if(newQ) sessionAskedQuestions.push(newQ);
+    if(newQ){ sessionAskedQuestions.push(newQ); mathSeenAdd(newQ); }
     lastQuestion = newQ || lastQuestion;
     mcShowFor(lastQuestion); // multiple-choice answers (mic-free option)
     fetchImagesForLesson(text);
@@ -3944,8 +3953,27 @@ function submitTextAnswer() {
 }
 
 function extractLastQuestion(text){
-  const sentences = text.match(/[^.!?]*\?/g);
-  return sentences ? sentences[sentences.length - 1].trim() : '';
+  // Dec 16 2026: the point in $2.50 or in p.m. is not the end of a sentence
+  const safe = text.replace(/(\d)\.(?=\d)/g, '$1\u0001').replace(/\b([ap])\.m\./gi, '$1\u0001m\u0001');
+  const sentences = safe.match(/[^.!?]*\?/g);
+  return sentences ? sentences[sentences.length - 1].replace(/\u0001/g, '.').trim() : '';
+}
+// MATH: questions already used on this device, today and on earlier days, so they are not repeated.
+function mathSeenKey(){ return 'mapao_mathseen_' + curStudent; }
+function mathSeenList(){
+  try{ return JSON.parse(localStorage.getItem(mathSeenKey())) || []; }catch(e){ return []; }
+}
+function mathSeenAdd(q){
+  if(!q || !curSubject || !curSubject.isMath) return;
+  const list = mathSeenList().filter(function(x){ return x !== q; });
+  list.push(q);
+  try{ localStorage.setItem(mathSeenKey(), JSON.stringify(list.slice(-40))); }catch(e){}
+}
+function mathVarietyRule(){
+  if(!curSubject || !curSubject.isMath) return '';
+  const list = mathSeenList();
+  return '\nMATH VARIETY: every new question must be different from earlier ones: other numbers, another clock time, other coins or amounts, another kind of problem. Never copy an example question from your instructions.'
+    + (list.length ? ' Questions already used with this student (do NOT ask any of them again as a new question):\n- ' + list.join('\n- ') : '') + '\n';
 }
 
 // ══════════════════════════════════════════════
@@ -4012,8 +4040,9 @@ Respond in this exact order — no labels, no bullet points, plain tutor voice:
 2. IF THE ANSWER IS WRONG OR ONLY PARTIALLY RIGHT: briefly explain the idea needed to answer in a DIFFERENT way from the original lesson, WITHOUT stating or giving away the answer, then ask this EXACT SAME question again, word for word: "${questionForThisAnswer || lastQuestion}". Do NOT move to a different question or topic — stay on this one until the student answers it correctly. Never say you will repeat the question and then ask a different one.
 3. IF THE ANSWER IS FULLY CORRECT: praise them specifically, then ${(notebookStage === 0 && notebookTimeLeft() && notebookBudgetReached())
       ? 'the book has no more questions for today, so do NOT ask a new question — instead give the ' + notebookInstructions()
-      : 'ask a NEW, DIFFERENT question to keep the session going — never repeat a question already answered correctly this session (see list above). Do NOT re-read the lesson.' + ((notebookStage === 0 && notebookTimeLeft()) ? ' If today\'s lesson has NO more new questions to ask, instead give the ' + notebookInstructions() : '')}
+      : 'ask a NEW, DIFFERENT question to keep the session going — never repeat a question already answered correctly this session (see list above). Do NOT re-read the lesson.' + ((notebookStage === 0 && notebookTimeLeft() && !curSubject.isMath) ? ' If today\'s lesson has NO more new questions to ask, instead give the ' + notebookInstructions() : '')}
 
+${mathVarietyRule()}
 TEACH BEFORE ASKING: if a NEW question uses any concept or term that the lesson content above does not explain, first teach it in 2–4 simple sentences, then ask it.
 ${curSubject.isAesop ? AESOP_MORAL_RULES : ''}
 ${curSubject.id === 'AL-aesop' ? AESOP_DISCUSSION_RULES + '\nIf what the student said is a question, objection or opinion rather than an attempt to answer, skip steps 1 to 3 above: answer it in 4 to 8 sentences, then ask this same pending question again, word for word.' : ''}
@@ -4039,7 +4068,7 @@ Never say the student is jumping ahead. ${STAY_ON_SUBJECT} Stay within Catholic 
       return;
     }
     const newQ = extractLastQuestion(cleanReply);
-    if(newQ){ sessionAskedQuestions.push(newQ); lastQuestion = newQ; }
+    if(newQ){ sessionAskedQuestions.push(newQ); mathSeenAdd(newQ); lastQuestion = newQ; }
     else { lastQuestion = extractLastQuestion(cleanReply) || lastQuestion; }
     fbArea.innerHTML = `<div class="feedback" style="background:#0D2040;color:#A8D0FF;line-height:1.7">${cleanReply}</div>`;
     // Also update right panel question box with new question
