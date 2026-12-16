@@ -3573,15 +3573,18 @@ function showTeacherKeyStep(){
   ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','btn-next','mic-btn','student-input'].forEach(function(id){
     const el = document.getElementById(id); if(el) el.disabled = true;
   });
-  const msg = 'One more step. Call your teacher now and show her that you finished today\'s experiment. Your teacher types her key. Natural Sciences is NOT finished until she does.';
-  document.getElementById('fb-area').innerHTML = '<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7"><strong>🔬 Call your teacher</strong><br><br>' + msg + '</div>';
+  const sci = needsTeacherKey();
+  const msg = sci
+    ? 'One more step. Call your teacher now and show her that you finished today\'s experiment. Your teacher types her key. Natural Sciences is NOT finished until she does.'
+    : 'One more step. Call your mother now and show her your work so she can check it. She types her key. This class is NOT finished until she does.';
+  document.getElementById('fb-area').innerHTML = '<div class="feedback" style="background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;line-height:1.7"><strong>' + (sci ? '🔬 Call your teacher' : '📓 Call your mother') + '</strong><br><br>' + msg + '</div>';
   const box = document.getElementById('ai-question-box');
   box.innerHTML = '';
   function add(tag, css, text){ const el = document.createElement(tag); el.style.cssText = css; if(text) el.textContent = text; box.appendChild(el); return el; }
-  add('div', 'background:#FFF6D6;border:1px solid #E8C870;border-radius:6px;padding:10px 12px;margin-bottom:8px;font-size:14px;color:#1A1A1A;line-height:1.6;', '🔒 Teacher only: type your key to confirm today\'s experiment.');
+  add('div', 'background:#FFF6D6;border:1px solid #E8C870;border-radius:6px;padding:10px 12px;margin-bottom:8px;font-size:14px;color:#1A1A1A;line-height:1.6;', sci ? '🔒 Teacher only: type your key to confirm today\'s experiment.' : '🔒 Teacher only: type your key after you check the work.');
   const input = add('input', 'width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #8A6D1D;border-radius:6px;margin-bottom:8px;background:#FFFFFF;color:#1A1A1A;');
   input.type = 'password'; input.id = 'teacher-key-input'; input.autocomplete = 'new-password'; input.placeholder = 'Teacher key';
-  const btn = add('button', 'width:100%;padding:11px;font-size:15px;background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;border-radius:6px;cursor:pointer;', '✔ Confirm experiment');
+  const btn = add('button', 'width:100%;padding:11px;font-size:15px;background:#1a3a22;color:#d4f0dc;border:1px solid #2d6b3a;border-radius:6px;cursor:pointer;', sci ? '✔ Confirm experiment' : '✔ Confirm work checked');
   btn.type = 'button'; btn.id = 'teacher-key-btn';
   const err = add('div', 'color:#8B1A10;font-size:13px;margin-top:6px;');
   err.id = 'teacher-key-err';
@@ -3604,15 +3607,17 @@ function showTeacherKeyStep(){
   safeReadAloud(msg);
 }
 
+// Dec 16 2026 (Maria): the workbook/notebook key starts on Feb 1, 2027. Science 2 always needs the key.
+function workbookKeyOn(){ return needsTeacherKey() || Date.now() >= new Date(2027, 1, 1).getTime(); }
 function handleNotebookReply(answer){
   // Science 2: once at the key step, only the teacher's key finishes the class
-  if(needsTeacherKey() && !teacherKeyOk && teacherKeyWaiting()){ showTeacherKeyStep(); return; }
+  if(workbookKeyOn() && !teacherKeyOk && teacherKeyWaiting()){ showTeacherKeyStep(); return; }
   const a = (answer || '').trim();
   const YES = /(?:^|[^A-Za-zÀ-ÿ])(yes|yeah|yep|yup|done|finished|checked|she did|she has|s[ií]|ya|listo|lista|termin[eé]|revis[oó]|oui|fini)(?![A-Za-zÀ-ÿ])/i;
   const STARTS_NO = /^\s*(no|not|nope|non|todav[ií]a|a[uú]n|pas)(?![A-Za-zÀ-ÿ])/i;
   let msg;
   if(YES.test(a) && !STARTS_NO.test(a)){
-    if(needsTeacherKey() && !teacherKeyOk){ showTeacherKeyStep(); return; }
+    if(workbookKeyOn() && !teacherKeyOk){ showTeacherKeyStep(); return; } // Dec 16 2026: "my mother checked it" needs her key in every subject
     notebookStage = 2;
     // Mark done first, so the save also records it in the cloud
     try { localStorage.setItem(getDoneKey(curStudent, curSubject.id), '1'); } catch(e){}
@@ -3882,6 +3887,15 @@ function handleInputKey(e) {
   }
 }
 
+// FIX (Dec 16 2026): only a bare "I don't know" opens Reteach. "I'm not sure but I think it is the Atlantic" is an answer and gets graded.
+function isOnlyIdk(text){
+  let t = String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['\u2019`]/g,'').replace(/[^a-z ]/g,' ');
+  const idk = /\b(i (really |just )?(do not|dont) know|i have no idea|no idea|(i am |im )?not sure|dunno|idk|no (lo )?se)\b/g;
+  if(!idk.test(t)) return false;
+  t = t.replace(idk,' ').replace(/\b(i|im|am|um+|uh+|hmm+|oh|well|sorry|really|just|honestly|the|answer|to|this|that|one|it|at|all|please|help|me|yet|so|no|pues|perdon|la|respuesta|esta|eso|todavia)\b/g,' ');
+  return !t.trim();
+}
+
 function submitTextAnswer() {
   const input = document.getElementById('student-input');
   const typedText = input.value.trim();
@@ -3911,10 +3925,7 @@ function submitTextAnswer() {
   if(isListening){ clearTimeout(micSilenceTimer); recognition.stop(); return; }
   micAccumulated = ''; // reset accumulator after typed submit consumed it
 
-  const idk = /\b(i don'?t know|no s[eé]|no lo s[eé]|not sure|no idea|dunno|idk|i have no idea|i'?m not sure)\b/i;
-  // A.L. Aesop: "I'm not sure the bat was wrong, because..." is discussion, not "I don't know"
-  const isArgument = curSubject && curSubject.id === 'AL-aesop' && text.trim().split(/\s+/).length > 7;
-  if(idk.test(text) && !isArgument){
+  if(isOnlyIdk(text)){
     reteachConcept();
     return;
   }
@@ -3988,7 +3999,7 @@ The student answered:
 ${mcInfo ? `(The student tapped this from a multiple-choice list because the microphone is not working. The correct option was "${mcInfo.right}". The student's pick was ${mcInfo.correct ? 'CORRECT' : 'INCORRECT'} — grade accordingly, and if it was incorrect do NOT reveal the correct option.)\n` : ''}
 Respond in this exact order — no labels, no bullet points, plain tutor voice:
 1. Evaluate the answer warmly and specifically (correct, partially correct, or gently incorrect — referring directly to the question you asked).
-2. IF THE ANSWER IS WRONG OR ONLY PARTIALLY RIGHT: briefly explain the correct idea in a DIFFERENT way from the original lesson, then ask this EXACT SAME question again, word for word: "${questionForThisAnswer || lastQuestion}". Do NOT move to a different question or topic — stay on this one until the student answers it correctly. Never say you will repeat the question and then ask a different one.
+2. IF THE ANSWER IS WRONG OR ONLY PARTIALLY RIGHT: briefly explain the idea needed to answer in a DIFFERENT way from the original lesson, WITHOUT stating or giving away the answer, then ask this EXACT SAME question again, word for word: "${questionForThisAnswer || lastQuestion}". Do NOT move to a different question or topic — stay on this one until the student answers it correctly. Never say you will repeat the question and then ask a different one.
 3. IF THE ANSWER IS FULLY CORRECT: praise them specifically, then ${(notebookStage === 0 && notebookTimeLeft() && notebookBudgetReached())
       ? 'the book has no more questions for today, so do NOT ask a new question — instead give the ' + notebookInstructions()
       : 'ask a NEW, DIFFERENT question to keep the session going — never repeat a question already answered correctly this session (see list above). Do NOT re-read the lesson.' + ((notebookStage === 0 && notebookTimeLeft()) ? ' If today\'s lesson has NO more new questions to ask, instead give the ' + notebookInstructions() : '')}
@@ -4683,8 +4694,7 @@ function initMic() {
     document.getElementById('student-answer-display').style.display = 'block';
     document.getElementById('student-answer-text').textContent = mergedAnswer;
 
-    const idk = /\b(i don'?t know|no s[eé]|no lo s[eé]|not sure|no idea|dunno|idk|i have no idea|i'?m not sure)\b/i;
-    if(idk.test(mergedAnswer)){
+    if(isOnlyIdk(mergedAnswer)){
       reteachConcept();
     } else {
       respondToAnswer(mergedAnswer);

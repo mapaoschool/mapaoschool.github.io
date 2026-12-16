@@ -4500,3 +4500,398 @@ window.LESSON_BANKS['FC-grammar'] = {
  ]
 };
 })();
+
+// WORKBOOK QUESTIONS (Dec 16 2026), Units 1-10: the worksheet questions, word for word, with the answers from
+// Maria's corrected Teacher's Manual. They go first; the practice questions already here follow them.
+// Wrong choices are written for the app.
+(function(){
+  var WB = {
+ "1": [
+  {
+   "part": "Workbook Q1",
+   "q": "How many senses have we? Name them.",
+   "options": [
+    "Five: seeing, hearing, feeling, tasting and smelling",
+    "Four: seeing, hearing, speaking and walking",
+    "Six: seeing, hearing, running, tasting, smelling and thinking"
+   ],
+   "hint": "Count the ways your body perceives things.",
+   "reteach": "Five: seeing, hearing, feeling, tasting and smelling."
+  },
+  {
+   "part": "Workbook Q2",
+   "q": "Name some things that we can perceive.",
+   "options": [
+    "A tree, a bell, a rose, bread",
+    "Love, hatred, joy, sorrow",
+    "Hope, courage, gratitude, peace"
+   ],
+   "hint": "Which ones could you see, hear or touch?",
+   "reteach": "A tree, a bell, a rose, bread."
+  },
+  {
+   "part": "Workbook Q3",
+   "q": "Name some things that we can not perceive, but of which we may be conscious.",
+   "options": [
+    "Love, hatred, joy, sorrow",
+    "A bell, a candle, a stone",
+    "Honey, bread, a rose, milk"
+   ],
+   "hint": "Which ones are known in the mind or heart?",
+   "reteach": "Love, hatred, joy, sorrow."
+  },
+  {
+   "part": "Workbook Q4",
+   "q": "What is an object?",
+   "options": [
+    "Any thing we can perceive, or of which we may be conscious",
+    "Any thing that we can hold in our hands or carry away",
+    "Any word that tells what a person does or suffers"
+   ],
+   "hint": "It includes more than physical things.",
+   "reteach": "Any thing we can perceive, or of which we may be conscious."
+  },
+  {
+   "part": "Workbook Q5",
+   "q": "What is a word?",
+   "options": [
+    "A syllable, or a combination of syllables, used in the expression of thought",
+    "A letter, or a combination of letters, printed on a page of any book",
+    "A sound, or a combination of sounds, made by any person or animal"
+   ],
+   "hint": "Think of syllables.",
+   "reteach": "A syllable, or a combination of syllables, used in the expression of thought."
+  }
+ ],
+ "2": [
+  {
+   "part": "Workbook Q1",
+   "q": "What is language?",
+   "options": [
+    "The expression of thought by means of words",
+    "The study of letters by means of sounds",
+    "The expression of feeling by means of music"
+   ],
+   "hint": "What do we use to share a thought?",
+   "reteach": "The expression of thought by means of words."
+  },
+  {
+   "part": "Workbook Q2",
+   "q": "What is spoken language?",
+   "options": [
+    "The expression of ideas by the voice",
+    "The expression of ideas by printed characters",
+    "The expression of ideas by gestures of the hand"
+   ],
+   "hint": "How do you speak?",
+   "reteach": "The expression of ideas by the voice."
+  },
+  {
+   "part": "Workbook Q3",
+   "q": "What is written language?",
+   "options": [
+    "The expression of thought by the use of written or printed characters",
+    "The expression of thought by the use of the voice and its tones",
+    "The expression of thought by the use of signs made with the hands"
+   ],
+   "hint": "Think of a letter to a friend.",
+   "reteach": "The expression of thought by the use of written or printed characters."
+  },
+  {
+   "part": "Workbook Q4",
+   "q": "What is grammar?",
+   "options": [
+    "It treats of the principles and usages of language",
+    "It treats of the history and origin of nations",
+    "It treats of the beauty and measure of poetry"
+   ],
+   "hint": "It is about the rules of language.",
+   "reteach": "It treats of the principles and usages of language."
+  },
+  {
+   "part": "Workbook Q5",
+   "q": "What is English Grammar?",
+   "options": [
+    "It teaches how to speak and write the English language correctly",
+    "It teaches how to translate the English language into other tongues",
+    "It teaches how to read and admire the great English authors"
+   ],
+   "hint": "Two things: speaking and ...",
+   "reteach": "It teaches how to speak and write the English language correctly."
+  }
+ ],
+ "3": [
+  {
+   "part": "Workbook Q1",
+   "q": "What is a sentence?",
+   "options": [
+    "A group of words making complete sense",
+    "A group of words beginning with a noun",
+    "A group of letters making one sound"
+   ],
+   "hint": "Does it give a whole thought?",
+   "reteach": "A group of words making complete sense."
+  },
+  {
+   "part": "Workbook Q2",
+   "q": "What is a proposition?",
+   "options": [
+    "A thought expressed in words",
+    "A word expressed in syllables",
+    "A question left without answer"
+   ],
+   "hint": "It starts in the mind and is put into words.",
+   "reteach": "A thought expressed in words."
+  },
+  {
+   "part": "Workbook Q3",
+   "q": "Give the directions for writing sentences.",
+   "options": [
+    "Capital first; spell correctly; period or interrogation point at the end; never divide a syllable at the end of a line",
+    "Capital on every word; spell correctly; comma at the end; divide any syllable at the end of a line when needed",
+    "Small letter first; spell by sound; period after every word; never begin a new line in the middle"
+   ],
+   "hint": "There are five: think of the beginning, the words, the end and the line.",
+   "reteach": "Capital first; spell correctly; period or interrogation point at the end; never divide a syllable at the end of a line."
+  }
+ ],
+ "4": [
+  {
+   "part": "Workbook Q1",
+   "q": "What is a declarative sentence?",
+   "options": [
+    "A sentence used in stating a fact",
+    "A sentence used in asking a question",
+    "A sentence used in giving a command"
+   ],
+   "hint": "Declare means to state.",
+   "reteach": "A sentence used in stating a fact."
+  },
+  {
+   "part": "Workbook Q2",
+   "q": "What is an interrogative sentence?",
+   "options": [
+    "A sentence used in asking a question",
+    "A sentence used in stating a fact",
+    "A sentence used in making an entreaty"
+   ],
+   "hint": "To interrogate is to ...",
+   "reteach": "A sentence used in asking a question."
+  },
+  {
+   "part": "Workbook Q3",
+   "q": "Repeat the directions to be observed in writing sentences.",
+   "options": [
+    "Capital first; spell correctly; period if it declares or commands, interrogation point if it asks; never divide a syllable at the end of a line",
+    "Capital last; spell correctly; period if it asks, interrogation point if it commands; always divide a syllable at the end of a line",
+    "Small letter first; spell correctly; comma if it declares, period if it asks; never write more than one line"
+   ],
+   "hint": "The same five directions as Unit 3.",
+   "reteach": "Capital first; spell correctly; period if it declares or commands, interrogation point if it asks; never divide a syllable at the end of a line."
+  }
+ ],
+ "5": [
+  {
+   "part": "Workbook Q1",
+   "q": "What is an imperative sentence?",
+   "options": [
+    "A sentence used in expressing a command or an entreaty",
+    "A sentence used in stating a fact or an opinion",
+    "A sentence used in asking a question or a favor's price"
+   ],
+   "hint": "Think of: Open the door.",
+   "reteach": "A sentence used in expressing a command or an entreaty."
+  },
+  {
+   "part": "Workbook Q2",
+   "q": "What is an exclamatory sentence?",
+   "options": [
+    "A sentence used in expressing some feeling or emotion",
+    "A sentence used in expressing some order or command",
+    "A sentence used in expressing some doubt or question"
+   ],
+   "hint": "Think of: How lovely the roses are!",
+   "reteach": "A sentence used in expressing some feeling or emotion."
+  },
+  {
+   "part": "Workbook Q3",
+   "q": "What mark is usually placed after an exclamatory sentence?",
+   "options": [
+    "An exclamation point",
+    "An interrogation point",
+    "A semicolon"
+   ],
+   "hint": "It shows feeling.",
+   "reteach": "An exclamation point."
+  }
+ ],
+ "6": [
+  {
+   "part": "Workbook Q1",
+   "q": "When should quotation marks be used?",
+   "options": [
+    "When we quote the exact language of another",
+    "When we tell in our own words what another said",
+    "When we write the name of any person or place"
+   ],
+   "hint": "Compare: He said, Come in. / He said that we should come in.",
+   "reteach": "When we quote the exact language of another."
+  }
+ ],
+ "7": [
+  {
+   "part": "Workbook Q1",
+   "q": "What are parts of speech?",
+   "options": [
+    "The classes into which words are divided according to their meaning and use",
+    "The classes into which words are divided according to their length and sound",
+    "The pieces into which sentences are divided according to their punctuation"
+   ],
+   "hint": "Think of what a word means and what job it does.",
+   "reteach": "The classes into which words are divided according to their meaning and use."
+  },
+  {
+   "part": "Workbook Q2",
+   "q": "What is necessary in order to determine the class to which any word belongs?",
+   "options": [
+    "To know its meaning and use",
+    "To know its first letter",
+    "To count its syllables"
+   ],
+   "hint": "The word light can do different jobs.",
+   "reteach": "To know its meaning and use."
+  }
+ ],
+ "8": [
+  {
+   "part": "Workbook Q1",
+   "q": "What is a noun?",
+   "options": [
+    "A name",
+    "An action",
+    "A quality"
+   ],
+   "hint": "Boy, John, railroad.",
+   "reteach": "A name."
+  },
+  {
+   "part": "Workbook Q2",
+   "q": "How many classes of nouns are there?",
+   "options": [
+    "Two: common and proper",
+    "Two: singular and plural",
+    "Three: first, second and third"
+   ],
+   "hint": "Think of boy and John.",
+   "reteach": "Two: common and proper."
+  },
+  {
+   "part": "Workbook Q3",
+   "q": "What is a common noun? Give examples.",
+   "options": [
+    "A name which may be applied to any one of a class of objects; as, bird, door, lightning",
+    "A name which belongs to one particular person or place only; as, Susan, Rome, Mars",
+    "A word which tells what an object does or suffers; as, run, sing, fall"
+   ],
+   "hint": "Can it be said of any one of a kind?",
+   "reteach": "A name which may be applied to any one of a class of objects; as, bird, door, lightning."
+  },
+  {
+   "part": "Workbook Q4",
+   "q": "What is a proper noun? Give examples.",
+   "options": [
+    "The name of some particular person, place, people or thing; as, Susan, Rome, American, Mars",
+    "The name which may be given to any one of a class of objects; as, bird, door, city",
+    "The word which points out how many objects there are; as, two, few, several"
+   ],
+   "hint": "Think of Rome compared with city.",
+   "reteach": "The name of some particular person, place, people or thing; as, Susan, Rome, American, Mars."
+  },
+  {
+   "part": "Workbook Q5",
+   "q": "Which class should commence with capital letters?",
+   "options": [
+    "Proper nouns",
+    "Common nouns",
+    "Both classes, always"
+   ],
+   "hint": "Look at Susan and door.",
+   "reteach": "Proper nouns."
+  },
+  {
+   "part": "Workbook Q6",
+   "q": "When should common nouns commence with capital letters?",
+   "options": [
+    "When first word of a sentence or a word of special importance",
+    "When they are plural or come at the end of a line",
+    "When they name anything that we can see or touch"
+   ],
+   "hint": "They normally begin with a small letter. What are the exceptions?",
+   "reteach": "When first word of a sentence or a word of special importance."
+  }
+ ],
+ "9": [
+  {
+   "part": "Workbook Q1",
+   "q": "What does the singular number denote?",
+   "options": [
+    "But one object",
+    "More than one object",
+    "Exactly two objects"
+   ],
+   "hint": "Single means ...",
+   "reteach": "But one object."
+  },
+  {
+   "part": "Workbook Q2",
+   "q": "What does the plural number denote?",
+   "options": [
+    "More than one object",
+    "But one object",
+    "Only living objects"
+   ],
+   "hint": "Cat, cats.",
+   "reteach": "More than one object."
+  },
+  {
+   "part": "Workbook Q3",
+   "q": "Mention some of the ways of forming the plural number.",
+   "options": [
+    "Add s or es; f or fe to ves; consonant + y to ies; some stay alike, as sheep",
+    "Add ing or ed; f or fe to t; consonant + y to o; all words change, as sheep",
+    "Add 's to every noun; f or fe stays; y is dropped; no word stays alike"
+   ],
+   "hint": "Think of fan, church, knife, city, sheep.",
+   "reteach": "Add s or es; f or fe to ves; consonant + y to ies; some stay alike, as sheep."
+  }
+ ],
+ "10": [
+  {
+   "part": "Workbook Q1",
+   "q": "What is an abbreviation?",
+   "options": [
+    "A short way of writing a word",
+    "A long way of writing a number",
+    "A second meaning of a word"
+   ],
+   "hint": "Dr. for Doctor.",
+   "reteach": "A short way of writing a word."
+  },
+  {
+   "part": "Workbook Q2",
+   "q": "How are periods and capitals used in connection with abbreviations?",
+   "options": [
+    "A period is placed after it, and it generally begins with a capital letter",
+    "A comma is placed after it, and it is written all in small letters",
+    "A period is placed before it, and it ends with a capital letter"
+   ],
+   "hint": "Look at Mr. and Rev.",
+   "reteach": "A period is placed after it, and it generally begins with a capital letter."
+  }
+ ]
+};
+  var keep = /^(Practice|Apply|Parse|Think)$/;
+  window.LESSON_BANKS['FC-grammar'].lessons.forEach(function(l){
+    if(WB[l.n]) l.questions = WB[l.n].concat(l.questions.filter(function(q){ return keep.test(q.part); }));
+  });
+})();

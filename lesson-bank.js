@@ -146,8 +146,8 @@ function bankStartWriting(prefix){
   const needsKey = typeof needsTeacherKey === 'function' && needsTeacherKey();
   if(needsKey){
     clearInterval(classTimerInterval); classTimerInterval = null; // the experiment has no time limit
-    if(teacherKeyWaiting()){ showTeacherKeyStep(); return; }
   }
+  if(workbookKeyOn() && teacherKeyWaiting()){ showTeacherKeyStep(); return; }
   const text = (prefix ? prefix + ' ' : '') + bankWritingText() + (needsKey ? ' ' + teacherKeyIntro() : '');
   showNotebookMessage(text);
 }
@@ -214,6 +214,13 @@ async function bankBegin(){
 // "Next →" button
 function bankNext(){
   if(sessionEndedByTimer) return;
+  // FIX (Dec 16 2026): Next cannot skip a question. A correct answer moves on by itself.
+  if(notebookStage === 0 && bankState.lesson.questions[bankState.i]){
+    mcRender();
+    bankFeedback('Answer this question first. If you do not know it, press Reteach.', false);
+    safeReadAloud('Answer this question first. If you do not know it, press Reteach.');
+    return;
+  }
   stopMicSilently();
   stopRead();
   answerGeneration++; // discard any answer still being graded
@@ -238,6 +245,10 @@ function bankHint(){
 // FIX (Dec 16 2026): Reteach teaches even before the student answers. The AI explains the idea behind
 // the question; without a connection, the manual's concept and reteach note are shown.
 let bankReteachGen = 0;
+function bankTries(q, add){
+  if(!bankState.tries) bankState.tries = {};
+  return (bankState.tries[bankState.i] = (bankState.tries[bankState.i] || 0) + (add || 0));
+}
 async function bankReteach(){
   const q = bankState.lesson.questions[bankState.i];
   if(!q || notebookStage !== 0) return;
@@ -262,6 +273,7 @@ QUESTION: "${q.q}"
 MANUAL ANSWER (for you only): "${q.options[0]}"
 TEACHER'S RETEACH NOTE: "${q.reteach}"
 
+The note may contain the answer: do not repeat that part.
 In 3 to 6 short plain sentences suited to this student, teach the idea needed to answer the question: define any hard word, point to where it is in the lesson, and give one concrete example. Do not state the manual answer. Do not ask them to try first. Do not ask any question. No markdown. Stay within Traditional Catholic classical content.` }] })
     }, 30000);
     const data = await res.json();
@@ -271,7 +283,7 @@ In 3 to 6 short plain sentences suited to this student, teach the idea needed to
   // the student answered, moved on, left the subject or pressed Reteach again meanwhile
   if(myReteach !== bankReteachGen || myAnswer !== answerGeneration || mySubject !== subjectGen
      || sessionEndedByTimer || !bankState.active || bankState.lesson.questions[bankState.i] !== q || notebookStage !== 0) return;
-  if(!text) text = (q.concept ? q.concept + ' ' : '') + q.reteach;
+  if(!text) text = (q.concept ? q.concept + ' ' : '') + (bankTries(q) >= 3 ? q.reteach : (q.hint || ''));
   bankFeedback('<strong>📖 Let me explain it another way:</strong><br><br>' + bankEsc(text) + '<br><br>Now try the same question.', false);
   safeReadAloud(text + ' Now try the same question.');
 }
@@ -336,7 +348,7 @@ Then 1–2 warm sentences to the student in plain text. If PARTIAL or WRONG, do 
     bankFeedback('✅ ' + bankEsc(praise), true);
     bankAdvance(praise);
   } else {
-    const msg = (verdict === 'PARTIAL' ? 'Almost. ' : 'Not quite. ') + (comment ? comment + ' ' : '') + q.reteach + ' Try the same question again.';
+    const msg = (verdict === 'PARTIAL' ? 'Almost. ' : 'Not quite. ') + (comment ? comment + ' ' : '') + (bankTries(q, 1) >= 3 ? q.reteach : (q.hint ? 'Hint: ' + q.hint : '')) + ' Try the same question again, or press Reteach.';
     mcRender();
     bankFeedback(bankEsc(msg), false);
     safeReadAloud(msg);
