@@ -2519,7 +2519,8 @@ Respond in plain, natural tutor voice — no markdown, no bullet symbols.`;
     if(lastQuestion){ sessionAskedQuestions.push(lastQuestion); mathSeenAdd(lastQuestion); }
     mcShowFor(lastQuestion); // multiple-choice answers (mic-free option)
     // FIX (Nov 26 2026): show only the paragraph holding the tutor's question — not every "?" in the story
-    const questions = cleanText.split(/\n+/).filter(p => p.includes('?')).slice(-1);
+    let questions = cleanText.split(/\n+/).filter(p => p.includes('?')).slice(-1);
+    if(!questions.length && curSubject.isMath && lastQuestion) questions = [lastQuestion]; // Math problem without a "?"
     document.querySelector('.tutor-right').scrollTop = 0;
     document.getElementById('ai-question-box').innerHTML = questions.length
       ? questions.map(q=>`<div style="background:rgba(60,120,240,0.12);border:1px solid rgba(80,140,240,0.25);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13px;color:#1A1A1A;line-height:1.7;font-family:'Lato',sans-serif;font-weight:400;">${q.trim()}</div>`).join('')
@@ -3585,9 +3586,11 @@ function showTeacherKeyStep(){
   stopMicSilently();
   mcClear();
   lastQuestion = '';
-  ['btn-send','btn-correct','btn-partial','btn-wrong','btn-hint','btn-next','mic-btn','student-input'].forEach(function(id){
-    const el = document.getElementById(id); if(el) el.disabled = true;
-  });
+  // Dec 18 2026: the microphone and the answer line stay usable here. They were disabled, so the student
+  // saw both "not working" (and again every time the subject was reopened). Anything the student
+  // says or types only brings back this "call your teacher" step; only the key finishes the class.
+  enableAnswerButtons();
+  const answerLine = document.getElementById('student-input'); if(answerLine) answerLine.disabled = false;
   const sci = needsTeacherKey();
   const msg = sci
     ? 'One more step. Call your teacher now and show her that you finished today\'s experiment. Your teacher types her key. Natural Sciences is NOT finished until she does.'
@@ -3626,7 +3629,20 @@ function showTeacherKeyStep(){
 function workbookKeyOn(){ return needsTeacherKey() || Date.now() >= new Date(2027, 1, 1).getTime(); }
 function handleNotebookReply(answer){
   // Science 2: once at the key step, only the teacher's key finishes the class
-  if(workbookKeyOn() && !teacherKeyOk && teacherKeyWaiting()){ showTeacherKeyStep(); return; }
+  if(workbookKeyOn() && !teacherKeyOk && teacherKeyWaiting()){
+    const typed = (answer || '').trim();
+    clearTranscript(); // never leave a typed or spoken key showing on the screen
+    if(typed && typed === SCIENCE2_KEY){ // the teacher typed her key on the answer line instead of the key box
+      stopRead();
+      teacherKeyOk = true;
+      try{ localStorage.removeItem(teacherKeyWaitKey()); }catch(e){}
+      handleNotebookReply('yes');
+      teacherKeyOk = false;
+      return;
+    }
+    showTeacherKeyStep();
+    return;
+  }
   // Until Feb 1, 2027 lesson banks have no workbook step (a class left waiting there finishes now)
   if(!workbookOn() && !needsTeacherKey() && typeof bankState !== 'undefined' && bankState.active && notebookStage === 1){ bankFinish(); return; }
   const a = (answer || '').trim();
@@ -3720,7 +3736,7 @@ async function nextQuestion(){
       return;
     }
     // Update right-panel question box with the new question — do NOT touch ai-response (lesson text)
-    const newQs = cleanText.match(/[^.!?]*\?[^?]*/g) || [];
+    const newQs = questionBoxList(cleanText);
     document.getElementById('ai-question-box').innerHTML = newQs.length
       ? newQs.map(q=>`<div style="background:rgba(60,120,240,0.12);border:1px solid rgba(80,140,240,0.25);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13px;color:#1A1A1A;line-height:1.7;font-family:'Lato',sans-serif;font-weight:400;">${q.trim()}</div>`).join('')
       : `<div style="font-size:13px;color:#1A1A1A;line-height:1.8;font-weight:400;">${cleanText.substring(0,300)}</div>`;
@@ -3956,7 +3972,25 @@ function extractLastQuestion(text){
   // Dec 16 2026: the point in $2.50 or in p.m. is not the end of a sentence
   const safe = text.replace(/(\d)\.(?=\d)/g, '$1\u0001').replace(/\b([ap])\.m\./gi, '$1\u0001m\u0001');
   const sentences = safe.match(/[^.!?]*\?/g);
-  return sentences ? sentences[sentences.length - 1].replace(/\u0001/g, '.').trim() : '';
+  if(sentences) return sentences[sentences.length - 1].replace(/\u0001/g, '.').trim();
+  // Dec 18 2026: Math problems often come without a "?" ("7 x 8 = ___"). Without this the
+  // question on screen and its answer choices stayed on the OLD question ("it keeps asking the same").
+  if(curSubject && curSubject.isMath){
+    const parts = safe.split(/[.!?\n]+/);
+    for(let i = parts.length - 1; i >= 0; i--){
+      const p = parts[i].replace(/\u0001/g, '.').trim();
+      if(/\d/.test(p) && (/[=+×÷*\/−]|\d\s*[-x]\s*\d|_{2,}|\b(add|subtract|multiply|divide|solve|calculate|convert|find|count|write|how many|how much|what)\b/i.test(p))) return p;
+    }
+  }
+  return '';
+}
+// Questions to show in the right-hand box. Same rule as extractLastQuestion (decimals, a.m./p.m., Math without "?").
+function questionBoxList(text){
+  const safe = text.replace(/(\d)\.(?=\d)/g, '$1\u0001').replace(/\b([ap])\.m\./gi, '$1\u0001m\u0001');
+  const qs = (safe.match(/[^.!?]*\?[^?]*/g) || []).map(function(q){ return q.replace(/\u0001/g, '.'); });
+  if(qs.length) return qs;
+  const one = extractLastQuestion(text);
+  return one ? [one] : [];
 }
 // MATH: questions already used on this device, today and on earlier days, so they are not repeated.
 function mathSeenKey(){ return 'mapao_mathseen_' + curStudent; }
@@ -3972,7 +4006,7 @@ function mathSeenAdd(q){
 function mathVarietyRule(){
   if(!curSubject || !curSubject.isMath) return '';
   const list = mathSeenList();
-  return '\nMATH VARIETY: every new question must be different from earlier ones: other numbers, another clock time, other coins or amounts, another kind of problem. Never copy an example question from your instructions.'
+  return '\nMATH VARIETY: every new question must be different from earlier ones: other numbers, another clock time, other coins or amounts, another kind of problem. Never copy an example question from your instructions. Write every question as a sentence that ends with a question mark (for example "What is 7 × 8?" or "What is 24 + 17?"), never as a bare "7 × 8 = ___".'
     + (list.length ? ' Questions already used with this student (do NOT ask any of them again as a new question):\n- ' + list.join('\n- ') : '') + '\n';
 }
 
@@ -4072,7 +4106,7 @@ Never say the student is jumping ahead. ${STAY_ON_SUBJECT} Stay within Catholic 
     else { lastQuestion = extractLastQuestion(cleanReply) || lastQuestion; }
     fbArea.innerHTML = `<div class="feedback" style="background:#0D2040;color:#A8D0FF;line-height:1.7">${cleanReply}</div>`;
     // Also update right panel question box with new question
-    const newQs = cleanReply.match(/[^.!?]*\?[^?]*/g) || [];
+    const newQs = questionBoxList(cleanReply);
     if(newQs.length){
       document.getElementById('ai-question-box').innerHTML = newQs.map(q=>`<div style="background:rgba(240,200,48,0.12);border:1px solid #E8C870;border-radius:6px;padding:10px 12px;margin-bottom:8px;font-size:14px;color:#1A1A1A;line-height:1.6;">${q.trim()}</div>`).join('');
     }
